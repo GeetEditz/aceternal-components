@@ -14,6 +14,10 @@ Free and open source under MIT. Published one at a time.
 | Component | What it does | Install |
 |---|---|---|
 | [**Chapter Rail**](https://components.aceternal.in/components/chapter-rail/) | Section titles that rise up the screen edge as you scroll and curl into a stack, with a ruler scrollbar. | `npx shadcn@latest add https://components.aceternal.in/r/chapter-rail.json` |
+| [**Hanging Footnote**](https://components.aceternal.in/components/hanging-footnote/) | Footnote markers whose note drops on a thread and swings as you move the mouse. | `npx shadcn@latest add https://components.aceternal.in/r/hanging-footnote.json` |
+| [**Running Head**](https://components.aceternal.in/components/running-head/) | A printed page's running head: section and folio roll over as you scroll, with a contents menu. | `npx shadcn@latest add https://components.aceternal.in/r/running-head.json` |
+| [**Type Specimen**](https://components.aceternal.in/components/type-specimen/) | A headline that shows its anatomy on hover: metric guides and per-letter widths. | `npx shadcn@latest add https://components.aceternal.in/r/type-specimen.json` |
+| [**Pull Tab**](https://components.aceternal.in/components/pull-tab/) | A card with a ribbon tab: pull it down and the details slide out. | `npx shadcn@latest add https://components.aceternal.in/r/pull-tab.json` |
 
 ## Using a component
 

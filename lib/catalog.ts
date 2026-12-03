@@ -151,6 +151,354 @@ export default function Page() {
       { q: "I see both the ruler and the browser scrollbar.", a: "Hide the native one: html { scrollbar-width: none } html::-webkit-scrollbar { display: none }." },
     ],
   },
+  {
+    slug: "hanging-footnote",
+    title: "Hanging Footnote",
+    summary: "Footnote markers whose note drops on a thread and swings as you move the mouse.",
+    description:
+      "An inline footnote marker for long-form writing. Hover, focus or tap the number and its note drops below on a fine thread, with a small bounce. It hangs from the marker like a pendulum: move the mouse and it sways behind the pointer, then settles back to rest. Leave and it draws back up into the marker.",
+    file: "registry/hanging-footnote/hanging-footnote.tsx",
+    importFrom: "@/components/hanging-footnote",
+    demo: "/demos/hanging-footnote/",
+    added: "2026-12-04",
+    tags: ["text", "tooltip", "physics"],
+    usage: `import { HangingFootnote } from "@/components/hanging-footnote";
+
+export function Article() {
+  return (
+    <p>
+      The first clocks had no minute hand
+      <HangingFootnote note="Minute hands became common in the late 1600s.">1</HangingFootnote>
+      and struck only the hours.
+    </p>
+  );
+}`,
+    notes: [
+      "Put it straight after the word it annotates, inside running text. children is the marker (a number or *), note is the content.",
+      "The note can be any React content: text, a link, a small image.",
+      "Leave about 200px below a footnote's line on short pages, or give that note a shorter thread with length.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The marker, such as \"1\" or \"*\"." },
+      { name: "note", type: "ReactNode", default: "-", description: "The footnote content." },
+      { name: "length", type: "number", default: "46", description: "Thread length in px." },
+      { name: "width", type: "number", default: "260", description: "Card width in px." },
+      { name: "swing", type: "number", default: "1", description: "How strongly mouse movement swings the card. 0 keeps it still." },
+      { name: "cardStyle", type: "CSSProperties", default: "-", description: "Styles for the card (background, colour, font)." },
+      { name: "threadColor", type: "string", default: '"currentColor"', description: "Colour of the thread and its pin." },
+      { name: "markerStyle", type: "CSSProperties", default: "-", description: "Styles for the marker button." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A dark card on a short thread, in running serif text.", code: `<HangingFootnote note="Minute hands became common in the late 1600s.">1</HangingFootnote>` },
+      {
+        id: "card",
+        title: "Your own card",
+        description: "Restyle the card to match the page: here, warm paper on an ink background.",
+        code: `<HangingFootnote
+  note="The story comes from his student, decades later."
+  cardStyle={{ background: "#f4ead8", color: "#2b2118" }}
+  threadColor="#f4ead8"
+>
+  2
+</HangingFootnote>`,
+      },
+      {
+        id: "long",
+        title: "Longer thread, livelier swing",
+        description: "A longer thread hangs lower and swings slower; swing multiplies the push from the mouse.",
+        code: `<HangingFootnote note="…" length={90} width={320} swing={1.8}>3</HangingFootnote>`,
+      },
+      {
+        id: "marker",
+        title: "Marker style",
+        description: "Any marker and style: a filled asterisk here instead of the outlined number.",
+        code: `<HangingFootnote
+  note="…"
+  markerStyle={{ background: "#e5484d", borderColor: "#e5484d", color: "#fff" }}
+>
+  *
+</HangingFootnote>`,
+      },
+    ],
+    howItWorks: [
+      { title: "Drop", body: "On hover, focus or tap, the thread grows from the marker on an underdamped spring, so the card falls and bounces once." },
+      { title: "Hang", body: "The card hangs as a pendulum: gravity pulls it back to vertical while air drag slowly calms it." },
+      { title: "Swing", body: "Moving the mouse sideways pushes the card the other way, so it lags behind the pointer and swings." },
+      { title: "Lift", body: "Leave (or press Escape) and the thread shortens back into the marker; the card is removed once it's gone." },
+    ],
+    internals:
+      "A small physics loop runs on requestAnimationFrame only while the card is moving: a spring for the thread length and a damped pendulum for the angle, both written straight to transforms. The card isn't in the DOM at all while closed.",
+    accessibility: [
+      "The marker is a real button. Its note is linked with aria-describedby, so screen readers read the note even though the hanging card is decorative.",
+      "Keyboard: Tab to the marker to open it, Tab away or press Escape to close it.",
+      "Touch: tap the marker to open, tap again to close.",
+      "With reduced motion the card appears in place with no drop or swing.",
+    ],
+    faq: [
+      { q: "The card is cut off at the bottom of a box.", a: "A parent has overflow: hidden. Let it overflow, or give that footnote a shorter thread with length." },
+      { q: "It sits behind other content.", a: "The card uses z-index 30 within its stacking context. Raise it with cardStyle={{ zIndex: 50 }} or lower whatever covers it." },
+      { q: "I want it calmer.", a: "Set swing={0.4}, or swing={0} to only drop without swaying." },
+    ],
+  },
+  {
+    slug: "running-head",
+    title: "Running Head",
+    summary: "A printed page's running head for the web: section and folio roll over as you scroll.",
+    description:
+      "The line at the top of a printed page, made for the web. Once the reader is past the opening, a slim translucent bar appears with the publication's name, the section being read and a folio such as 03 / 07. When the section changes, the title and the number roll over like a mechanical counter, upward when reading on and downward when going back. A hairline under the bar fills as the section is read, and clicking the title opens the contents.",
+    file: "registry/running-head/running-head.tsx",
+    importFrom: "@/components/running-head",
+    demo: "/demos/running-head/",
+    added: "2026-12-04",
+    tags: ["scroll", "navigation", "editorial"],
+    usage: `import { RunningHead } from "@/components/running-head";
+
+export default function Article() {
+  return (
+    <>
+      <RunningHead title="The Quarterly" />
+      <main>
+        <section data-chapter="Opening">…</section>
+        <section data-chapter="The workshop">…</section>
+        <section data-chapter="Materials">…</section>
+      </main>
+    </>
+  );
+}`,
+    notes: [
+      "Mark sections with data-chapter=\"Title\", the same convention as Chapter Rail, so one page can use both.",
+      "It appears after the reader scrolls 70% of a screen (showAfter), like a book that leaves the running head off its opening page.",
+      "Sitting under a fixed navbar? Pass top with the navbar's height.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "title", type: "string", default: "-", description: "Publication or page name, shown on the left." },
+      { name: "attribute", type: "string", default: '"data-chapter"', description: "Attribute that marks sections and holds their titles." },
+      { name: "top", type: "number", default: "0", description: "Distance from the top of the window, px." },
+      { name: "showAfter", type: "number", default: "0.7", description: "Appears after scrolling this fraction of a screen. 0 shows it from the start." },
+      { name: "color", type: "string", default: '"#111"', description: "Text colour." },
+      { name: "background", type: "string", default: '"rgba(255,255,255,0.78)"', description: "Bar and menu background; translucent colours get a blur behind them." },
+      { name: "rule", type: "string", default: '"rgba(0,0,0,0.12)"', description: "Colour of the bottom hairline and menu border." },
+      { name: "progress", type: "string", default: '"#111"', description: "Colour of the reading-progress hairline." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Font for the section titles." },
+      { name: "monoFamily", type: "string", default: "system mono", description: "Font for the name and folio." },
+      { name: "maxWidth", type: "number", default: "1200", description: "Width of the bar's content, px." },
+      { name: "zIndex", type: "number", default: "45", description: "Stacking order." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Light and translucent, over an article. Scroll inside the frame; click the title for contents.", code: `<RunningHead title="The Quarterly" />` },
+      {
+        id: "dark",
+        title: "Dark",
+        description: "Colours for a dark page.",
+        code: `<RunningHead
+  title="The Quarterly"
+  color="#f5f5f5"
+  background="rgba(12,12,12,0.72)"
+  rule="rgba(255,255,255,0.14)"
+  progress="#f5f5f5"
+/>`,
+      },
+      {
+        id: "navbar",
+        title: "Under a navbar",
+        description: "With a fixed navbar, set top to its height so the running head tucks in below it.",
+        code: `<RunningHead title="The Quarterly" top={56} />`,
+      },
+      {
+        id: "always",
+        title: "Always on",
+        description: "showAfter={0} shows it from the first section, for pages without a cover.",
+        code: `<RunningHead title="Handbook" showAfter={0} />`,
+      },
+    ],
+    howItWorks: [
+      { title: "Hidden on the opening", body: "Like a book's first page, the opening has no running head. It slides down once the reader is under way." },
+      { title: "Reading", body: "The section whose top has passed under the bar is the current one; the hairline beneath fills as it's read." },
+      { title: "Turning", body: "When a new section takes over, its title and number roll in from below while the old ones roll out above. Scrolling back reverses it." },
+      { title: "Contents", body: "Clicking the title opens a list of every section; choosing one scrolls there and closes the list." },
+    ],
+    internals:
+      "Section positions are read once per frame while scrolling; the hairline is a transform, and React only re-renders when the section actually changes. The roll uses the Web Animations API on two stacked copies of the text.",
+    accessibility: [
+      "The section title is a button with aria-expanded and aria-haspopup; screen readers announce it as \"Section: …\".",
+      "The contents are real buttons; the current section is marked aria-current=\"location\". Escape and clicking outside close the list.",
+      "The folio is decorative and hidden from screen readers.",
+      "With reduced motion the titles switch without rolling.",
+    ],
+    faq: [
+      { q: "It never appears.", a: "Check your sections have data-chapter attributes, and that the page scrolls further than showAfter (70% of a screen by default). Try showAfter={0}." },
+      { q: "It covers my navbar.", a: "Set top to the navbar's height. If the navbar hides on scroll, top can follow it." },
+      { q: "The wrong section is highlighted.", a: "A section becomes current when its top passes under the bar. Make sure each data-chapter wraps the whole section, not only its heading." },
+    ],
+  },
+  {
+    slug: "type-specimen",
+    title: "Type Specimen",
+    summary: "A headline that shows its anatomy: metric guides and letter widths on hover.",
+    description:
+      "A headline that opens up like a type foundry's specimen sheet. Hover it and hairlines draw across at the ascender, cap height, x-height, baseline and descender, each labelled with its value in ems. Move along the word and each letter is boxed with its advance width. The numbers are measured from the font the browser is actually using, so they're right for any typeface, size or weight.",
+    file: "registry/type-specimen/type-specimen.tsx",
+    importFrom: "@/components/type-specimen",
+    demo: "/demos/type-specimen/",
+    added: "2026-12-04",
+    tags: ["text", "typography", "hover"],
+    usage: `import { TypeSpecimen } from "@/components/type-specimen";
+
+export function Hero() {
+  return (
+    <h1 style={{ fontSize: 140, fontWeight: 900 }}>
+      <TypeSpecimen>Typeset</TypeSpecimen>
+    </h1>
+  );
+}`,
+    notes: [
+      "For one line of display text: a word or a short phrase. It never wraps.",
+      "It inherits font, size and weight from where you put it, or style it directly with className or style.",
+      "Leave about 140px either side for the labels, which sit just past the ends of the guides.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "string", default: "-", description: "The text (one line)." },
+      { name: "show", type: '"hover" | "always"', default: '"hover"', description: "Show the guides on hover and focus, or keep them on." },
+      { name: "guide", type: "string", default: '"#e5484d"', description: "Colour of the guides and their labels." },
+      { name: "accent", type: "string", default: '"#e5484d"', description: "Colour of the letter box." },
+      { name: "overhang", type: "number", default: "40", description: "How far the guides run past the text, px." },
+      { name: "className", type: "string", default: "-", description: "Classes for the text." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the text." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A heavy grotesque. Hover it, then move along the letters.", code: `<TypeSpecimen>Typeset</TypeSpecimen>` },
+      {
+        id: "serif",
+        title: "A serif italic",
+        description: "The metrics follow the font, so a serif italic gets its own lines.",
+        code: `<TypeSpecimen guide="#2563eb" accent="#2563eb" style={{ fontFamily: "Georgia, serif", fontStyle: "italic" }}>
+  Quietly
+</TypeSpecimen>`,
+      },
+      { id: "always", title: "Always on", description: "show=\"always\" keeps the guides visible, for a specimen page.", code: `<TypeSpecimen show="always">Hamburg</TypeSpecimen>` },
+      {
+        id: "dark",
+        title: "On a dark page",
+        description: "Pick guide colours that suit the page.",
+        code: `<TypeSpecimen guide="#f5a524" accent="#f5a524">Aperture</TypeSpecimen>`,
+      },
+    ],
+    howItWorks: [
+      { title: "Measure", body: "The browser's text metrics give the height of real glyphs (H for cap height, x for x-height, p and g for the descender) in the exact font, size and weight." },
+      { title: "Find the baseline", body: "A zero-height marker sits on the baseline inside the text, so the guides line up with the type, not with the line box." },
+      { title: "Draw", body: "On hover the five guides draw across in turn, solid for the baseline and dashed for the rest, with their values in ems." },
+      { title: "Measure letters", body: "Each letter is its own span, so the letter under the pointer gets a box and its advance width." },
+    ],
+    internals:
+      "Metrics are measured with a canvas using the element's computed font, and measured again when web fonts finish loading or the element resizes. Nothing runs while you're not hovering; the guides animate with CSS transitions.",
+    accessibility: [
+      "Screen readers read the text as a single word (it has an aria-label); the per-letter spans and guides are hidden from them.",
+      "In hover mode it can be focused with Tab, which shows the guides as hover does.",
+      "The text keeps its real font and stays selectable.",
+    ],
+    faq: [
+      { q: "The lines are slightly off.", a: "A web font probably loaded after the first measurement. It re-measures when fonts are ready; if you load fonts some other way, remount it after they load." },
+      { q: "Labels are cut off.", a: "They sit past the ends of the guides. Give the text room on both sides, or reduce overhang." },
+      { q: "Can it wrap onto two lines?", a: "No. It's built for single-line display type, where the metrics read clearly." },
+    ],
+  },
+  {
+    slug: "pull-tab",
+    title: "Pull Tab",
+    summary: "A card with a ribbon tab: pull it down and the details slide out.",
+    description:
+      "A card with a grosgrain ribbon at its foot. Pull the ribbon down and a panel slides out from inside the card, following your hand with a little give at the end of its travel. Let go past halfway, or flick it, and it opens the rest of the way; otherwise it tucks back in. Pull up to close. A tap or Enter toggles it too.",
+    file: "registry/pull-tab/pull-tab.tsx",
+    importFrom: "@/components/pull-tab",
+    demo: "/demos/pull-tab/",
+    added: "2026-12-04",
+    tags: ["tactile", "disclosure", "card"],
+    usage: `import { PullTab } from "@/components/pull-tab";
+
+export function Product() {
+  return (
+    <PullTab
+      label="Specifications"
+      panel={<p>40 mm steel case, hand-wound movement, 30 m water resistance.</p>}
+    >
+      <div style={{ padding: 24 }}>
+        <h3>Dress watch</h3>
+        <p>$1,480</p>
+      </div>
+    </PullTab>
+  );
+}`,
+    notes: [
+      "children is the face of the card; panel is what slides out; label names it for screen readers (\"Show Specifications\").",
+      "Good for details people only sometimes want: specs, ingredients, terms, a changelog.",
+      "Style the card and panel with cardStyle and panelStyle, and the ribbon with ribbon and ribbonText.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The card's face." },
+      { name: "panel", type: "ReactNode", default: "-", description: "Content that slides out." },
+      { name: "label", type: "string", default: "-", description: "Accessible name for the panel, e.g. \"Specifications\"." },
+      { name: "tabText", type: "string", default: '"Pull"', description: "Word printed on the ribbon (it reads \"Close\" when open)." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Start open." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "Called when it opens or closes." },
+      { name: "ribbon", type: "string", default: '"#111"', description: "Ribbon colour." },
+      { name: "ribbonText", type: "string", default: '"#fff"', description: "Ribbon text colour." },
+      { name: "cardStyle", type: "CSSProperties", default: "-", description: "Styles for the card." },
+      { name: "panelStyle", type: "CSSProperties", default: "-", description: "Styles for the panel." },
+      { name: "width", type: "number | string", default: "380", description: "Card width." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A product card with its specifications. Drag the ribbon down, or click it.", code: `<PullTab label="Specifications" panel={<Specs />}>\n  <ProductCard />\n</PullTab>` },
+      {
+        id: "dark",
+        title: "Dark, with a coloured ribbon",
+        description: "Card, panel and ribbon all restyled.",
+        code: `<PullTab
+  label="Ingredients"
+  tabText="More"
+  ribbon="#7a1f1f"
+  cardStyle={{ background: "#1c1a17", color: "#f2ede4" }}
+  panelStyle={{ background: "#2a2621", color: "#e8e1d4" }}
+  panel={<Ingredients />}
+>
+  <Bar />
+</PullTab>`,
+      },
+      { id: "open", title: "Starts open", description: "defaultOpen shows the panel on load; pull up to tuck it away.", code: `<PullTab label="Terms" defaultOpen panel={<Terms />}>\n  <Plan />\n</PullTab>` },
+      {
+        id: "row",
+        title: "A row of cards",
+        description: "Each card keeps its own state, so they work side by side.",
+        code: `{plans.map((p) => (
+  <PullTab key={p.id} label={\`\${p.name} details\`} width={260} panel={<Details plan={p} />}>
+    <Plan plan={p} />
+  </PullTab>
+))}`,
+      },
+    ],
+    howItWorks: [
+      { title: "Pull", body: "Dragging the ribbon down opens the panel by exactly the distance you pull, and the ribbon tilts with sideways movement." },
+      { title: "Resist", body: "Past fully open, the panel gives only a little (and the ribbon stretches), so the end of travel feels physical." },
+      { title: "Release", body: "Let go past halfway, or flick downward, and a spring opens it the rest of the way; otherwise it springs closed." },
+      { title: "Close", body: "Pull the ribbon up, or tap it. The panel's content can't be tabbed into while it's tucked away." },
+    ],
+    internals:
+      "Pointer events with pointer capture drive the drag; a spring on requestAnimationFrame settles it, running only while moving. While open, a ResizeObserver keeps the panel fitted if its content changes size.",
+    accessibility: [
+      "The ribbon is a real button with aria-expanded and aria-controls, named \"Show …\" or \"Hide …\" from label.",
+      "Enter and Space toggle it; clicking without dragging toggles it too.",
+      "The closed panel is inert, so its links and buttons are skipped by Tab and screen readers.",
+      "With reduced motion the panel opens and closes without the spring.",
+    ],
+    faq: [
+      { q: "Dragging scrolls the page on my phone.", a: "The ribbon sets touch-action: none, so drags that start on it won't scroll. Make sure nothing on top of it is catching the touch." },
+      { q: "The panel is cut off.", a: "It sizes itself to its content. If a parent has a fixed height with overflow hidden, give it room." },
+      { q: "Can I control it from outside?", a: "Use defaultOpen for the starting state and onOpenChange to know when it changes." },
+    ],
+  },
 ];
 
 export const bySlug = (slug: string) => CATALOG.find((e) => e.slug === slug);

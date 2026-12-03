@@ -16,6 +16,62 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "hanging-footnote",
+      "type": "registry:component",
+      "title": "Hanging Footnote",
+      "description": "Inline footnote markers whose note drops on a thread and swings like a pendulum as the mouse moves, then settles.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/hanging-footnote/hanging-footnote.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "running-head",
+      "type": "registry:component",
+      "title": "Running Head",
+      "description": "A printed page's running head for the web: section title and folio roll over as you scroll, a hairline tracks the section, and the title opens a contents menu.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/running-head/running-head.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "type-specimen",
+      "type": "registry:component",
+      "title": "Type Specimen",
+      "description": "A headline that shows its anatomy on hover: guides at the ascender, cap height, x-height, baseline and descender, measured from the font in use, and per-letter widths.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/type-specimen/type-specimen.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pull-tab",
+      "type": "registry:component",
+      "title": "Pull Tab",
+      "description": "A card with a ribbon tab: pull it down and a details panel slides out with physical resistance; release past halfway to open.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/pull-tab/pull-tab.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
