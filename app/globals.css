@@ -28,15 +28,14 @@
   }
 }
 
-/* Pages with the chapter rail use its ruler instead of the browser scrollbar. */
-html:has([data-chapter]) {
+/* No browser scrollbar anywhere on the site (demos included); pages still scroll as normal. */
+html {
   scrollbar-width: none;
 }
-html:has([data-chapter])::-webkit-scrollbar {
+html::-webkit-scrollbar {
   display: none;
 }
 
-/* Scrollable without a visible bar (code panels). */
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
