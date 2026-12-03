@@ -36,6 +36,33 @@ html:has([data-chapter])::-webkit-scrollbar {
   display: none;
 }
 
+/* Scrollable without a visible bar (code panels). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A label that rolls up to a second copy on hover or keyboard focus. */
+.roll {
+  display: grid;
+  overflow: hidden;
+}
+.roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.5s var(--ease-snap);
+}
+.roll > span + span {
+  transform: translateY(110%);
+}
+:is(.group:hover, .group:focus-visible) .roll > span:first-child {
+  transform: translateY(-110%);
+}
+:is(.group:hover, .group:focus-visible) .roll > span + span {
+  transform: none;
+}
+
 @utility label {
   @apply font-mono text-xs font-medium tracking-[0.2em] uppercase text-neutral-500;
 }

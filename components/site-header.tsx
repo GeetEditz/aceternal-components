@@ -13,15 +13,13 @@ export function SiteHeader() {
       >
         <Link href="/" className="mr-2 flex items-center gap-2 text-sm font-extrabold tracking-[-0.03em]">
           <Logo className="size-6" />
-          <span>
-            Aceternal <span className="text-neutral-500">Components</span>
-          </span>
+          <span>Aceternal</span>
         </Link>
         <Link href="/#library" className="hidden rounded-full px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-white sm:block">
           Components
         </Link>
         <a href={MAIN_SITE} className="hidden rounded-full px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-white sm:block">
-          Aceternal
+          aceternal.in ↗
         </a>
         <a
           href={REPO}

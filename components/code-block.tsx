@@ -8,7 +8,7 @@ export function CodeBlock({ code, filename, maxHeight }: { code: string; filenam
         <span className="font-mono text-xs text-neutral-500">{filename ?? "code"}</span>
         <CopyButton text={code} label={`Copy ${filename ?? "code"}`} />
       </div>
-      <pre className="overflow-auto p-4 font-mono text-[13px] leading-[1.7] text-neutral-200" style={maxHeight ? { maxHeight } : undefined}>
+      <pre className="no-scrollbar [mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)] overflow-auto p-4 font-mono text-[13px] leading-[1.7] text-neutral-200" style={maxHeight ? { maxHeight } : undefined}>
         <code>{code}</code>
       </pre>
     </div>
