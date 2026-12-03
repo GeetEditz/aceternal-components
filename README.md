@@ -22,6 +22,7 @@ Free and open source under MIT. Published one at a time.
 | [**Receipt Printer**](https://components.aceternal.in/components/receipt-printer/) | A receipt that prints line by line and tears off into a full-screen view. | `npx shadcn@latest add https://components.aceternal.in/r/receipt-printer.json` |
 | [**Roll Text**](https://components.aceternal.in/components/roll-text/) | Link text whose letters roll over one by one on hover, sliding or turning on a small drum. | `npx shadcn@latest add https://components.aceternal.in/r/roll-text.json` |
 | [**Aura**](https://components.aceternal.in/components/aura/) | The screen's edge lights up in drifting colour, with a chime, like a voice assistant listening. | `npx shadcn@latest add https://components.aceternal.in/r/aura.json` |
+| [**Notification Stack**](https://components.aceternal.in/components/notification-stack/) | Notifications kept as a neat stack that fans out on hover, with swipe to dismiss. | `npx shadcn@latest add https://components.aceternal.in/r/notification-stack.json` |
 
 ## Using a component
 

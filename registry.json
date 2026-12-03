@@ -128,6 +128,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "Notifications kept as a neat stack that fans out on hover, with new ones dropping in on top and swipe to dismiss.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/notification-stack/notification-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

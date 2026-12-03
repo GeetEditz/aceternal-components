@@ -848,6 +848,74 @@ export function Assistant() {
       { q: "Can it glow around a single element?", a: "Aura is made for the edge of the screen. For an element, put it in a container with position: relative and pass style={{ position: \"absolute\" }}." },
     ],
   },
+  {
+    slug: "notification-stack",
+    title: "Notification Stack",
+    category: "Interface",
+    summary: "Notifications kept as a neat stack that fans out on hover, with swipe to dismiss.",
+    description:
+      "A feed of notifications kept as a stack: the newest in front, two peeking behind, and new ones dropping in on top. Hover, focus or tap it and it fans out into a list. Drag a card sideways to dismiss it (a short drag springs back), or clear them all. Unread ones carry a pulsing dot, and times read \"now\", \"2m ago\" and so on.",
+    file: "registry/notification-stack/notification-stack.tsx",
+    importFrom: "@/components/notification-stack",
+    demo: "/demos/notification-stack/",
+    added: "2026-12-04",
+    tags: ["notifications", "list", "gesture"],
+    usage: `import { useState } from "react";
+import { NotificationStack, type Notice } from "@/components/notification-stack";
+
+export function Inbox({ initial }: { initial: Notice[] }) {
+  const [items, setItems] = useState(initial);
+  return (
+    <NotificationStack
+      items={items}
+      onDismiss={(id) => setItems((list) => list.filter((n) => n.id !== id))}
+      onClear={() => setItems([])}
+      onExpand={() => setItems((list) => list.map((n) => ({ ...n, unread: false })))}
+    />
+  );
+}`,
+    notes: [
+      "You own the list: pass items newest first, and update it in onDismiss, onClear and onExpand.",
+      "To show a new notification, put it at the front of items; it drops in on top of the stack.",
+      "Each notice takes an icon (any React node) and a color for its tile, which can be a gradient.",
+      "React only, no Tailwind, animation library or icon package. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "Notice[]", default: "-", description: "Notifications, newest first. Notice: { id, app, title, message, at, unread?, icon?, color? }." },
+      { name: "onDismiss", type: "(id) => void", default: "-", description: "Called when a card is swiped away." },
+      { name: "onClear", type: "() => void", default: "-", description: "Called by Clear all, after the cards fade out." },
+      { name: "onExpand", type: "() => void", default: "-", description: "Called when the stack opens, e.g. to mark everything read." },
+      { name: "title", type: "string", default: '"Notifications"', description: "Heading, also the list's accessible name." },
+      { name: "width", type: "number", default: "380", description: "Width in px." },
+      { name: "theme", type: '"light" | "dark"', default: '"light"', description: "Colour scheme." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A live feed: a new notification arrives every few seconds. Hover to fan it out; drag a card sideways to dismiss it.", code: `<NotificationStack items={items} onDismiss={dismiss} onClear={clear} onExpand={markRead} />` },
+      { id: "dark", title: "Dark", description: "The dark theme.", code: `<NotificationStack theme="dark" items={items} onDismiss={dismiss} />` },
+      { id: "quiet", title: "No new arrivals", description: "A fixed list of four, for an inbox that isn't live.", code: `<NotificationStack items={inbox} onDismiss={dismiss} onClear={clear} />` },
+      { id: "narrow", title: "Narrow", description: "A smaller width for a sidebar or a phone.", code: `<NotificationStack width={320} items={items} onDismiss={dismiss} />` },
+    ],
+    howItWorks: [
+      { title: "Stack", body: "The newest notification sits in front. The next two peek out below it, each a little smaller; any more wait out of sight." },
+      { title: "Arrive", body: "A new notification drops in from above and the others step back to make room." },
+      { title: "Fan out", body: "Hover, focus or tap and the stack opens into a list, growing to fit. Move away and it closes." },
+      { title: "Dismiss", body: "Drag a card sideways. Past a point, or with a quick flick, it flies off; otherwise it springs back." },
+    ],
+    internals:
+      "Cards are absolutely positioned and moved with CSS transforms on a springy easing; arrivals use the Web Animations API. Dragging uses pointer capture and measures the flick speed. Times refresh every 15 seconds.",
+    accessibility: [
+      "The stack is a list with an accessible name, and it can be focused; focusing it fans it out, and Tab moves through the cards.",
+      "Cards behind the front one are inert while the stack is closed.",
+      "Unread dots carry hidden \"Unread\" text, and the count is announced as it changes.",
+      "With reduced motion, cards move without the spring and the dots don't pulse.",
+    ],
+    faq: [
+      { q: "New notifications don't animate in.", a: "Give each notice a stable, unique id. Reusing ids makes React keep the old card." },
+      { q: "Dragging scrolls the page sideways.", a: "The cards set touch-action: pan-y, so horizontal drags go to the card. Make sure nothing on top catches the touch." },
+      { q: "How many does it show?", a: "All of them when open. Closed, the front one and two behind it; keep your list short, or trim it, as the demo does at four." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
@@ -855,6 +923,7 @@ export const CATEGORIES = [
   { name: "Scroll & navigation", blurb: "Finding your place in a long page." },
   { name: "Tactile & product", blurb: "Paper, cord and print: things you pull, tear and turn over." },
   { name: "Light & sound", blurb: "Glow and sound for an interface that is listening or working." },
+  { name: "Interface", blurb: "Everyday app pieces, with motion that makes them feel physical." },
 ];
 
 export const bySlug = (slug: string) => CATALOG.find((e) => e.slug === slug);
