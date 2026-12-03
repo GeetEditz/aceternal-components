@@ -212,10 +212,32 @@ export default function Home() {
             <h2 className={H2}>Four rules, every component.</h2>
             <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-black/15 bg-black/15 sm:grid-cols-2">
               {PRINCIPLES.map((p) => (
-                <li key={p.n} className="bg-white p-8">
-                  <p className="font-mono text-xs text-neutral-500">{p.n}</p>
-                  <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.035em]">{p.title}</h3>
-                  <p className="mt-2 text-neutral-600">{p.body}</p>
+                <li key={p.n} className="group relative isolate overflow-hidden bg-white p-8 sm:min-h-[230px]">
+                  {/* Black fill rising from the bottom. */}
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-black transition-transform duration-500 ease-snap group-hover:scale-y-100 group-focus-visible:scale-y-100"
+                  />
+                  {/* Big number sliding in from the corner. */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-2 -bottom-8 translate-x-6 translate-y-6 text-[9rem] leading-none font-black tracking-[-0.06em] text-transparent opacity-0 transition-all duration-700 ease-snap [-webkit-text-stroke:1px_rgba(255,255,255,0.28)] group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100"
+                  >
+                    {p.n}
+                  </span>
+                  <p className="font-mono text-xs text-neutral-500 transition-colors duration-500 group-hover:text-neutral-400 group-focus-visible:text-neutral-400">
+                    {p.n}
+                  </p>
+                  <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.035em] transition-[color,transform] duration-500 ease-snap group-hover:translate-x-1 group-hover:text-white group-focus-visible:text-white">
+                    {p.title}
+                  </h3>
+                  <span
+                    aria-hidden
+                    className="mt-3 block h-px w-10 origin-left scale-x-0 bg-white transition-transform delay-100 duration-500 ease-snap group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                  />
+                  <p className="relative mt-3 max-w-[40ch] text-neutral-600 transition-colors duration-500 group-hover:text-neutral-300 group-focus-visible:text-neutral-300">
+                    {p.body}
+                  </p>
                 </li>
               ))}
             </ul>
