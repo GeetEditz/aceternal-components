@@ -22,7 +22,6 @@ const PRINCIPLES = [
 
 export default function Home() {
   const first = CATALOG[0]!;
-  const latest = CATALOG[CATALOG.length - 1]!;
   return (
     <>
       {/* The first published component runs this page's right edge. */}
@@ -62,70 +61,11 @@ export default function Home() {
               <span className="text-neutral-400">One at a time.</span>
             </h2>
             <p className="mt-5 max-w-[50ch] text-lg text-neutral-600">
-              Each component ships with a live demo, its props and a one-line install. Here&apos;s the latest.
+              Each component ships with a live demo, its props and a one-line install. Open one to see it move.
             </p>
 
-            {/* Spotlight: the newest component. */}
-            <article className="group/card mt-14 grid overflow-hidden rounded-[28px] border border-black/12 bg-neutral-50 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.35)] lg:grid-cols-[1.35fr_1fr]">
-              <Link
-                href={`/components/${latest.slug}/`}
-                aria-label={`${latest.title}: open the docs`}
-                className="relative block h-[300px] overflow-hidden bg-black sm:h-[400px] lg:h-auto lg:min-h-[440px]"
-              >
-                {/* A live, shrunken copy of the demo; it zooms in a touch on hover. */}
-                <iframe
-                  src={latest.demo}
-                  title=""
-                  tabIndex={-1}
-                  aria-hidden
-                  loading="lazy"
-                  className="pointer-events-none absolute top-0 left-0 h-[200%] w-[200%] origin-top-left scale-[0.5] border-0 transition-transform duration-700 ease-snap group-hover/card:scale-[0.515]"
-                />
-                <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[11px] font-medium text-black backdrop-blur">
-                  ● Live demo
-                </span>
-              </Link>
-
-              <div className="flex flex-col p-8 sm:p-10">
-                <p className="flex items-center gap-3 font-mono text-xs text-neutral-500">
-                  <span>No. {String(CATALOG.indexOf(latest) + 1).padStart(3, "0")}</span>
-                  <span className="rounded-full bg-black px-2 py-0.5 text-[10px] font-medium tracking-[0.15em] text-white uppercase">New</span>
-                  <span className="ml-auto">{latest.added}</span>
-                </p>
-                <h3 className="mt-5 text-[clamp(2rem,3.4vw,2.8rem)] leading-none font-black tracking-[-0.045em]">{latest.title}</h3>
-                <p className="mt-4 text-lg leading-[1.5] text-neutral-600">{latest.summary}</p>
-                <p className="mt-5 flex flex-wrap gap-2">
-                  {latest.tags.map((t) => (
-                    <span key={t} className="rounded-full border border-black/15 bg-white px-2.5 py-0.5 font-mono text-[11px] text-neutral-600">
-                      {t}
-                    </span>
-                  ))}
-                </p>
-                <div className="mt-auto pt-8">
-                  <InstallTabs url={installUrl(latest.slug)} />
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <Link
-                      href={`/components/${latest.slug}/`}
-                      className="group inline-flex h-11 items-center gap-2 rounded-full bg-black px-5 text-sm font-semibold text-white hover:bg-neutral-800"
-                    >
-                      View docs
-                      <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                        →
-                      </span>
-                    </Link>
-                    <a
-                      href={latest.demo}
-                      className="inline-flex h-11 items-center rounded-full border border-black/20 px-5 text-sm font-semibold hover:bg-black/5"
-                    >
-                      Full demo ↗
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
             {/* Index: every component, numbered, plus the next slot. */}
-            <div className="mt-16">
+            <div className="mt-14">
               <p className="flex items-baseline justify-between border-b-2 border-black pb-3 font-mono text-xs tracking-[0.15em] text-neutral-500 uppercase">
                 <span>Index</span>
                 <span>
