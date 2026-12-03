@@ -107,7 +107,8 @@ export function ChapterRail({
   }, [selector]);
 
   useEffect(() => {
-    if (!titles.length || !stackRef.current) return;
+    // With no chapters on the page, the ruler still runs on its own.
+    if (!stackRef.current) return;
     const stack = stackRef.current;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const els = [...document.querySelectorAll<HTMLElement>(selector)];
