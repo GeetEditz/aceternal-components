@@ -58,11 +58,22 @@ export function InstallSteps() {
           <div className="mt-5">
             <CodeBlock filename="page.tsx" code={tweak} />
           </div>
-          <a href={`/components/${e.slug}/`} className="mt-4 inline-block text-sm text-neutral-400 underline-offset-4 hover:text-white hover:underline">
-            All {e.title} props and examples →
-          </a>
         </li>
       </ol>
+      <div key={`${slug}-more`} className="animate-fade-up mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-[56ch] text-neutral-400">
+          Every prop, live example and accessibility note for <span className="text-white">{e.title}</span> is on its page.
+        </p>
+        <a
+          href={`/components/${e.slug}/`}
+          className="group inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full bg-white px-5 text-sm font-semibold text-black hover:bg-neutral-200 sm:self-auto"
+        >
+          Open {e.title} docs
+          <span aria-hidden className="transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </a>
+      </div>
     </>
   );
 }
