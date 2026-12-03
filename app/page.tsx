@@ -43,7 +43,7 @@ export default function Home() {
               with a single <code>shadcn</code> command, then make it yours.
             </p>
             <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-4 [animation-delay:240ms]">
-              <BrowseButton href="#library">Browse components</BrowseButton>
+              <BrowseButton href="/components/">Browse components</BrowseButton>
               <a href={REPO} className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/25 px-6 font-semibold hover:bg-white/10">
                 <GitHubIcon className="size-5" />
                 Star on GitHub
