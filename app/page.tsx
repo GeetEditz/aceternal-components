@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { BrowseButton } from "@/components/browse-button";
 import { CodeBlock } from "@/components/code-block";
+import { HeroTitle } from "@/components/hero-title";
 import { GitHubIcon } from "@/components/icons";
 import { InstallTabs } from "@/components/install-tabs";
 import { SiteFooter } from "@/components/site-footer";
@@ -33,11 +34,7 @@ export default function Home() {
         <section data-chapter="Aceternal" className="flex min-h-dvh flex-col justify-center px-4 pt-32 pb-20 sm:px-10 lg:pr-[190px]">
           <div className="mx-auto w-full max-w-[1200px]">
             <p className="label animate-fade-up">Aceternal Components · free &amp; open source</p>
-            <h1 className="animate-fade-up mt-6 text-[clamp(3rem,9vw,8.5rem)] leading-[0.9] font-black tracking-[-0.055em] [animation-delay:80ms]">
-              Components
-              <br />
-              <span className="text-neutral-600">that move.</span>
-            </h1>
+            <HeroTitle />
             <p className="animate-fade-up mt-8 max-w-[52ch] text-xl leading-[1.5] text-neutral-400 [animation-delay:160ms]">
               React components with motion, built for real sites and published one at a time. Copy one into your project
               with a single <code>shadcn</code> command, then make it yours.

@@ -63,6 +63,51 @@ html:has([data-chapter])::-webkit-scrollbar {
   transform: none;
 }
 
+/* Hero headline (components/hero-title.tsx). */
+.hero-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0.04em 0.1em;
+  margin: -0.06em -0.04em -0.1em;
+}
+.hero-rise {
+  display: inline-block;
+  animation: hero-rise 1s var(--ease-snap) both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(110%) rotate(6deg);
+  }
+}
+.hero-word {
+  display: inline-block;
+  perspective: 600px;
+  white-space: nowrap;
+}
+.hero-flip {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: hero-flip-in 0.7s var(--ease-snap) both;
+}
+.hero-word[data-leaving] .hero-flip {
+  animation: hero-flip-out 0.4s cubic-bezier(0.6, 0, 0.8, 0.4) both;
+}
+@keyframes hero-flip-in {
+  from {
+    opacity: 0;
+    transform: translateY(45%) rotateX(-95deg);
+    filter: blur(6px);
+  }
+}
+@keyframes hero-flip-out {
+  to {
+    opacity: 0;
+    transform: translateY(-40%) rotateX(80deg);
+    filter: blur(6px);
+  }
+}
+
 @utility label {
   @apply font-mono text-xs font-medium tracking-[0.2em] uppercase text-neutral-500;
 }
