@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "aceternal",
+  "homepage": "https://components.aceternal.in",
+  "items": [
+    {
+      "name": "chapter-rail",
+      "type": "registry:component",
+      "title": "Chapter Rail",
+      "description": "Section titles that wait at the bottom right, rise up the screen edge as you scroll and curl into a stack at the top right, with a ruler scrollbar. Titles jump to their section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/chapter-rail/chapter-rail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

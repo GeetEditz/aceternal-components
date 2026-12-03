@@ -1,0 +1,36 @@
+{
+  "name": "aceternal-components",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@10.6.2",
+  "scripts": {
+    "dev": "next dev",
+    "registry:build": "shadcn build",
+    "build": "shadcn build && next build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm typecheck && pnpm lint && pnpm build"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["sharp", "unrs-resolver", "@tailwindcss/oxide"]
+  },
+  "dependencies": {
+    "geist": "^1.9.2",
+    "next": "15.5.29",
+    "react": "19",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "22",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "eslint": "9",
+    "eslint-config-next": "15.5.29",
+    "shadcn": "latest",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
