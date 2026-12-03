@@ -100,6 +100,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "roll-text",
+      "type": "registry:component",
+      "title": "Roll Text",
+      "description": "Link text whose letters roll over one by one on hover, sliding or turning on a small drum, to the same word or a new one.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/roll-text/roll-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "aura",
+      "type": "registry:component",
+      "title": "Aura",
+      "description": "The screen's edge lights up in drifting colour with a chime, like a voice assistant listening.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/aura/aura.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

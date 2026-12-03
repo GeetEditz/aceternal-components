@@ -20,6 +20,8 @@ Free and open source under MIT. Published one at a time.
 | [**Pull Tab**](https://components.aceternal.in/components/pull-tab/) | A card with a ribbon tab: pull it down and the details slide out. | `npx shadcn@latest add https://components.aceternal.in/r/pull-tab.json` |
 | [**Swing Tag**](https://components.aceternal.in/components/swing-tag/) | A card-stock price tag on a cord that swings as you move past and turns over to show its back. | `npx shadcn@latest add https://components.aceternal.in/r/swing-tag.json` |
 | [**Receipt Printer**](https://components.aceternal.in/components/receipt-printer/) | A receipt that prints line by line and tears off into a full-screen view. | `npx shadcn@latest add https://components.aceternal.in/r/receipt-printer.json` |
+| [**Roll Text**](https://components.aceternal.in/components/roll-text/) | Link text whose letters roll over one by one on hover, sliding or turning on a small drum. | `npx shadcn@latest add https://components.aceternal.in/r/roll-text.json` |
+| [**Aura**](https://components.aceternal.in/components/aura/) | The screen's edge lights up in drifting colour, with a chime, like a voice assistant listening. | `npx shadcn@latest add https://components.aceternal.in/r/aura.json` |
 
 ## Using a component
 

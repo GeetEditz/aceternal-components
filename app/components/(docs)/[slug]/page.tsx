@@ -245,7 +245,7 @@ export default async function ComponentPage({ params }: Params) {
                 ← {prev.title}
               </Link>
             ) : (
-              <Link href="/components/" className="text-neutral-400 hover:text-white">
+              <Link href="/components/introduction/" className="text-neutral-400 hover:text-white">
                 ← Introduction
               </Link>
             )}

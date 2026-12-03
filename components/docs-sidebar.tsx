@@ -29,7 +29,7 @@ export function DocsSidebar() {
   return (
     <nav aria-label="Documentation" className="text-sm">
       <p className="px-3 font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">Getting started</p>
-      <ul className="mt-2 space-y-0.5">{item("/components/", "Introduction")}</ul>
+      <ul className="mt-2 space-y-0.5">{item("/components/introduction/", "Introduction")}</ul>
       <p className="mt-8 px-3 font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">Components</p>
       <ul className="mt-2 space-y-0.5">{CATALOG.map((c) => item(`/components/${c.slug}/`, c.title, c.slug === latest ? "New" : undefined))}</ul>
     </nav>

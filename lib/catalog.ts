@@ -24,6 +24,8 @@ export type Entry = {
   demo: string;
   /** Released, YYYY-MM-DD. */
   added: string;
+  /** Section on the components gallery. */
+  category: string;
   tags: string[];
   usage: string;
   notes: string[];
@@ -41,6 +43,7 @@ export type Entry = {
 export const CATALOG: Entry[] = [
   {
     slug: "chapter-rail",
+    category: "Scroll & navigation",
     title: "Chapter Rail",
     summary: "Section titles that rise up the screen edge as you scroll, with a ruler scrollbar.",
     description:
@@ -153,6 +156,7 @@ export default function Page() {
   },
   {
     slug: "hanging-footnote",
+    category: "Type & editorial",
     title: "Hanging Footnote",
     summary: "Footnote markers whose note drops on a thread and swings as you move the mouse.",
     description:
@@ -243,6 +247,7 @@ export function Article() {
   },
   {
     slug: "running-head",
+    category: "Scroll & navigation",
     title: "Running Head",
     summary: "A printed page's running head for the web: section and folio roll over as you scroll.",
     description:
@@ -335,6 +340,7 @@ export default function Article() {
   },
   {
     slug: "type-specimen",
+    category: "Type & editorial",
     title: "Type Specimen",
     summary: "A headline that shows its anatomy: metric guides and letter widths on hover.",
     description:
@@ -407,6 +413,7 @@ export function Hero() {
   },
   {
     slug: "pull-tab",
+    category: "Tactile & product",
     title: "Pull Tab",
     summary: "A card with a ribbon tab: pull it down and the details slide out.",
     description:
@@ -501,6 +508,7 @@ export function Product() {
   },
   {
     slug: "swing-tag",
+    category: "Tactile & product",
     title: "Swing Tag",
     summary: "A card-stock price tag on a cord that swings as you move past, and turns over to show its back.",
     description:
@@ -607,6 +615,7 @@ export function Product() {
   },
   {
     slug: "receipt-printer",
+    category: "Tactile & product",
     title: "Receipt Printer",
     summary: "A receipt that prints line by line out of a small printer, and tears off into a full-screen view.",
     description:
@@ -699,6 +708,153 @@ export function Confirmation() {
       { q: "The paper is cut off at the bottom.", a: "The receipt grows downward as it prints. Leave room below it, or let the page scroll." },
     ],
   },
+  {
+    slug: "roll-text",
+    title: "Roll Text",
+    category: "Type & editorial",
+    summary: "Link text whose letters roll over one by one on hover, sliding or turning on a small drum.",
+    description:
+      "Hover or focus a link and its letters roll over one at a time, left to right, to show the next face: the same word again, or a different one. Two styles: slide, where each letter slides up and out as the next slides in, and drum, where each letter turns a quarter on a small cylinder. The new text keeps its own spacing, so the two words can be different lengths, and it rolls back the other way when you leave.",
+    file: "registry/roll-text/roll-text.tsx",
+    importFrom: "@/components/roll-text",
+    demo: "/demos/roll-text/",
+    added: "2026-12-04",
+    tags: ["text", "hover", "navigation"],
+    usage: `import { RollText } from "@/components/roll-text";
+
+export function Nav() {
+  return (
+    <nav>
+      <a href="/work">
+        <RollText text="Work" />
+      </a>
+      <a href="/contact">
+        <RollText text="Get in touch" to="Say hello →" toColor="#7dd3fc" />
+      </a>
+    </nav>
+  );
+}`,
+    notes: [
+      "Put it inside a link or button: it reacts to hover and keyboard focus on itself, which fills the link.",
+      "Leave out to and the same word rolls back into view; pass to for a different word.",
+      "Screen readers read text, the resting label.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "text", type: "string", default: "-", description: "The text at rest." },
+      { name: "to", type: "string", default: "text", description: "The text that rolls into view." },
+      { name: "variant", type: '"slide" | "drum"', default: '"slide"', description: "Slide up and out, or turn on a small drum." },
+      { name: "stagger", type: "number", default: "28", description: "Delay between letters, ms." },
+      { name: "duration", type: "number", default: "520", description: "Length of each letter's roll, ms." },
+      { name: "reverse", type: "boolean", default: "true", description: "Roll back right to left on leave." },
+      { name: "toColor", type: "string", default: "-", description: "Colour of the incoming text." },
+      { name: "as", type: "ElementType", default: '"span"', description: "Element to render." },
+      { name: "className", type: "string", default: "-", description: "Class for the element." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the element." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Navigation links that roll over to themselves.", code: `<a href="/work">\n  <RollText text="Work" />\n</a>` },
+      { id: "drum", title: "Drum", description: "Each letter turns a quarter on a small cylinder.", code: `<RollText variant="drum" text="Components" stagger={34} duration={620} />` },
+      {
+        id: "swap",
+        title: "A different word",
+        description: "Roll to new text, in its own colour. The two can differ in length.",
+        code: `<RollText text="Get in touch" to="Say hello →" toColor="#7dd3fc" />`,
+      },
+      { id: "small", title: "Small caps and buttons", description: "Tighter timing for small text, and inside a button.", code: `<button>\n  <RollText text="Subscribe" to="Thank you" stagger={22} />\n</button>` },
+    ],
+    howItWorks: [
+      { title: "Two layers", body: "The resting text and the next text sit on top of each other, each split into letters with its own spacing." },
+      { title: "Roll", body: "On hover or focus, letters of the resting text leave one after another while letters of the next text arrive." },
+      { title: "Back", body: "On leave it runs in reverse, right to left, so the motion feels like it's unwinding." },
+    ],
+    internals:
+      "Plain CSS transitions on transform, with a per-letter transition-delay for the stagger. The slide style clips to the line; the drum style uses perspective and rotateX around a point behind the letter.",
+    accessibility: [
+      "The element carries aria-label with the resting text; the animated letters are hidden from screen readers.",
+      "It responds to keyboard focus as well as hover.",
+      "With reduced motion the text swaps without rolling.",
+    ],
+    faq: [
+      { q: "The tops of letters are cut off.", a: "The slide style clips to the line height. Give the link a line-height of at least 1.1." },
+      { q: "It doesn't react when I hover the link's padding.", a: "It listens on its own box. Make it fill the link, or put the padding on the RollText with className." },
+      { q: "Can it roll on scroll instead?", a: "Not built in; it's driven by hover and focus." },
+    ],
+  },
+  {
+    slug: "aura",
+    title: "Aura",
+    category: "Light & sound",
+    summary: "The screen's edge lights up in drifting colour, with a chime, like a voice assistant listening.",
+    description:
+      "A glow around the edge of the screen that says the app is listening or working. Soft colour pools along the edges and drifts slowly around them, brightest at the very edge and fading inward, with rounded corners on the inside. Turning it on sweeps it in with a flare and a short chime; turning it off fades it out with a softer one. The chime is made in the browser, so there's no audio file.",
+    file: "registry/aura/aura.tsx",
+    importFrom: "@/components/aura",
+    demo: "/demos/aura/",
+    added: "2026-12-04",
+    tags: ["ai", "glow", "sound"],
+    usage: `import { useState } from "react";
+import { Aura } from "@/components/aura";
+
+export function Assistant() {
+  const [listening, setListening] = useState(false);
+  return (
+    <>
+      <button onClick={() => setListening((l) => !l)}>
+        {listening ? "Stop" : "Ask the assistant"}
+      </button>
+      <Aura active={listening} />
+    </>
+  );
+}`,
+    notes: [
+      "Aura is a fixed overlay over the whole screen. It doesn't catch clicks, so the page stays usable underneath.",
+      "Toggle active from a click: browsers only allow sound after the person has interacted with the page.",
+      "Use sound={false} for a silent glow, e.g. while a request is running.",
+      "auraChime(\"on\" | \"off\") is exported if you want the sound on its own.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "active", type: "boolean", default: "-", description: "On or off." },
+      { name: "colors", type: "string[]", default: "blue → violet → red → orange", description: "Colours around the edge." },
+      { name: "spread", type: "number", default: "60", description: "How far the glow reaches in from the edge, px." },
+      { name: "speed", type: "number", default: "0.14", description: "Turns of the colour around the screen per second." },
+      { name: "sound", type: "boolean", default: "true", description: "Chime when it turns on and off." },
+      { name: "volume", type: "number", default: "0.18", description: "Chime volume, 0 to 1." },
+      { name: "zIndex", type: "number", default: "50", description: "Stacking order of the overlay." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the overlay." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "An assistant button. Turn your sound on and tap it.", code: `<button onClick={() => setOn((o) => !o)}>Ask the assistant</button>\n<Aura active={on} />` },
+      { id: "cool", title: "Cool colours", description: "Cyan, blue, violet and mint.", code: `<Aura active={on} colors={["#00d4ff", "#3b6cff", "#7b4dff", "#00ffa3"]} />` },
+      { id: "thinking", title: "While it's thinking", description: "A silent glow that shows only while a request runs.", code: `<Aura active={isLoading} sound={false} />` },
+      { id: "light", title: "On a light page", description: "It works on light backgrounds too; a little more spread helps.", code: `<Aura active={on} spread={70} />` },
+    ],
+    howItWorks: [
+      { title: "Wake", body: "When it turns on, the glow sweeps in from past the edge, flares once and settles, with a rising chime." },
+      { title: "Drift", body: "The colours travel slowly around the edge of the screen while it's on." },
+      { title: "Fade", body: "Turned off, it fades out with a softer, falling chime." },
+    ],
+    internals:
+      "A conic gradient painted on a masked band that starts past the viewport edge; blurring a wrapper around it makes the glow brightest at the edge and fade inward. A requestAnimationFrame loop turns the gradient only while it's on. The chime is two or three oscillator notes with soft envelopes in Web Audio.",
+    accessibility: [
+      "The overlay is hidden from screen readers and ignores the pointer. Tell people what's happening in your own UI too, e.g. \"Listening…\" on the button.",
+      "With reduced motion the colour doesn't drift and there's no sweep; it simply fades in and out.",
+      "The chime plays only in response to someone's own click.",
+    ],
+    faq: [
+      { q: "There's no sound.", a: "Browsers block audio until the person interacts with the page. Toggle active from a click handler, and check the volume." },
+      { q: "It covers my modal.", a: "Lower zIndex below your modal's, or raise the modal." },
+      { q: "Can it glow around a single element?", a: "Aura is made for the edge of the screen. For an element, put it in a container with position: relative and pass style={{ position: \"absolute\" }}." },
+    ],
+  },
+];
+
+export const CATEGORIES = [
+  { name: "Type & editorial", blurb: "Footnotes, specimens and the details of a printed page." },
+  { name: "Scroll & navigation", blurb: "Finding your place in a long page." },
+  { name: "Tactile & product", blurb: "Paper, cord and print: things you pull, tear and turn over." },
+  { name: "Light & sound", blurb: "Glow and sound for an interface that is listening or working." },
 ];
 
 export const bySlug = (slug: string) => CATALOG.find((e) => e.slug === slug);
