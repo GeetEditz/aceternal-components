@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { ChapterRail } from "@/registry/chapter-rail/chapter-rail";
+
 import { CATALOG, CATEGORIES, type Entry } from "@/lib/catalog";
 
 const NEW = 3;
@@ -46,7 +48,7 @@ function Card({ e }: { e: Entry }) {
 function Section({ title, blurb, items }: { title: string; blurb: string; items: Entry[] }) {
   if (!items.length) return null;
   return (
-    <section className="mt-20 first:mt-0">
+    <section data-chapter={title} className="mt-20 first:mt-0">
       <h2 className="flex items-start gap-1.5 text-[1.35rem] font-bold tracking-[-0.03em] text-white">
         {title}
         <sup className="mt-1.5 font-mono text-[10px] font-normal text-neutral-500">[{items.length}]</sup>
@@ -85,6 +87,8 @@ export function Gallery() {
 
   return (
     <main className="mx-auto max-w-[1120px] px-4 pt-36 pb-48 sm:px-8">
+      {/* Our signature rail; it re-reads the sections when the filters change them. */}
+      <ChapterRail key={filtering ? `f:${results.map((e) => e.slug).join()}` : "all"} fontFamily="var(--font-geist-sans)" monoFamily="var(--font-geist-mono)" />
       <header className="mb-16">
         <p className="font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">Library</p>
         <h1 className="mt-4 text-[clamp(2.6rem,6vw,4.4rem)] leading-[0.92] font-black tracking-[-0.055em] text-white">

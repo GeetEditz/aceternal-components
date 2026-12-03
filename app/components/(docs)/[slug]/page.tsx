@@ -9,7 +9,7 @@ import { CodeBlock } from "@/components/code-block";
 import { DemoFrame } from "@/components/demo-frame";
 import { GitHubIcon } from "@/components/icons";
 import { InstallTabs } from "@/components/install-tabs";
-import { Toc } from "@/components/toc";
+import { ChapterRail } from "@/registry/chapter-rail/chapter-rail";
 import { bySlug, CATALOG, installUrl, REPO } from "@/lib/catalog";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -29,17 +29,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-const TOC = [
-  { id: "preview", label: "Preview" },
-  { id: "installation", label: "Installation" },
-  { id: "usage", label: "Usage" },
-  { id: "examples", label: "Examples" },
-  { id: "how-it-works", label: "How it works" },
-  { id: "props", label: "Props" },
-  { id: "accessibility", label: "Accessibility" },
-  { id: "troubleshooting", label: "Troubleshooting" },
-];
-
 const H2 = "scroll-mt-28 text-[1.9rem] leading-none font-black tracking-[-0.04em]";
 const H3 = "text-lg font-extrabold tracking-[-0.02em]";
 
@@ -56,8 +45,9 @@ export default async function ComponentPage({ params }: Params) {
   const exampleCode = (code: string) => `import { ${name} } from "${entry.importFrom}";\n\n${code}`;
 
   return (
-    <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_200px]">
-      <article className="min-w-0">
+    <div>
+      <ChapterRail key={entry.slug} fontFamily="var(--font-geist-sans)" monoFamily="var(--font-geist-mono)" />
+      <article className="min-w-0 max-w-[780px]">
         {/* Header */}
         <p className="label">
           <Link href="/components/" className="hover:text-white">
@@ -82,13 +72,13 @@ export default async function ComponentPage({ params }: Params) {
         </div>
 
         {/* Preview */}
-        <section id="preview" aria-label="Preview" className="mt-10 scroll-mt-28">
+        <section data-chapter="Preview" id="preview" aria-label="Preview" className="mt-10 scroll-mt-28">
           <DemoFrame src={entry.demo} title={`${entry.title} demo`} code={exampleCode(entry.examples[0]?.code ?? "")} height={600} />
           <p className="mt-3 text-sm text-neutral-500">Scroll inside the frame, or open it full screen.</p>
         </section>
 
         {/* Installation */}
-        <section id="installation" className="mt-16 scroll-mt-28">
+        <section data-chapter="Install" id="installation" className="mt-16 scroll-mt-28">
           <h2 className={H2}>Installation</h2>
           <h3 className={`${H3} mt-7`}>With the CLI</h3>
           <p className="mt-2 text-neutral-400">
@@ -125,7 +115,7 @@ export default async function ComponentPage({ params }: Params) {
         </section>
 
         {/* Usage */}
-        <section id="usage" className="mt-16 scroll-mt-28">
+        <section data-chapter="Usage" id="usage" className="mt-16 scroll-mt-28">
           <h2 className={H2}>Usage</h2>
           <div className="mt-6">
             <CodeBlock code={entry.usage} filename="page.tsx" />
@@ -141,7 +131,7 @@ export default async function ComponentPage({ params }: Params) {
         </section>
 
         {/* Examples */}
-        <section id="examples" className="mt-16 scroll-mt-28">
+        <section data-chapter="Examples" id="examples" className="mt-16 scroll-mt-28">
           <h2 className={H2}>Examples</h2>
           <div className="mt-6 space-y-12">
             {entry.examples.map((ex) => (
@@ -160,7 +150,7 @@ export default async function ComponentPage({ params }: Params) {
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="mt-16 scroll-mt-28">
+        <section data-chapter="How it works" id="how-it-works" className="mt-16 scroll-mt-28">
           <h2 className={H2}>How it works</h2>
           <ol className="mt-6 grid gap-px overflow-hidden rounded-xl border border-white/12 bg-white/10 sm:grid-cols-2">
             {entry.howItWorks.map((s, i) => (
@@ -175,7 +165,7 @@ export default async function ComponentPage({ params }: Params) {
         </section>
 
         {/* Props */}
-        <section id="props" className="mt-16 scroll-mt-28">
+        <section data-chapter="Props" id="props" className="mt-16 scroll-mt-28">
           <h2 className={H2}>Props</h2>
           <p className="mt-3 text-neutral-400">All optional.</p>
           <div className="no-scrollbar mt-5 overflow-x-auto rounded-xl border border-white/12">
@@ -203,7 +193,7 @@ export default async function ComponentPage({ params }: Params) {
         </section>
 
         {/* Accessibility */}
-        <section id="accessibility" className="mt-16 scroll-mt-28">
+        <section data-chapter="Access" id="accessibility" className="mt-16 scroll-mt-28">
           <h2 className={H2}>Accessibility</h2>
           <ul className="mt-6 space-y-3 text-neutral-300">
             {entry.accessibility.map((n) => (
@@ -216,7 +206,7 @@ export default async function ComponentPage({ params }: Params) {
         </section>
 
         {/* Troubleshooting */}
-        <section id="troubleshooting" className="mt-16 scroll-mt-28">
+        <section data-chapter="Help" id="troubleshooting" className="mt-16 scroll-mt-28">
           <h2 className={H2}>Troubleshooting</h2>
           <div className="mt-6 divide-y divide-white/10 rounded-xl border border-white/12">
             {entry.faq.map((f) => (
@@ -257,12 +247,6 @@ export default async function ComponentPage({ params }: Params) {
           </div>
         </div>
       </article>
-
-      <aside className="hidden xl:block">
-        <div className="sticky top-28">
-          <Toc items={TOC} />
-        </div>
-      </aside>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CodeBlock } from "@/components/code-block";
-import { Toc } from "@/components/toc";
+import { ChapterRail } from "@/registry/chapter-rail/chapter-rail";
 import { CATALOG, REPO } from "@/lib/catalog";
 
 export const metadata: Metadata = {
@@ -11,20 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/components/introduction/" },
 };
 
-const TOC = [
-  { id: "what", label: "What this is" },
-  { id: "shadcn", label: "About shadcn" },
-  { id: "setup", label: "One-time setup" },
-  { id: "install", label: "Installing a component" },
-  { id: "all", label: "All components" },
-  { id: "license", label: "License" },
-];
-
 const H2 = "scroll-mt-28 text-[1.7rem] leading-none font-black tracking-[-0.04em]";
 
 export default function Introduction() {
   return (
-    <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_200px]">
+    <div>
+      <ChapterRail key={"intro"} fontFamily="var(--font-geist-sans)" monoFamily="var(--font-geist-mono)" />
       <article className="min-w-0 max-w-[760px]">
         <p className="label">Getting started</p>
         <h1 className="mt-3 text-[clamp(2.6rem,5vw,4rem)] leading-[0.95] font-black tracking-[-0.05em]">Introduction</h1>
@@ -33,7 +25,7 @@ export default function Introduction() {
           <code>shadcn</code> CLI copies each one into your project, and from then on it&apos;s your code.
         </p>
 
-        <section id="what" className="mt-14">
+        <section data-chapter="What" id="what" className="mt-14">
           <h2 className={H2}>What this is</h2>
           <ul className="mt-5 space-y-3 text-neutral-300">
             <li><b className="text-white">One file per component.</b> React only: no Tailwind, CSS file or animation library required.</li>
@@ -42,7 +34,7 @@ export default function Introduction() {
           </ul>
         </section>
 
-        <section id="shadcn" className="mt-14">
+        <section data-chapter="shadcn" id="shadcn" className="mt-14">
           <h2 className={H2}>About shadcn</h2>
           <p className="mt-4 text-neutral-400">
             Installing uses the{" "}
@@ -76,7 +68,7 @@ export default function Introduction() {
           </ul>
         </section>
 
-        <section id="setup" className="mt-14">
+        <section data-chapter="Setup" id="setup" className="mt-14">
           <h2 className={H2}>One-time setup</h2>
           <p className="mt-4 text-neutral-400">
             You need a React project (Next.js or Vite) with a <code>components.json</code>, which tells the CLI where
@@ -87,7 +79,7 @@ export default function Introduction() {
           </div>
         </section>
 
-        <section id="install" className="mt-14">
+        <section data-chapter="Install" id="install" className="mt-14">
           <h2 className={H2}>Installing a component</h2>
           <p className="mt-4 text-neutral-400">
             Every component page has its own command. It downloads the component from this site and writes it to your{" "}
@@ -101,7 +93,7 @@ export default function Introduction() {
           </p>
         </section>
 
-        <section id="all" className="mt-14">
+        <section data-chapter="All" id="all" className="mt-14">
           <h2 className={H2}>All components</h2>
           <ul className="mt-5 divide-y divide-white/10 rounded-xl border border-white/12">
             {CATALOG.map((c) => (
@@ -118,7 +110,7 @@ export default function Introduction() {
           </ul>
         </section>
 
-        <section id="license" className="mt-14">
+        <section data-chapter="License" id="license" className="mt-14">
           <h2 className={H2}>License</h2>
           <p className="mt-4 text-neutral-400">
             Free under the{" "}
@@ -129,11 +121,6 @@ export default function Introduction() {
           </p>
         </section>
       </article>
-      <aside className="hidden xl:block">
-        <div className="sticky top-28">
-          <Toc items={TOC} />
-        </div>
-      </aside>
     </div>
   );
 }
