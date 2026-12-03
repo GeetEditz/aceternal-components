@@ -18,6 +18,8 @@ Free and open source under MIT. Published one at a time.
 | [**Running Head**](https://components.aceternal.in/components/running-head/) | A printed page's running head: section and folio roll over as you scroll, with a contents menu. | `npx shadcn@latest add https://components.aceternal.in/r/running-head.json` |
 | [**Type Specimen**](https://components.aceternal.in/components/type-specimen/) | A headline that shows its anatomy on hover: metric guides and per-letter widths. | `npx shadcn@latest add https://components.aceternal.in/r/type-specimen.json` |
 | [**Pull Tab**](https://components.aceternal.in/components/pull-tab/) | A card with a ribbon tab: pull it down and the details slide out. | `npx shadcn@latest add https://components.aceternal.in/r/pull-tab.json` |
+| [**Swing Tag**](https://components.aceternal.in/components/swing-tag/) | A card-stock price tag on a cord that swings as you move past and turns over to show its back. | `npx shadcn@latest add https://components.aceternal.in/r/swing-tag.json` |
+| [**Receipt Printer**](https://components.aceternal.in/components/receipt-printer/) | A receipt that prints line by line and tears off into a full-screen view. | `npx shadcn@latest add https://components.aceternal.in/r/receipt-printer.json` |
 
 ## Using a component
 

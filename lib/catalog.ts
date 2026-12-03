@@ -499,6 +499,206 @@ export function Product() {
       { q: "Can I control it from outside?", a: "Use defaultOpen for the starting state and onOpenChange to know when it changes." },
     ],
   },
+  {
+    slug: "swing-tag",
+    title: "Swing Tag",
+    summary: "A card-stock price tag on a cord that swings as you move past, and turns over to show its back.",
+    description:
+      "A paper hang tag tied to a card through a punched hole, with a metal eyelet and two strands of cord. Move the pointer across the card and the tag swings, lags a beat behind its cord, twists a little so the light slides over its face, and settles. Its shadow falls on the card and follows it. Click the tag to turn it over and read the back: specs, materials, care notes.",
+    file: "registry/swing-tag/swing-tag.tsx",
+    importFrom: "@/components/swing-tag",
+    demo: "/demos/swing-tag/",
+    added: "2026-12-04",
+    tags: ["tactile", "product", "physics"],
+    usage: `import { SwingTag } from "@/components/swing-tag";
+
+export function Product() {
+  return (
+    <SwingTag
+      label="Dress watch, $1,480"
+      barcode="0 41280 00140"
+      front={
+        <>
+          <span>ACETERNAL</span>
+          <span style={{ marginTop: 16, fontSize: 25 }}>$1,480</span>
+        </>
+      }
+      back={<span>Steel case, 40 mm. Hand-wound. 30 m.</span>}
+    >
+      <ProductCard />
+    </SwingTag>
+  );
+}`,
+    notes: [
+      "children is the card the tag hangs from; front and back are the two faces of the tag.",
+      "label is what screen readers hear, so put the price in it (\"Dress watch, $1,480\").",
+      "Without back, clicking the tag just sets it swinging instead of turning it over.",
+      "Give the card some room on its right and below: the tag hangs past its edge.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The card the tag hangs from." },
+      { name: "front", type: "ReactNode", default: "-", description: "Front of the tag." },
+      { name: "back", type: "ReactNode", default: "-", description: "Back of the tag. Click to turn it over." },
+      { name: "label", type: "string", default: "-", description: "Accessible description, e.g. \"Dress watch, $1,480\"." },
+      { name: "barcode", type: "string", default: "-", description: "Printed as a barcode along the bottom of the front (for looks; it doesn't scan)." },
+      { name: "anchor", type: "{ right: number; top: number }", default: "{ right: 30, top: 30 }", description: "Where the hole is, from the card's top-right corner, in px." },
+      { name: "length", type: "number", default: "30", description: "Cord length in px." },
+      { name: "width", type: "number", default: "118", description: "Tag width in px." },
+      { name: "height", type: "number", default: "196", description: "Tag height in px." },
+      { name: "paper", type: "string", default: '"#efe9dd"', description: "Card-stock colour." },
+      { name: "ink", type: "string", default: '"#24211c"', description: "Text and barcode colour." },
+      { name: "cord", type: "string", default: '"#a88a5f"', description: "Cord colour." },
+      { name: "eyelet", type: '"silver" | "brass"', default: '"silver"', description: "Metal of the eyelet." },
+      { name: "swing", type: "number", default: "1", description: "How much pointer movement swings it. 0 keeps it still." },
+      { name: "faceStyle", type: "CSSProperties", default: "-", description: "Extra styles for both faces." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A watch card with a price on the front and details on the back. Move across the card, then click the tag.", code: `<SwingTag label="Dress watch, $1,480" barcode="0 41280 00140" front={<Front />} back={<Details />}>\n  <WatchCard />\n</SwingTag>` },
+      {
+        id: "brass",
+        title: "Kraft paper, brass eyelet",
+        description: "A smaller tag in kraft card on a longer, darker cord.",
+        code: `<SwingTag
+  label="Dark chocolate, $9"
+  paper="#d9c7a7"
+  ink="#2a2016"
+  cord="#5b4630"
+  eyelet="brass"
+  width={104}
+  height={168}
+  length={40}
+  front={<Front />}
+  back={<Ingredients />}
+>
+  <ChocolateCard />
+</SwingTag>`,
+      },
+      { id: "front", title: "Front only", description: "With no back, a click just sets the tag swinging.", code: `<SwingTag label="Linen shirt, $120" width={100} height={150} front={<Price />}>\n  <ShirtCard />\n</SwingTag>` },
+      {
+        id: "row",
+        title: "A row of products",
+        description: "Small tags on a grid of cards, each swinging on its own.",
+        code: `{products.map((p) => (
+  <SwingTag key={p.id} label={\`\${p.name}, \${p.price}\`} width={86} height={128} length={26} front={<Price p={p} />}>
+    <Card p={p} />
+  </SwingTag>
+))}`,
+      },
+    ],
+    howItWorks: [
+      { title: "Hang", body: "The cord comes out of a punched hole in the card, runs through the tag's metal eyelet, and the tag hangs below it with a soft shadow on the card." },
+      { title: "Swing", body: "Moving the pointer across the card gives the cord a push the opposite way. It swings like a pendulum and slows to a stop." },
+      { title: "Twist", body: "The tag hangs a beat behind its cord and turns slightly as the swing changes, so light slides over its face and its shadow narrows." },
+      { title: "Turn over", body: "Clicking turns the tag over to its back. The shadow narrows to a line and widens again in step." },
+    ],
+    internals:
+      "Two coupled springs (the cord as a pendulum, the tag lagging behind it) plus a twist spring run on requestAnimationFrame and stop when everything is still. The faces are clip-path shapes with backface-visibility; the shadow is a blurred copy of the shape, kept outside the clip so its edge stays soft.",
+    accessibility: [
+      "The tag is a real button with aria-pressed, named from label plus \"Turn the tag over\" or \"Show the front\".",
+      "Enter and Space turn it over. The back face is hidden from screen readers until it's showing.",
+      "With reduced motion the tag doesn't swing; turning it over still works.",
+    ],
+    faq: [
+      { q: "The tag is cut off.", a: "It hangs past the card's edge. Make sure no parent has overflow: hidden, and leave some space below the card." },
+      { q: "Can it hang from the left?", a: "anchor is measured from the top-right corner; set right to the card width minus where you want it." },
+      { q: "It swings too much.", a: "Lower swing (0.5 is calm), or set it to 0 to keep it still." },
+    ],
+  },
+  {
+    slug: "receipt-printer",
+    title: "Receipt Printer",
+    summary: "A receipt that prints line by line out of a small printer, and tears off into a full-screen view.",
+    description:
+      "A small printer that prints a receipt line by line. The printer stays put and the paper feeds out below it, a print head sweeping across each line as it lands. When it's done, the light turns amber: pull the paper down, or press Tear, and it rips at the slot with a ragged edge, leaves a sliver behind, and opens full screen. Good for order confirmations, checkouts and anything that deserves a printed record.",
+    file: "registry/receipt-printer/receipt-printer.tsx",
+    importFrom: "@/components/receipt-printer",
+    demo: "/demos/receipt-printer/",
+    added: "2026-12-04",
+    tags: ["animation", "checkout", "tactile"],
+    usage: `import { ReceiptPrinter } from "@/components/receipt-printer";
+
+export function Confirmation() {
+  return (
+    <ReceiptPrinter
+      title="Aceternal Café"
+      subtitle="Table 4 · 12:48"
+      items={[
+        { label: "Flat white", value: "4.20" },
+        { label: "Almond croissant", value: "3.80" },
+      ]}
+      total={{ label: "Total", value: "8.00" }}
+      footer="Thank you. Come again."
+      barcode="0042 1248"
+    />
+  );
+}`,
+    notes: [
+      "It prints when it scrolls into view. Use start=\"mount\" to print straight away, or start=\"manual\" and bump play to print on demand.",
+      "Change play to any new number to print again, e.g. after a payment succeeds.",
+      "onDone fires when the last line is printed; onTear when it's torn off.",
+      "The barcode is drawn from the text for looks; it doesn't scan.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "title", type: "string", default: "-", description: "Heading printed first, in capitals." },
+      { name: "subtitle", type: "string", default: "-", description: "A line under the title: table, date, order number." },
+      { name: "items", type: "{ label: string; value?: string }[]", default: "-", description: "The lines of the receipt." },
+      { name: "total", type: "{ label: string; value?: string }", default: "-", description: "A bold total line." },
+      { name: "footer", type: "string", default: "-", description: "A closing line." },
+      { name: "barcode", type: "string", default: "-", description: "Printed as a barcode at the end." },
+      { name: "start", type: '"view" | "mount" | "manual"', default: '"view"', description: "When to start printing." },
+      { name: "play", type: "number", default: "0", description: "Change it to print again." },
+      { name: "speed", type: "number", default: "1", description: "Print speed; 2 is twice as fast." },
+      { name: "width", type: "number", default: "300", description: "Printer width in px." },
+      { name: "tearable", type: "boolean", default: "true", description: "Let people tear the finished receipt off." },
+      { name: "expandOnTear", type: "boolean", default: "true", description: "Open the torn receipt full screen." },
+      { name: "onDone", type: "() => void", default: "-", description: "Called when printing finishes." },
+      { name: "onTear", type: "() => void", default: "-", description: "Called when the receipt is torn off." },
+      { name: "paper", type: "string", default: '"#fbfaf6"', description: "Paper colour." },
+      { name: "ink", type: "string", default: '"#1c1c1c"', description: "Ink colour." },
+      { name: "body", type: "string", default: '"#1a1a1a"', description: "Printer colour. Labels switch to dark text on a light body." },
+      { name: "fontFamily", type: "string", default: "ui-monospace", description: "Receipt typeface." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A café receipt. When it's done, pull the paper down or press Tear.", code: `<ReceiptPrinter title="Aceternal Café" subtitle="Table 4 · 12:48" items={items} total={{ label: "Total", value: "10.50" }} footer="Thank you. Come again." barcode="0042 1248" />` },
+      {
+        id: "light",
+        title: "Light printer",
+        description: "A pale body and white paper; the printer's labels switch to dark text.",
+        code: `<ReceiptPrinter body="#e9e6df" paper="#ffffff" width={270} title="Order #2417" items={items} total={{ label: "Paid", value: "$0.00" }} />`,
+      },
+      {
+        id: "manual",
+        title: "Printed on demand",
+        description: "start=\"manual\" waits; each change to play prints a fresh receipt.",
+        code: `const [play, setPlay] = useState(0);
+
+<button onClick={() => setPlay((p) => p + 1)}>Pay $10.50</button>
+<ReceiptPrinter start="manual" play={play} {...receipt} />`,
+      },
+      { id: "fixed", title: "No tearing", description: "tearable={false} keeps the receipt in the printer, printed slowly.", code: `<ReceiptPrinter tearable={false} speed={0.8} {...receipt} />` },
+    ],
+    howItWorks: [
+      { title: "Print", body: "Each line is revealed left to right under a moving print head, then the paper feeds down a step. The header stays at the top." },
+      { title: "Done", body: "The status reads DONE, the light turns amber and a Tear button appears." },
+      { title: "Tear", body: "Pull the paper down: it gives a little, then rips at the slot, leaving a torn sliver behind. Let go early and it springs back." },
+      { title: "Keep", body: "The torn receipt flies to the middle of the screen and enlarges. Escape, Close or a click outside sends it back." },
+    ],
+    internals:
+      "Lines are revealed with clip-path animations from the Web Animations API, timed by each line's length. The torn and serrated edges are clip-path polygons; the drag uses pointer capture, and the full-screen view is a portal that animates from the paper's position on screen.",
+    accessibility: [
+      "The paper is a document named \"Receipt: …\" and marked busy while printing; the status is announced as it changes.",
+      "Tear is a real button, focusable only when there's something to tear.",
+      "The full-screen view is a modal dialog: focus moves to Close, and Escape closes it.",
+      "With reduced motion the receipt appears at once and tears without animation.",
+    ],
+    faq: [
+      { q: "It never starts printing.", a: "With start=\"view\" it waits until it's 40% on screen. Use start=\"mount\", or start=\"manual\" with play." },
+      { q: "Can I keep it from tearing?", a: "Set tearable={false}. To tear without the full-screen view, set expandOnTear={false}." },
+      { q: "The paper is cut off at the bottom.", a: "The receipt grows downward as it prints. Leave room below it, or let the page scroll." },
+    ],
+  },
 ];
 
 export const bySlug = (slug: string) => CATALOG.find((e) => e.slug === slug);

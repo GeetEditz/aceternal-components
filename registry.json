@@ -72,6 +72,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "swing-tag",
+      "type": "registry:component",
+      "title": "Swing Tag",
+      "description": "A card-stock price tag on a cord that swings as you move past, twists in the light, and turns over to show its back.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/swing-tag/swing-tag.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "receipt-printer",
+      "type": "registry:component",
+      "title": "Receipt Printer",
+      "description": "A receipt that prints line by line out of a small printer, then tears off at the slot into a full-screen view.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/receipt-printer/receipt-printer.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
