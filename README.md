@@ -48,6 +48,11 @@ pnpm check            # typecheck, lint and build
 3. Add an entry to `lib/catalog.ts` and a demo page in `app/demos/<name>/`.
 4. Run `pnpm check`, then push. Vercel rebuilds the site and the registry.
 
+## Credits
+
+Installation uses the [shadcn CLI](https://ui.shadcn.com/docs/cli) and its [registry format](https://ui.shadcn.com/docs/registry),
+from [shadcn/ui](https://ui.shadcn.com) (MIT). This project is independent and not affiliated with shadcn/ui.
+
 ## License
 
 [MIT](LICENSE)

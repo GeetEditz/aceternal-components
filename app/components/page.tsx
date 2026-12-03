@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 const TOC = [
   { id: "what", label: "What this is" },
+  { id: "shadcn", label: "About shadcn" },
   { id: "setup", label: "One-time setup" },
   { id: "install", label: "Installing a component" },
   { id: "all", label: "All components" },
@@ -38,6 +39,40 @@ export default function Introduction() {
             <li><b className="text-white">One file per component.</b> React only: no Tailwind, CSS file or animation library required.</li>
             <li><b className="text-white">Built for real sites.</b> Each one comes from the Aceternal project, then gets props for the common changes.</li>
             <li><b className="text-white">Careful motion.</b> Smooth at 60fps, and instant for visitors who prefer reduced motion.</li>
+          </ul>
+        </section>
+
+        <section id="shadcn" className="mt-14">
+          <h2 className={H2}>About shadcn</h2>
+          <p className="mt-4 text-neutral-400">
+            Installing uses the{" "}
+            <a href="https://ui.shadcn.com/docs/cli" className="text-white underline underline-offset-4">
+              shadcn CLI
+            </a>
+            , the open-source tool from{" "}
+            <a href="https://ui.shadcn.com" className="text-white underline underline-offset-4">
+              shadcn/ui
+            </a>
+            . This site is a{" "}
+            <a href="https://ui.shadcn.com/docs/registry" className="text-white underline underline-offset-4">
+              shadcn registry
+            </a>
+            : it publishes each component in the format the CLI reads, so <code>shadcn add</code> can fetch it and copy it
+            into your project.
+          </p>
+          <ul className="mt-5 space-y-3 text-neutral-300">
+            <li>
+              <b className="text-white">You don&apos;t need shadcn/ui&apos;s components.</b> Only the CLI is used, and our
+              components don&apos;t import anything from shadcn/ui.
+            </li>
+            <li>
+              <b className="text-white">Tailwind isn&apos;t required either.</b> The CLI asks about it during{" "}
+              <code>init</code>, but these components style themselves.
+            </li>
+            <li>
+              <b className="text-white">Not affiliated.</b> Aceternal Components is an independent project and isn&apos;t
+              made or endorsed by shadcn.
+            </li>
           </ul>
         </section>
 
