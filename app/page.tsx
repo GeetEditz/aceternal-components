@@ -1,13 +1,12 @@
 import Link from "next/link";
 
 import { BrowseButton } from "@/components/browse-button";
-import { CodeBlock } from "@/components/code-block";
 import { HeroTitle } from "@/components/hero-title";
 import { GitHubIcon } from "@/components/icons";
-import { InstallTabs } from "@/components/install-tabs";
+import { InstallSteps } from "@/components/install-steps";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { CATALOG, installUrl, MAIN_SITE, REPO } from "@/lib/catalog";
+import { CATALOG, MAIN_SITE, REPO } from "@/lib/catalog";
 import { ChapterRail } from "@/registry/chapter-rail/chapter-rail";
 
 const SECTION = "px-4 py-[clamp(90px,11vw,150px)] sm:px-10 lg:pr-[190px]";
@@ -114,34 +113,7 @@ export default function Home() {
               <br />
               <span className="text-neutral-600">Then it&apos;s your code.</span>
             </h2>
-            <ol className="mt-14 grid gap-10 lg:grid-cols-3">
-              <li className="min-w-0">
-                <p className="font-mono text-sm text-neutral-500">01 · Add it</p>
-                <p className="mt-2 text-neutral-300">
-                  The <code>shadcn</code> CLI copies the file into your project, where your <code>components.json</code> says.
-                </p>
-                <div className="mt-5">
-                  <InstallTabs url={installUrl(first.slug)} />
-                </div>
-              </li>
-              <li className="min-w-0">
-                <p className="font-mono text-sm text-neutral-500">02 · Use it</p>
-                <p className="mt-2 text-neutral-300">Import it like any of your own components.</p>
-                <div className="mt-5">
-                  <CodeBlock
-                    filename="page.tsx"
-                    code={`import { ChapterRail } from "${first.importFrom}";\n\n<ChapterRail />\n<section data-chapter="Intro">…</section>`}
-                  />
-                </div>
-              </li>
-              <li className="min-w-0">
-                <p className="font-mono text-sm text-neutral-500">03 · Make it yours</p>
-                <p className="mt-2 text-neutral-300">Props cover colours, sizes and timing. Past that, edit the file: it&apos;s yours.</p>
-                <div className="mt-5">
-                  <CodeBlock filename="page.tsx" code={`<ChapterRail\n  color="#000"\n  blend="normal"\n  sizeLarge={40}\n/>`} />
-                </div>
-              </li>
-            </ol>
+            <InstallSteps />
           </div>
         </section>
 
