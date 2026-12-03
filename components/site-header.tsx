@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { GitHubIcon, Logo } from "@/components/icons";
-import { MAIN_SITE, REPO } from "@/lib/catalog";
+import { CATALOG, MAIN_SITE, REPO } from "@/lib/catalog";
 
 /* Floating translucent pill, centred at the top, like aceternal.in. */
 export function SiteHeader() {
@@ -15,7 +15,7 @@ export function SiteHeader() {
           <Logo className="size-6" />
           <span>Aceternal</span>
         </Link>
-        <Link href="/#library" className="hidden rounded-full px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-white sm:block">
+        <Link href={`/components/${CATALOG[0]?.slug ?? ""}/`} className="hidden rounded-full px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-white sm:block">
           Components
         </Link>
         <a href={MAIN_SITE} className="hidden rounded-full px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-white sm:block">

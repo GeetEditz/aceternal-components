@@ -5,6 +5,9 @@ export const REPO = "https://github.com/GeetEditz/aceternal-components";
 export const MAIN_SITE = "https://www.aceternal.in";
 
 export type Prop = { name: string; type: string; default: string; description: string };
+export type Example = { id: string; title: string; description: string; code: string };
+export type Step = { title: string; body: string };
+export type Faq = { q: string; a: string };
 
 export type Entry = {
   slug: string;
@@ -25,6 +28,14 @@ export type Entry = {
   usage: string;
   notes: string[];
   props: Prop[];
+  /** Variants of the demo, opened as `${demo}?variant=<id>`. The first is the default preview. */
+  examples: Example[];
+  /** Plain-language walkthrough of what happens on screen. */
+  howItWorks: Step[];
+  /** A short technical note under the walkthrough. */
+  internals: string;
+  accessibility: string[];
+  faq: Faq[];
 };
 
 export const CATALOG: Entry[] = [
@@ -81,6 +92,63 @@ export default function Page() {
       { name: "ease", type: "number", default: "0.12", description: "Smoothing per frame; lower glides more." },
       { name: "uppercase", type: "boolean", default: "true", description: "Show titles in capitals." },
       { name: "zIndex", type: "number", default: "40", description: "Stacking order; keep it under modals." },
+    ],
+    examples: [
+      {
+        id: "default",
+        title: "Default",
+        description: "White with difference blending, so it reads on both the dark and the light sections.",
+        code: `<ChapterRail />`,
+      },
+      {
+        id: "light",
+        title: "Light theme",
+        description: "For an all-light page, use a solid colour and turn blending off.",
+        code: `<ChapterRail color="#111" blend="normal" />`,
+      },
+      {
+        id: "minimal",
+        title: "Without the ruler",
+        description: "Just the titles. With the ruler gone, the titles can sit closer to the edge.",
+        code: `<ChapterRail ruler={false} right={40} />`,
+      },
+      {
+        id: "serif",
+        title: "Your own type",
+        description: "Any font, weight and size, in sentence case instead of capitals.",
+        code: `<ChapterRail
+  fontFamily="Georgia, serif"
+  fontWeight={700}
+  sizeLarge={40}
+  uppercase={false}
+/>`,
+      },
+    ],
+    howItWorks: [
+      { title: "Waiting", body: "Titles of the sections still below the fold sit in a dim list in the bottom-right corner." },
+      {
+        title: "Rising",
+        body: "When a section's top enters the screen, its title slides out of the list, stands upright and travels up the right edge, in step with your scroll.",
+      },
+      {
+        title: "Landing",
+        body: "Near the top the letters curl round one at a time, last letter first, and land in the stack. The previous title shrinks and dims above it.",
+      },
+      { title: "Reversing", body: "Scroll back up and every step plays backwards, all the way into the list." },
+    ],
+    internals:
+      "One requestAnimationFrame loop reads each section's position, eases towards it and moves the letters with transforms only. The loop sleeps when nothing is moving, so an idle page costs nothing. Sections near the end of the page finish landing by the time the page can't scroll any further.",
+    accessibility: [
+      "The animated letters are hidden from screen readers. Each title also has a real button, named \"Jump to …\", inside a navigation landmark called \"Page sections\".",
+      "Buttons are reachable with Tab; a focused title lights up just like on hover.",
+      "Visitors who prefer reduced motion get the same layout with no flying letters: titles switch instantly.",
+      "Below the minWidth (1024px by default) it isn't rendered at all, so small screens keep their full width.",
+    ],
+    faq: [
+      { q: "Nothing appears.", a: "Check the window is at least minWidth wide (1024px by default) and that your sections have data-chapter attributes. In Next.js the file must keep its \"use client\" line." },
+      { q: "Titles sit on top of my content.", a: "Give your content about 150-190px of right padding at desktop widths, or make the titles smaller with sizeLarge and sizeSmall." },
+      { q: "The stack covers my navbar.", a: "Set top to your navbar's height plus about 20px." },
+      { q: "I see both the ruler and the browser scrollbar.", a: "Hide the native one: html { scrollbar-width: none } html::-webkit-scrollbar { display: none }." },
     ],
   },
 ];

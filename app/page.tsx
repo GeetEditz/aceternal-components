@@ -30,7 +30,7 @@ export default function Home() {
 
       <main>
         {/* ---------- welcome ---------- */}
-        <section data-chapter="Welcome" className="flex min-h-dvh flex-col justify-center px-4 pt-32 pb-20 sm:px-10 lg:pr-[190px]">
+        <section data-chapter="Aceternal" className="flex min-h-dvh flex-col justify-center px-4 pt-32 pb-20 sm:px-10 lg:pr-[190px]">
           <div className="mx-auto w-full max-w-[1200px]">
             <p className="label animate-fade-up">Aceternal Components · free &amp; open source</p>
             <h1 className="animate-fade-up mt-6 text-[clamp(3rem,9vw,8.5rem)] leading-[0.9] font-black tracking-[-0.055em] [animation-delay:80ms]">
