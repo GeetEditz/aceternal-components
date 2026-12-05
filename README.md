@@ -23,6 +23,8 @@ Free and open source under MIT. Published one at a time.
 | [**Roll Text**](https://components.aceternal.in/components/roll-text/) | Link text whose letters roll over one by one on hover, sliding or turning on a small drum. | `npx shadcn@latest add https://components.aceternal.in/r/roll-text.json` |
 | [**Aura**](https://components.aceternal.in/components/aura/) | The screen's edge lights up in drifting colour, with a chime, like a voice assistant listening. | `npx shadcn@latest add https://components.aceternal.in/r/aura.json` |
 | [**Notification Stack**](https://components.aceternal.in/components/notification-stack/) | Notifications kept as a neat stack that fans out on hover, with swipe to dismiss. | `npx shadcn@latest add https://components.aceternal.in/r/notification-stack.json` |
+| [**Fit Title**](https://components.aceternal.in/components/fit-title/) | A hero headline that fills the width exactly; letters stretch near the cursor and it squashes as you scroll. | `npx shadcn@latest add https://components.aceternal.in/r/fit-title.json` |
+| [**Pinned Steps**](https://components.aceternal.in/components/pinned-steps/) | A pinned visual that changes with each step as the steps scroll past. | `npx shadcn@latest add https://components.aceternal.in/r/pinned-steps.json` |
 
 ## Using a component
 

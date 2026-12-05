@@ -142,6 +142,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "fit-title",
+      "type": "registry:component",
+      "title": "Fit Title",
+      "description": "A hero headline that fills its container's width exactly, with letters that stretch near the cursor and a squash as you scroll past.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/fit-title/fit-title.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pinned-steps",
+      "type": "registry:component",
+      "title": "Pinned Steps",
+      "description": "A feature section where the visual stays pinned and changes with each step as the steps scroll past, with a rolling counter and a progress line.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/pinned-steps/pinned-steps.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

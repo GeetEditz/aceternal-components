@@ -916,6 +916,136 @@ export function Inbox({ initial }: { initial: Notice[] }) {
       { q: "How many does it show?", a: "All of them when open. Closed, the front one and two behind it; keep your list short, or trim it, as the demo does at four." },
     ],
   },
+  {
+    slug: "fit-title",
+    title: "Fit Title",
+    category: "Type & editorial",
+    summary: "A hero headline that fills the width exactly; letters stretch near the cursor and it squashes as you scroll.",
+    description:
+      "A single-line headline sized to fill its container edge to edge, at any screen width, in any font. Letters rise into place on load. Move the cursor across it and the letters near it stretch taller, as if pressed up from below; scroll past it and the whole line squashes down onto its baseline.",
+    file: "registry/fit-title/fit-title.tsx",
+    importFrom: "@/components/fit-title",
+    demo: "/demos/fit-title/",
+    added: "2026-12-05",
+    tags: ["text", "hero", "typography"],
+    usage: `import { FitTitle } from "@/components/fit-title";
+
+export function Hero() {
+  return (
+    <section style={{ padding: "12vh 5vw" }}>
+      <FitTitle text="Aceternal" />
+    </section>
+  );
+}`,
+    notes: [
+      "It fills its container's width, so give it a container: padding on the section sets the margins.",
+      "One line only. For two lines, use two FitTitles; each fills the width on its own.",
+      "The text is the heading's accessible name; the letters themselves are hidden from screen readers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "text", type: "string", default: "-", description: "The headline, one line." },
+      { name: "as", type: "ElementType", default: '"h1"', description: "The heading element." },
+      { name: "stretch", type: "number", default: "0.55", description: "How much taller the letter under the cursor gets (0.55 = 55%). 0 turns it off." },
+      { name: "reach", type: "number", default: "2.2", description: "Roughly how many letters either side of the cursor stretch with it." },
+      { name: "squash", type: "number", default: "0.3", description: "How flat the title gets as it scrolls away (0.3 = 30% of its height). 1 turns it off." },
+      { name: "intro", type: "boolean", default: "true", description: "Letters rise into place on load." },
+      { name: "color", type: "string", default: '"currentColor"', description: "Text colour." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Font family." },
+      { name: "fontWeight", type: "number", default: "900", description: "Font weight." },
+      { name: "letterSpacing", type: "number", default: "-0.055", description: "Letter spacing in em." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A brand name across the hero. Move the cursor over it, then scroll.", code: `<FitTitle text="Aceternal" />` },
+      { id: "light", title: "A sentence", description: "A whole line, with a gentler stretch and squash.", code: `<FitTitle text="Components that move." stretch={0.4} squash={0.45} fontWeight={800} />` },
+      { id: "still", title: "Still", description: "Only the fitting, with no motion at all.", code: `<FitTitle text="Studio North" stretch={0} squash={1} intro={false} />` },
+      { id: "mono", title: "Monospace", description: "Any font works; the size is measured in the font you give it.", code: `<FitTitle text="index.tsx" fontFamily="var(--font-geist-mono)" fontWeight={700} letterSpacing={-0.08} color="#d4ff3a" />` },
+    ],
+    howItWorks: [
+      { title: "Fit", body: "The line is measured at a known size, then scaled so it spans the container exactly. It refits when the container resizes or the font loads." },
+      { title: "Rise", body: "On load the letters grow up from their baseline one after another." },
+      { title: "Stretch", body: "The letter under the cursor grows taller and its neighbours less so, settling back on a spring when the cursor leaves." },
+      { title: "Squash", body: "Once the title's top passes the top of the screen, the line flattens onto its baseline as it scrolls away." },
+    ],
+    internals:
+      "Each letter is an inline-block span scaled on its baseline with transform: scaleY, driven by a small spring in one requestAnimationFrame loop that stops when everything has settled. A ResizeObserver refits the font size; top padding is reserved for the stretch so nothing below moves.",
+    accessibility: [
+      "The heading's accessible name is the full text; the per-letter spans are hidden from screen readers.",
+      "Touch doesn't trigger the stretch, so scrolling on a phone is unaffected.",
+      "With reduced motion the letters don't rise, stretch or squash; the title is simply fitted.",
+    ],
+    faq: [
+      { q: "It's too big on wide screens.", a: "It fills its container, so cap the container: wrap it in a div with a max-width." },
+      { q: "The letters clip at the top.", a: "Something above has overflow: hidden. The stretch reserves space with top padding inside the component; don't override paddingTop in style." },
+      { q: "The size jumps on load.", a: "That's the web font arriving; the title refits when fonts are ready. Preload the font, or use next/font, to avoid it." },
+    ],
+  },
+  {
+    slug: "pinned-steps",
+    title: "Pinned Steps",
+    category: "Scroll & navigation",
+    summary: "A pinned visual that changes with each step as the steps scroll past, with a rolling counter and a progress line.",
+    description:
+      "A feature section for scrolling through. The visual stays pinned on one side while the steps scroll past on the other; as each step reaches the middle of the screen, its visual blurs and slides into place. A rolling counter on the visual and a thin line beside the text keep your place. On small screens it becomes a plain list, each visual above its text.",
+    file: "registry/pinned-steps/pinned-steps.tsx",
+    importFrom: "@/components/pinned-steps",
+    demo: "/demos/pinned-steps/",
+    added: "2026-12-05",
+    tags: ["scroll", "features", "storytelling"],
+    usage: `import { PinnedSteps } from "@/components/pinned-steps";
+
+const steps = [
+  { eyebrow: "Install", title: "One command adds it.", body: "No package to keep updated.", visual: <img src="/install.png" alt="" /> },
+  { eyebrow: "Use", title: "Pass it your steps.", body: "Scroll does the rest.", visual: <CodeShot /> },
+  { eyebrow: "Ship", title: "It works on phones too.", body: "It becomes a simple list.", visual: <PhoneShot /> },
+];
+
+export function Features() {
+  return <PinnedSteps steps={steps} accent="#fff" />;
+}`,
+    notes: [
+      "A visual can be any React: an image, a video, or a live component. It fills the pinned panel, so size it to 100%.",
+      "Set top to your fixed header's height so the panel pins below it.",
+      "The section needs room to scroll: each step is about two thirds of a screen tall.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "steps", type: "Step[]", default: "-", description: "Step: { title, body?, visual, eyebrow? }." },
+      { name: "side", type: '"left" | "right"', default: '"right"', description: "Which side the pinned visual sits on." },
+      { name: "top", type: "number", default: "96", description: "px from the top where the visual pins." },
+      { name: "height", type: "string", default: '"min(72vh, 620px)"', description: "Height of the visual panel, any CSS length." },
+      { name: "accent", type: "string", default: '"currentColor"', description: "Colour of the progress line and the step number in focus." },
+      { name: "muted", type: "string", default: '"rgba(127,127,127,.55)"', description: "Colour of steps not in focus." },
+      { name: "breakpoint", type: "number", default: "900", description: "Below this width (px) it becomes a list." },
+      { name: "onStep", type: "(index) => void", default: "-", description: "Called when the step in focus changes." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Four steps with the visual on the right. Scroll inside the preview.", code: `<PinnedSteps steps={steps} accent="#fff" />` },
+      { id: "left", title: "Visual on the left", description: "The same steps, mirrored.", code: `<PinnedSteps steps={steps} side="left" />` },
+      { id: "light", title: "Light", description: "On a light page, with darker muted steps.", code: `<PinnedSteps steps={steps} accent="#141414" muted="rgba(20,20,20,.38)" />` },
+      { id: "accent", title: "Accent colour", description: "An orange accent for the line and the step number.", code: `<PinnedSteps steps={steps} accent="#ff6a3d" />` },
+    ],
+    howItWorks: [
+      { title: "Pin", body: "The visual panel sticks in place while the column of steps scrolls past beside it." },
+      { title: "Focus", body: "The step crossing the middle of the screen comes into focus; the others dim." },
+      { title: "Swap", body: "Its visual slides and un-blurs into place while the previous one fades the other way, and the counter rolls to the new number." },
+      { title: "Progress", body: "A thin line beside the steps fills as you scroll from the first to the last." },
+    ],
+    internals:
+      "Pinning is CSS position: sticky, so it costs nothing while scrolling. One scroll listener, throttled to animation frames, finds the step past the middle of the screen and sets the progress line's scaleY; visual changes are CSS transitions. A media query switches to the stacked layout.",
+    accessibility: [
+      "The step in focus is marked aria-current=\"step\"; visuals that aren't showing are hidden from screen readers.",
+      "Every step's text is always in the page, so nothing depends on scrolling to be read.",
+      "With reduced motion the visuals swap with a short fade, without the slide, blur or rolling counter.",
+    ],
+    faq: [
+      { q: "The visual doesn't stick.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "It pins under my header.", a: "Set top to your header's height in px." },
+      { q: "The last step changes too late.", a: "A step comes into focus as it passes the middle of the screen; leave some space after the section so the last one can get there." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
