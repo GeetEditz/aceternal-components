@@ -1181,6 +1181,185 @@ export function Hero() {
       { q: "The words are tiny.", a: "The line is sized to fit, so long text gets small. Use fewer words on each side." },
     ],
   },
+  {
+    slug: "trivision",
+    title: "Trivision",
+    category: "Tactile & product",
+    summary: "A picture cut into prism slats that turn one after another to show the next one.",
+    description:
+      "The three-sided street billboard, on a web page. The picture is cut into upright slats, each one a real three-sided prism, and they turn one after another so the next picture ripples across. Sides darken as they turn away. Faces can be images or any React, and it turns on a timer, on click, or from the names underneath.",
+    file: "registry/trivision/trivision.tsx",
+    importFrom: "@/components/trivision",
+    demo: "/demos/trivision/",
+    added: "2026-12-12",
+    tags: ["transition", "hero", "gallery"],
+    usage: `import { Trivision } from "@/components/trivision";
+
+const image = (src: string, alt: string) => <img src={src} alt={alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} />;
+
+export function Billboard() {
+  return <Trivision faces={[image("/summer.jpg", "Summer"), image("/market.jpg", "Market")]} labels={["Summer", "Market"]} />;
+}`,
+    notes: [
+      "Size each face to 100% width and height (object-fit: cover for images).",
+      "Each face is drawn once per slat, so use still pictures and markup. Video and stateful widgets are not suited.",
+      "It pauses while the pointer is over it or a button has keyboard focus.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "faces", type: "ReactNode[]", default: "-", description: "Two or more pictures." },
+      { name: "labels", type: "string[]", default: "-", description: "Names for the buttons and screen readers." },
+      { name: "slats", type: "number", default: "16", description: "How many upright slats." },
+      { name: "duration", type: "number", default: "900", description: "ms for one slat to turn." },
+      { name: "stagger", type: "number", default: "55", description: "ms between one slat and the next." },
+      { name: "interval", type: "number", default: "4200", description: "ms each picture is held. 0 turns only on demand." },
+      { name: "ratio", type: "number", default: "16 / 9", description: "Width divided by height." },
+      { name: "controls", type: "boolean", default: "true", description: "Show a button per picture." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Three posters on a timer.", code: `<Trivision faces={posters} labels={names} />` },
+      { id: "fine", title: "Fine slats", description: "Many narrow slats, turning quickly.", code: `<Trivision faces={posters} slats={34} duration={650} stagger={24} interval={3000} />` },
+      { id: "manual", title: "On demand", description: "Nine wide slats that turn when you ask.", code: `<Trivision faces={posters} slats={9} interval={0} duration={1100} stagger={90} />` },
+      { id: "type", title: "Words", description: "Faces made of type, with no buttons.", code: `<Trivision faces={[design, build, ship]} ratio={21 / 9} controls={false} />` },
+    ],
+    howItWorks: [
+      { title: "Cut", body: "The billboard is divided into equal upright strips, each showing its own part of the picture." },
+      { title: "Prism", body: "Every strip is three sides of a prism in 3D, so there is always a hidden side ready for the next picture." },
+      { title: "Turn", body: "Each strip turns a third of the way round, starting a moment after its neighbour." },
+    ],
+    internals:
+      "The slats are CSS 3D prisms (preserve-3d, backface-visibility hidden). The next picture is placed on the side about to come round, then each prism rotates 120 degrees with a CSS transition and a per-slat delay. No animation loop runs.",
+    accessibility: [
+      "The billboard is exposed as an image named after the picture showing.",
+      "The buttons are real buttons with aria-pressed, so it can be driven from the keyboard.",
+      "With reduced motion it does not turn on its own, and pictures change at once when asked.",
+    ],
+    faq: [
+      { q: "My image is squashed or cropped oddly.", a: "Set width and height to 100% with object-fit: cover, and match ratio to your pictures." },
+      { q: "I can see thin lines between slats.", a: "Lines appear while turning, as on a real billboard. Fewer slats means fewer of them." },
+      { q: "It is slow with many faces.", a: "Work grows with the number of slats, because each draws the three visible sides. Try fewer slats." },
+    ],
+  },
+  {
+    slug: "register",
+    title: "Register",
+    category: "Type & editorial",
+    summary: "Lines of huge type run past each other, then slide into register as one justified block.",
+    description:
+      "A big statement that assembles itself. Lines of very large type sit across each other like tickers, with faint copies trailing on both sides. As you scroll they run in opposite directions, slow, and lock one after another into a justified block, each line sized to the same width. Anything you pass as children rises in underneath.",
+    file: "registry/register/register.tsx",
+    importFrom: "@/components/register",
+    demo: "/demos/register/",
+    added: "2026-12-12",
+    tags: ["scroll", "type", "storytelling"],
+    usage: `import { Register } from "@/components/register";
+
+export function Statement() {
+  return (
+    <Register lines={["WE MAKE", "THINGS THAT", "HOLD STILL"]} ghost="#e8481c">
+      <p>A small studio for print and the web.</p>
+    </Register>
+  );
+}`,
+    notes: [
+      "Two to five short lines work best. Lines of similar length give similar sizes.",
+      "Set top to your fixed header's height so the stage pins below it.",
+      "The words take your text colour; ghost colours the copies that run past.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "lines", type: "string[]", default: "-", description: "The lines of the statement." },
+      { name: "children", type: "ReactNode", default: "-", description: "Shown under the block once it locks." },
+      { name: "length", type: "number", default: "2.4", description: "How much scrolling it takes, in screen heights." },
+      { name: "width", type: "number", default: "0.9", description: "Fraction of the width the locked block fills." },
+      { name: "ghost", type: "string", default: '"currentColor"', description: "Colour of the trailing copies." },
+      { name: "top", type: "number", default: "0", description: "px of fixed header to keep clear of." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family." },
+      { name: "fontWeight", type: "number", default: "900", description: "Type weight." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Three lines on paper, with a line underneath.", code: `<Register lines={["WE MAKE", "THINGS THAT", "HOLD STILL"]} ghost="#e8481c" />` },
+      { id: "night", title: "Night", description: "On black with violet copies.", code: `<Register lines={["Open late", "every", "Thursday"]} ghost="#8f7bff" />` },
+      { id: "two", title: "Two lines", description: "A shorter scroll for a short statement.", code: `<Register lines={["Slow down.", "Read this."]} length={2} />` },
+      { id: "poster", title: "Poster", description: "Four lines, narrower, with the date below.", code: `<Register lines={["THE", "AUTUMN", "PRINT", "FAIR"]} width={0.72} ghost="#ffd23f">\n  <p>12 to 14 October</p>\n</Register>` },
+    ],
+    howItWorks: [
+      { title: "Set", body: "Each line is sized so that all of them are exactly the same width." },
+      { title: "Run", body: "Alternate lines start shifted to opposite sides, with faint copies filling the screen." },
+      { title: "Lock", body: "As you scroll, each line eases to a stop, one after another, and the copies fade away." },
+    ],
+    internals:
+      "A sticky stage inside a tall section, driven by one requestAnimationFrame-throttled scroll handler that sets a translate and two opacities per line. Text is measured only on resize and when fonts load.",
+    accessibility: [
+      "The statement is a real h2 whose accessible name is the lines read as one sentence; the copies are hidden from screen readers.",
+      "With reduced motion it takes one screen and shows the locked block.",
+    ],
+    faq: [
+      { q: "It doesn't stick.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "One line is much taller than the others.", a: "Every line fills the same width, so a short line gets large. Balance the line lengths." },
+      { q: "The words are small on phones.", a: "Lines are sized to fit the width. Use shorter lines." },
+    ],
+  },
+  {
+    slug: "concertina",
+    title: "Concertina",
+    category: "Scroll & navigation",
+    summary: "Content folded like a leaflet that opens flat as it scrolls into view.",
+    description:
+      "A sheet folded in upright panels, like a printed leaflet, that opens out as it comes up the screen. Light falls differently on each side of a fold, and by the time the sheet is centred it is perfectly flat. Put an image or any React on it, or drive how open it is yourself.",
+    file: "registry/concertina/concertina.tsx",
+    importFrom: "@/components/concertina",
+    demo: "/demos/concertina/",
+    added: "2026-12-12",
+    tags: ["scroll", "reveal", "3d"],
+    usage: `import { Concertina } from "@/components/concertina";
+
+export function Programme() {
+  return (
+    <Concertina>
+      <img src="/programme.jpg" alt="Autumn programme" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    </Concertina>
+  );
+}`,
+    notes: [
+      "Size the content to 100% width and height; it is laid out as one flat sheet.",
+      "While folding, the content is drawn once per panel, so use pictures and markup rather than video or stateful widgets.",
+      "Once flat it is a single sheet, so links anywhere on it work.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "What is printed on the sheet." },
+      { name: "panels", type: "number", default: "6", description: "How many panels." },
+      { name: "ratio", type: "number", default: "16 / 9", description: "Width divided by height when open." },
+      { name: "fold", type: "number", default: "82", description: "Degrees each panel is turned when folded." },
+      { name: "open", type: "number", default: "-", description: "0 to 1 to drive it yourself; leave out to follow the scroll." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Scroll inside the preview to open it.", code: `<Concertina>\n  <Programme />\n</Concertina>` },
+      { id: "leaflet", title: "Leaflet", description: "Three panels, like a folded handout.", code: `<Concertina panels={3} ratio={16 / 10} fold={75}>\n  <Market />\n</Concertina>` },
+      { id: "fine", title: "Many folds", description: "Fourteen narrow panels on a wide sheet.", code: `<Concertina panels={14} ratio={21 / 9} fold={86}>\n  <Archive />\n</Concertina>` },
+      { id: "manual", title: "Controlled", description: "A slider drives how open it is.", code: `<Concertina open={open}>\n  <Programme />\n</Concertina>` },
+    ],
+    howItWorks: [
+      { title: "Divide", body: "The sheet is split into equal panels, each showing its own slice of the content." },
+      { title: "Fold", body: "Neighbouring panels turn opposite ways and meet at the hinges, with shading to show the folds." },
+      { title: "Open", body: "Scroll position turns them back to flat, when they become one seamless sheet." },
+    ],
+    internals:
+      "Each panel is positioned and rotated in 3D from a single open value, so the hinges always meet. It updates in one requestAnimationFrame-throttled scroll handler and measures only on resize.",
+    accessibility: [
+      "Screen readers get the content once; the other copies are hidden and inert.",
+      "With reduced motion the sheet is simply flat.",
+    ],
+    faq: [
+      { q: "It is already open when the page loads.", a: "It opens as it rises into view, so a sheet in the middle of the first screen is already flat. Put something above it, or use open." },
+      { q: "The folds are clipped.", a: "Folding stays inside the sheet's box; check that a parent isn't shorter than it." },
+      { q: "Can I open it on click?", a: "Yes: animate a number from 0 to 1 and pass it as open." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

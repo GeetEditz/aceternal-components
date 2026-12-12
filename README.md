@@ -27,6 +27,9 @@ Free and open source under MIT. Published one at a time.
 | [**Pinned Steps**](https://components.aceternal.in/components/pinned-steps/) | A pinned visual that changes with each step as the steps scroll past. | `npx shadcn@latest add https://components.aceternal.in/r/pinned-steps.json` |
 | [**Rewrite**](https://components.aceternal.in/components/rewrite/) | Text that rewrites itself: shared words glide into place and only the new ones arrive. | `npx shadcn@latest add https://components.aceternal.in/r/rewrite.json` |
 | [**Parting Title**](https://components.aceternal.in/components/parting-title/) | A headline that parts as you scroll, with a picture that opens between the words and fills the screen. | `npx shadcn@latest add https://components.aceternal.in/r/parting-title.json` |
+| [**Trivision**](https://components.aceternal.in/components/trivision/) | A picture cut into prism slats that turn one after another to show the next, like a three-sided billboard. | `npx shadcn@latest add https://components.aceternal.in/r/trivision.json` |
+| [**Register**](https://components.aceternal.in/components/register/) | Lines of huge type run past each other, then slide into register and lock as one justified block. | `npx shadcn@latest add https://components.aceternal.in/r/register.json` |
+| [**Concertina**](https://components.aceternal.in/components/concertina/) | Content folded like a leaflet that opens flat as it scrolls into view. | `npx shadcn@latest add https://components.aceternal.in/r/concertina.json` |
 
 ## Using a component
 

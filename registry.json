@@ -198,6 +198,48 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "trivision",
+      "type": "registry:component",
+      "title": "Trivision",
+      "description": "A picture cut into prism slats that turn one after another to show the next, like a three-sided billboard.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/trivision/trivision.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "register",
+      "type": "registry:component",
+      "title": "Register",
+      "description": "Lines of huge type run past each other, then slide into register and lock as one justified block.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/register/register.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "concertina",
+      "type": "registry:component",
+      "title": "Concertina",
+      "description": "Content folded like a leaflet that opens flat as it scrolls into view.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/concertina/concertina.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
