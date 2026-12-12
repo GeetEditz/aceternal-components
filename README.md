@@ -25,6 +25,7 @@ Free and open source under MIT. Published one at a time.
 | [**Notification Stack**](https://components.aceternal.in/components/notification-stack/) | Notifications kept as a neat stack that fans out on hover, with swipe to dismiss. | `npx shadcn@latest add https://components.aceternal.in/r/notification-stack.json` |
 | [**Fit Title**](https://components.aceternal.in/components/fit-title/) | A hero headline that fills the width exactly; letters stretch near the cursor and it squashes as you scroll. | `npx shadcn@latest add https://components.aceternal.in/r/fit-title.json` |
 | [**Pinned Steps**](https://components.aceternal.in/components/pinned-steps/) | A pinned visual that changes with each step as the steps scroll past. | `npx shadcn@latest add https://components.aceternal.in/r/pinned-steps.json` |
+| [**Rewrite**](https://components.aceternal.in/components/rewrite/) | Text that rewrites itself: shared words glide into place and only the new ones arrive. | `npx shadcn@latest add https://components.aceternal.in/r/rewrite.json` |
 
 ## Using a component
 

@@ -170,6 +170,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "rewrite",
+      "type": "registry:component",
+      "title": "Rewrite",
+      "description": "Text that rewrites itself: shared words glide to their new places, removed words fade, and only the new ones arrive.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/rewrite/rewrite.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

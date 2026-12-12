@@ -1046,6 +1046,76 @@ export function Features() {
       { q: "The last step changes too late.", a: "A step comes into focus as it passes the middle of the screen; leave some space after the section so the last one can get there." },
     ],
   },
+  {
+    slug: "rewrite",
+    title: "Rewrite",
+    category: "Type & editorial",
+    summary: "Text that rewrites itself: shared words glide to their new places and only the new ones arrive.",
+    description:
+      "Give it a different sentence or paragraph and it re-sets itself instead of swapping. Words both versions share travel to their new places, words that are gone fade where they stood, and only the new words arrive, tinted for a moment so the eye finds what changed. Good for headlines that speak to different audiences, plan descriptions, and showing an edit.",
+    file: "registry/rewrite/rewrite.tsx",
+    importFrom: "@/components/rewrite",
+    demo: "/demos/rewrite/",
+    added: "2026-12-12",
+    tags: ["text", "hero", "transition"],
+    usage: `import { useState } from "react";
+import { Rewrite } from "@/components/rewrite";
+
+const COPY = {
+  designers: "Components that hold up in a design review.",
+  developers: "Components that hold up in a code review.",
+};
+
+export function Hero() {
+  const [who, setWho] = useState<keyof typeof COPY>("designers");
+  return (
+    <>
+      <button onClick={() => setWho("designers")}>For designers</button>
+      <button onClick={() => setWho("developers")}>For developers</button>
+      <Rewrite as="h1" text={COPY[who]} />
+    </>
+  );
+}`,
+    notes: [
+      "Just change the text prop; there is nothing else to call.",
+      "It works best when versions share most of their words. Two unrelated sentences simply cross-fade word by word.",
+      "Give it a min-height if the versions wrap to different numbers of lines and you don't want the page below to move.",
+      "Plain text only. React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "text", type: "string", default: "-", description: "The sentence or paragraph to show." },
+      { name: "as", type: "ElementType", default: '"p"', description: "The element to render." },
+      { name: "duration", type: "number", default: "700", description: "ms for words to travel to their new places." },
+      { name: "stagger", type: "number", default: "24", description: "ms between one new word arriving and the next." },
+      { name: "highlight", type: "string", default: '"#e8590c"', description: 'Tint on new words before they settle. "" for none.' },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the element: size, weight, width." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "One headline, three audiences.", code: `<Rewrite text={copy[audience]} />` },
+      { id: "auto", title: "On a timer", description: "A hero line that keeps revising its own ending.", code: `<Rewrite as="h1" text={lines[i]} highlight="#ffb224" />` },
+      { id: "plans", title: "Plan descriptions", description: "Switch plans and only what differs changes.", code: `<Rewrite text={plans[selected].summary} />` },
+      { id: "draft", title: "Editing down", description: "No tint: words drop out and the rest close up.", code: `<Rewrite text={drafts[version]} highlight="" />` },
+    ],
+    howItWorks: [
+      { title: "Match", body: "The new text is split into words and each is paired with the same word in the old text, if there is one." },
+      { title: "Clear", body: "Words with no partner fade and lift away from where they stood." },
+      { title: "Travel", body: "Paired words glide from their old places to their new ones. A word changing lines dims on the way, so crossings stay readable." },
+      { title: "Arrive", body: "New words come into focus one after another, tinted, then settle into the text colour." },
+    ],
+    internals:
+      "Each word keeps a stable key, so React moves the same element instead of drawing a new one. Positions are read with offsetLeft and offsetTop before and after, and the difference is animated with the Web Animations API (the FLIP technique). Removed words are drawn as temporary copies, and the height eases between the two layouts.",
+    accessibility: [
+      "Screen readers get the sentence as ordinary text; the animated words are hidden from them.",
+      "If the change should be announced, wrap it in an element with aria-live=\"polite\".",
+      "With reduced motion the new text appears at once, with no movement or tint.",
+      "If it changes on a timer, give people a way to pause it.",
+    ],
+    faq: [
+      { q: "Words jump instead of gliding.", a: "Make sure the same Rewrite element stays mounted. A changing key, or two elements swapped conditionally, starts it from scratch." },
+      { q: "The page below shifts.", a: "The versions wrap to different heights. Set a min-height that fits the longest one." },
+      { q: "Can I use bold or links inside?", a: "Not yet: it takes a plain string. Style the whole element with style or className." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
