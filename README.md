@@ -26,6 +26,7 @@ Free and open source under MIT. Published one at a time.
 | [**Fit Title**](https://components.aceternal.in/components/fit-title/) | A hero headline that fills the width exactly; letters stretch near the cursor and it squashes as you scroll. | `npx shadcn@latest add https://components.aceternal.in/r/fit-title.json` |
 | [**Pinned Steps**](https://components.aceternal.in/components/pinned-steps/) | A pinned visual that changes with each step as the steps scroll past. | `npx shadcn@latest add https://components.aceternal.in/r/pinned-steps.json` |
 | [**Rewrite**](https://components.aceternal.in/components/rewrite/) | Text that rewrites itself: shared words glide into place and only the new ones arrive. | `npx shadcn@latest add https://components.aceternal.in/r/rewrite.json` |
+| [**Parting Title**](https://components.aceternal.in/components/parting-title/) | A headline that parts as you scroll, with a picture that opens between the words and fills the screen. | `npx shadcn@latest add https://components.aceternal.in/r/parting-title.json` |
 
 ## Using a component
 

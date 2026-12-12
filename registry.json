@@ -184,6 +184,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "parting-title",
+      "type": "registry:component",
+      "title": "Parting Title",
+      "description": "A headline that parts as you scroll: a picture opens between the words and grows until it fills the screen.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/parting-title/parting-title.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

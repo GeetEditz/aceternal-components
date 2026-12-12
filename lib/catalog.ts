@@ -1116,6 +1116,71 @@ export function Hero() {
       { q: "Can I use bold or links inside?", a: "Not yet: it takes a plain string. Style the whole element with style or className." },
     ],
   },
+  {
+    slug: "parting-title",
+    title: "Parting Title",
+    category: "Scroll & navigation",
+    summary: "A headline that parts as you scroll: a picture opens between the words and grows to fill the screen.",
+    description:
+      "A hero that opens up. The headline sits on one line; as you scroll, its two halves move apart and a picture appears between them, like another word in the sentence. Then the picture grows until it fills the screen, settling from slightly close up, and a caption fades in. The picture can be an image, a video or any React.",
+    file: "registry/parting-title/parting-title.tsx",
+    importFrom: "@/components/parting-title",
+    demo: "/demos/parting-title/",
+    added: "2026-12-12",
+    tags: ["scroll", "hero", "storytelling"],
+    usage: `import { PartingTitle } from "@/components/parting-title";
+
+export function Hero() {
+  return (
+    <PartingTitle before="Built for" after="the outdoors" caption="Field season 2026">
+      <img src="/hills.jpg" alt="Hills at dusk" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    </PartingTitle>
+  );
+}`,
+    notes: [
+      "Size the media to 100% width and height (object-fit: cover for images and video); it is laid out at full size and revealed.",
+      "Keep before and after short, a few words each, so the line stays large.",
+      "Set top to your fixed header's height so the stage pins below it.",
+      "On screens narrower than 760px the words stack above and below the picture.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "before", type: "string", default: "-", description: "Words before the picture." },
+      { name: "after", type: "string", default: "-", description: "Words after the picture." },
+      { name: "children", type: "ReactNode", default: "-", description: "The picture: img, video or any React." },
+      { name: "caption", type: "ReactNode", default: "-", description: "Shown over the picture once it is open." },
+      { name: "length", type: "number", default: "2.6", description: "How much scrolling the opening takes, in screen heights." },
+      { name: "margin", type: "number", default: "16", description: "px left around the open picture. 0 for edge to edge." },
+      { name: "top", type: "number", default: "0", description: "px of fixed header to keep clear of." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Headline font." },
+      { name: "fontWeight", type: "number", default: "900", description: "Headline weight." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Scroll inside the preview to open it.", code: `<PartingTitle before="Built for" after="the outdoors" caption="Field season 2026">\n  <Hills />\n</PartingTitle>` },
+      { id: "light", title: "Light", description: "On a paper background with dark words.", code: `<PartingTitle before="A quieter" after="morning">\n  <Morning />\n</PartingTitle>` },
+      { id: "night", title: "Edge to edge", description: "A shorter scroll, opening to the very edges.", code: `<PartingTitle before="After" after="dark" length={2} margin={0}>\n  <Night />\n</PartingTitle>` },
+      { id: "poster", title: "Any React", description: "The picture is a typeset poster instead of an image.", code: `<PartingTitle before="Come" after="see us" margin={32}>\n  <Poster />\n</PartingTitle>` },
+    ],
+    howItWorks: [
+      { title: "Line", body: "The two halves sit as one ordinary headline, sized to fit the screen." },
+      { title: "Part", body: "The words move apart and a small picture grows in the gap, about the height of the letters." },
+      { title: "Fill", body: "The picture takes over, pushing the words out as they fade, while the image eases back from close up." },
+      { title: "Caption", body: "Once it is open the caption rises in, and the page carries on beneath." },
+    ],
+    internals:
+      "The section is a few screens tall with a position: sticky stage inside. One requestAnimationFrame-throttled scroll handler turns the scroll position into the frame's width and height, the words' offsets and the picture's scale; text is only measured on resize and when fonts load.",
+    accessibility: [
+      "The headline is a real h2 whose accessible name is the whole sentence.",
+      "Give the picture alt text or an aria-label, as you would anywhere.",
+      "With reduced motion it takes one screen and shows the words parted around the picture, with no scroll animation.",
+    ],
+    faq: [
+      { q: "It doesn't stick.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "My image is squashed or small.", a: "Give it width: 100%, height: 100% and object-fit: cover." },
+      { q: "The words are tiny.", a: "The line is sized to fit, so long text gets small. Use fewer words on each side." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
