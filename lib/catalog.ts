@@ -1360,6 +1360,69 @@ export function Programme() {
       { q: "Can I open it on click?", a: "Yes: animate a number from 0 to 1 and pass it as open." },
     ],
   },
+  {
+    slug: "ripple-wipe",
+    title: "Ripple Wipe",
+    category: "Scroll & navigation",
+    summary: "A page transition that spreads like a ripple, with the next section arriving inside the last ring.",
+    description:
+      "A transition between two sections. As you scroll, a disc rises from the bottom edge and rings follow it, each one a band behind the last, widening as they go. The innermost circle is a window onto the next section; it grows until it fills the screen, then that section scrolls on as normal. Choose the colours, the number of rings and where the ripple starts.",
+    file: "registry/ripple-wipe/ripple-wipe.tsx",
+    importFrom: "@/components/ripple-wipe",
+    demo: "/demos/ripple-wipe/",
+    added: "2026-12-16",
+    tags: ["scroll", "transition", "storytelling"],
+    usage: `import { RippleWipe } from "@/components/ripple-wipe";
+
+export function Story() {
+  return (
+    <RippleWipe
+      from={<Intro />}
+      to={<Programme />}
+      rings={["#141414", "#f3c9a5", "#fff8ee", "#7c2d1c", "#f3c9a5", "#ff5b37"]}
+    />
+  );
+}`,
+    notes: [
+      "from is one screen that is pinned while the ripple spreads. Give it a background that fills it.",
+      "to can be as tall as you like. After the ripple it scrolls on as normal and the page continues beneath.",
+      "The first colour in rings is the outermost; the window onto to sits inside the last.",
+      "Both sections are moved with transforms, so use it for a hero or chapter break rather than a whole page of anchors and sticky parts.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen you leave. Pinned during the ripple." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "rings", type: "string[]", default: "6 colours", description: "Ring colours, outermost first." },
+      { name: "length", type: "number", default: "0.65", description: "How much scrolling the ripple takes, in screen heights." },
+      { name: "origin", type: "number", default: "1.03", description: "Where it starts, as a fraction of screen height from the top. 0.5 is the middle." },
+      { name: "band", type: "number", default: "0.062", description: "Width of a ring at the start, as a fraction of screen width." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "From the edge", description: "Rings rise from the bottom of the screen.", code: `<RippleWipe from={<Start />} to={<Programme />} />` },
+      { id: "centre", title: "From the middle", description: "A true ripple, spreading from the centre.", code: `<RippleWipe origin={0.5} band={0.05} rings={colours} from={<Start />} to={<Programme />} />` },
+      { id: "fine", title: "Fine rings", description: "Ten thin alternating rings and a longer scroll.", code: `<RippleWipe band={0.032} length={0.9} rings={tenColours} from={<Start />} to={<Programme />} />` },
+      { id: "dark", title: "Dark to light", description: "Leaving a dark screen for a light one.", code: `<RippleWipe rings={["#f4f1ea", "#3a3a3a", "#f4f1ea", "#3a3a3a", "#f4f1ea"]} from={<Start />} to={<Programme />} />` },
+    ],
+    howItWorks: [
+      { title: "Rise", body: "A disc sprouts from the chosen point and grows with the scroll, quickly at first and faster toward the end." },
+      { title: "Follow", body: "Each ring is one band narrower than the one outside it, so they stack like ripples. The bands widen as the ripple spreads." },
+      { title: "Arrive", body: "The innermost circle shows the next section. When it covers the screen the rings are gone and that section scrolls on." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper. One requestAnimationFrame-throttled scroll handler sets each ring's size and position, a clip-path circle on the next section, and a transform that scrolls that section once the ripple is done. The wrapper's height is the ripple's length plus the next section's measured height.",
+    accessibility: [
+      "Only the layer you can see takes part: the section you left becomes inert once the ripple has passed halfway, and the next section is inert until then.",
+      "The rings are decorative and hidden from screen readers.",
+      "With reduced motion there is no ripple: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "The ripple doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "The next section is cut off at the bottom.", a: "Give to a normal height, not 100vh with overflow: hidden inside, and make sure nothing inside has a fixed small height." },
+      { q: "Can the rings come from the top?", a: "Yes: origin is a fraction of the screen height, so -0.03 starts just above the top edge." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

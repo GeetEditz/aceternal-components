@@ -240,6 +240,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "ripple-wipe",
+      "type": "registry:component",
+      "title": "Ripple Wipe",
+      "description": "A page transition that spreads like a ripple: rings rise from the edge and the next section arrives inside the last one.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ripple-wipe/ripple-wipe.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

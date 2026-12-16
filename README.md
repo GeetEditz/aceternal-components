@@ -30,6 +30,7 @@ Free and open source under MIT. Published one at a time.
 | [**Trivision**](https://components.aceternal.in/components/trivision/) | A picture cut into prism slats that turn one after another to show the next, like a three-sided billboard. | `npx shadcn@latest add https://components.aceternal.in/r/trivision.json` |
 | [**Register**](https://components.aceternal.in/components/register/) | Lines of huge type run past each other, then slide into register and lock as one justified block. | `npx shadcn@latest add https://components.aceternal.in/r/register.json` |
 | [**Concertina**](https://components.aceternal.in/components/concertina/) | Content folded like a leaflet that opens flat as it scrolls into view. | `npx shadcn@latest add https://components.aceternal.in/r/concertina.json` |
+| [**Ripple Wipe**](https://components.aceternal.in/components/ripple-wipe/) | A page transition that spreads like a ripple: rings rise from the edge and the next section arrives inside the last one. | `npx shadcn@latest add https://components.aceternal.in/r/ripple-wipe.json` |
 
 ## Using a component
 
