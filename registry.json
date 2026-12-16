@@ -254,6 +254,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "dial",
+      "type": "registry:component",
+      "title": "Dial",
+      "description": "Chapters set on the rim of a large wheel that turns as you scroll, with each story fading in beside the pointer.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dial/dial.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "iris",
+      "type": "registry:component",
+      "title": "Iris",
+      "description": "A page transition built like a camera aperture: blades close on the screen, turn, and open onto the next section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/iris/iris.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

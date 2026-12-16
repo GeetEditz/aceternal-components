@@ -1423,6 +1423,131 @@ export function Story() {
       { q: "Can the rings come from the top?", a: "Yes: origin is a fraction of the screen height, so -0.03 starts just above the top edge." },
     ],
   },
+  {
+    slug: "dial",
+    title: "Dial",
+    category: "Scroll & navigation",
+    summary: "Chapters set on the rim of a wheel that turns as you scroll, with each story fading in beside the pointer.",
+    description:
+      "A chapter list as a dial. A large wheel with tick marks sits at the left edge, and your chapters are set along its rim. Scrolling turns it, each chapter comes round to the pointer and grows, and its story fades in beside it. Click any chapter to turn the wheel to it. Good for a process, a timeline or a list of places.",
+    file: "registry/dial/dial.tsx",
+    importFrom: "@/components/dial",
+    demo: "/demos/dial/",
+    added: "2026-12-16",
+    tags: ["scroll", "navigation", "storytelling"],
+    usage: `import { Dial } from "@/components/dial";
+
+export function Process() {
+  return (
+    <Dial
+      accent="#ff7a45"
+      items={[
+        { label: "Listen", title: "Start by listening", body: <p>We spend the first week in the room.</p> },
+        { label: "Sketch", title: "Draw it on paper", body: <p>Layouts start as pencil lines.</p> },
+        { label: "Build", title: "Build the real thing", body: <p>You react to something that works.</p> },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "Two to ten chapters work best. Keep labels to one or two words, since they are set along the rim.",
+      "Colours follow the text colour of the page. Set accent for the pointer and the chapter at the pointer.",
+      "Each chapter can carry an optional media element (an image or any React) under its text.",
+      "Set top to your fixed header's height so the stage pins below it.",
+      "On screens narrower than 760px the labels step aside and the story takes the room; the wheel and pointer remain.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "DialItem[]", default: "-", description: "Chapters: { label, title, body?, media? }." },
+      { name: "accent", type: "string", default: '"#ff5b37"', description: "Colour of the pointer and the current chapter." },
+      { name: "step", type: "number", default: "15", description: "Degrees between one chapter and the next." },
+      { name: "per", type: "number", default: "0.85", description: "Scroll for each chapter, in screen heights." },
+      { name: "top", type: "number", default: "0", description: "px of fixed header to keep clear of." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Five steps of a process, on black.", code: `<Dial items={process} accent="#ff7a45" />` },
+      { id: "paper", title: "On paper", description: "Dark type on a light page, with a blue pointer.", code: `<Dial items={process} accent="#2743d6" />` },
+      { id: "eight", title: "Eight years", description: "More chapters, closer together and quicker.", code: `<Dial items={years} step={11} per={0.7} accent="#8f7bff" />` },
+      { id: "media", title: "With pictures", description: "Each chapter carries an image under its text.", code: `<Dial items={trips} step={20} accent="#ffd23f" />` },
+    ],
+    howItWorks: [
+      { title: "Wheel", body: "A circle is centred off-screen to the left so only its right-hand rim shows, with ticks marked four to a chapter." },
+      { title: "Turn", body: "Scroll position becomes a position along the chapters, eased so the wheel glides. Each label sits on the rim at its own angle." },
+      { title: "Story", body: "The chapter nearest the pointer grows and takes the accent colour, and its text fades in while the others fade out." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper. One requestAnimationFrame loop eases the position toward the scroll target and sets each label's and panel's transform and opacity directly, so React never re-renders while you scroll. The tick marks are redrawn only when the wheel changes size.",
+    accessibility: [
+      "Chapters are real buttons, in order, and clicking or pressing Enter turns the wheel to that chapter.",
+      "Only the story at the pointer is available to the keyboard and screen readers; the others are inert.",
+      "With reduced motion the wheel follows the scroll exactly, without easing.",
+    ],
+    faq: [
+      { q: "It doesn't stick.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "The labels are cut off.", a: "Keep them short. They are set along the rim, so a long one runs off the side of the screen." },
+      { q: "The story overlaps the wheel on a small laptop.", a: "Give the page a little more width, or lower step so the labels sit closer together." },
+    ],
+  },
+  {
+    slug: "iris",
+    title: "Iris",
+    category: "Scroll & navigation",
+    summary: "A page transition built like a camera aperture: blades close, turn, and open onto the next section.",
+    description:
+      "A transition between two sections, built like a lens. As you scroll, overlapping blades close in on the screen you are leaving, turn, and open again onto the next section, which then scrolls on as normal. Choose the number of blades, their colours, how far they turn and how long it takes.",
+    file: "registry/iris/iris.tsx",
+    importFrom: "@/components/iris",
+    demo: "/demos/iris/",
+    added: "2026-12-16",
+    tags: ["scroll", "transition", "storytelling"],
+    usage: `import { Iris } from "@/components/iris";
+
+export function Story() {
+  return <Iris from={<Intro />} to={<Programme />} colors={["#161616", "#222222"]} />;
+}`,
+    notes: [
+      "from is one screen that is pinned while the blades close. Give it a background that fills it.",
+      "to can be as tall as you like. After the iris opens it scrolls on as normal and the page continues beneath.",
+      "The two blade colours are used in turn, so choose two close shades for a metal look or two contrasting ones for a graphic look.",
+      "Both sections are moved with transforms, so use it for a hero or chapter break rather than a whole page of anchors and sticky parts.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen you leave. Pinned while the blades close." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "blades", type: "number", default: "6", description: "How many blades." },
+      { name: "length", type: "number", default: "0.9", description: "How much scrolling the transition takes, in screen heights." },
+      { name: "colors", type: "[string, string]", default: '["#161616", "#222222"]', description: "Two blade colours, used in turn." },
+      { name: "seam", type: "string", default: '"rgba(255,255,255,.14)"', description: "Colour of the lines where blades overlap." },
+      { name: "turn", type: "number", default: "70", description: "Degrees the blades turn through the transition." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Six dark blades.", code: `<Iris from={<Start />} to={<Arrival />} />` },
+      { id: "eight", title: "Eight blades", description: "Blue blades with brighter seams and a smaller turn.", code: `<Iris blades={8} turn={45} colors={["#1d2a6b", "#26357f"]} seam="rgba(255,255,255,.2)" from={<Start />} to={<Arrival />} />` },
+      { id: "slow", title: "Slow", description: "Five blades, a long scroll and half a turn.", code: `<Iris blades={5} length={1.4} turn={180} from={<Start />} to={<Arrival />} />` },
+      { id: "light", title: "Light blades", description: "Pale blades between two dark screens.", code: `<Iris colors={["#e8e2d3", "#f4f0e6"]} seam="rgba(0,0,0,.14)" from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Close", body: "Each blade lies outside one side of a many-sided opening and runs on past its corner, so together they leave a hexagon that shrinks around the screen you are leaving." },
+      { title: "Turn", body: "The blades rotate a little as they move, which is what makes it look mechanical." },
+      { title: "Open", body: "At the instant they meet, the screen behind swaps. The opening grows again, showing the next section, then the blades are gone and it scrolls on." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper. One requestAnimationFrame-throttled scroll handler computes the opening's size and angle, and sets six polygon points in an SVG overlay. The next section is moved up with a transform once the iris has opened, and the wrapper's height is the transition's length plus that section's measured height.",
+    accessibility: [
+      "Only the screen you can see takes part: the one you left is inert once the blades pass the halfway point, and the next section is inert until then.",
+      "The blades are decorative and hidden from screen readers.",
+      "With reduced motion there are no blades: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "The iris doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "I can see a thin line between blades.", a: "That is the seam. Set seam to a transparent colour to hide it, or make it darker for a stronger line." },
+      { q: "Can the blades be round?", a: "Not yet: more blades give a rounder opening, so try blades={12}." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

@@ -31,6 +31,8 @@ Free and open source under MIT. Published one at a time.
 | [**Register**](https://components.aceternal.in/components/register/) | Lines of huge type run past each other, then slide into register and lock as one justified block. | `npx shadcn@latest add https://components.aceternal.in/r/register.json` |
 | [**Concertina**](https://components.aceternal.in/components/concertina/) | Content folded like a leaflet that opens flat as it scrolls into view. | `npx shadcn@latest add https://components.aceternal.in/r/concertina.json` |
 | [**Ripple Wipe**](https://components.aceternal.in/components/ripple-wipe/) | A page transition that spreads like a ripple: rings rise from the edge and the next section arrives inside the last one. | `npx shadcn@latest add https://components.aceternal.in/r/ripple-wipe.json` |
+| [**Dial**](https://components.aceternal.in/components/dial/) | Chapters set on the rim of a large wheel that turns as you scroll, with each story fading in beside the pointer. | `npx shadcn@latest add https://components.aceternal.in/r/dial.json` |
+| [**Iris**](https://components.aceternal.in/components/iris/) | A page transition built like a camera aperture: blades close on the screen, turn, and open onto the next section. | `npx shadcn@latest add https://components.aceternal.in/r/iris.json` |
 
 ## Using a component
 
