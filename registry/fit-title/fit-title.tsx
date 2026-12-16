@@ -134,7 +134,8 @@ export function FitTitle({
 
   return (
     <div ref={box} className={className} style={{ width: "100%", ...style }}>
-      <Tag aria-label={text} style={{ margin: 0, font: "inherit", lineHeight: 0 }}>
+      {/* No transitions anywhere in here: a page-wide "reduce motion" rule would delay the size we measure straight away. */}
+      <Tag aria-label={text} style={{ margin: 0, font: "inherit", lineHeight: 0, transition: "none" }}>
         <span
           ref={line}
           aria-hidden
@@ -149,10 +150,11 @@ export function FitTitle({
             letterSpacing: `${letterSpacing}em`,
             transformOrigin: "50% 100%",
             willChange: "transform",
+            transition: "none",
           }}
         >
           {letters.map((ch, i) => (
-            <span key={i} data-l style={{ display: "inline-block", transformOrigin: "50% 100%", transform: intro ? "scaleY(0)" : undefined, willChange: "transform" }}>
+            <span key={i} data-l style={{ display: "inline-block", transformOrigin: "50% 100%", transform: intro ? "scaleY(0)" : undefined, willChange: "transform", transition: "none" }}>
               {ch === " " ? " " : ch}
             </span>
           ))}
