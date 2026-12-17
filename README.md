@@ -33,6 +33,10 @@ Free and open source under MIT. Published one at a time.
 | [**Ripple Wipe**](https://components.aceternal.in/components/ripple-wipe/) | A page transition that spreads like a ripple: rings rise from the edge and the next section arrives inside the last one. | `npx shadcn@latest add https://components.aceternal.in/r/ripple-wipe.json` |
 | [**Dial**](https://components.aceternal.in/components/dial/) | Chapters set on the rim of a large wheel that turns as you scroll, with each story fading in beside the pointer. | `npx shadcn@latest add https://components.aceternal.in/r/dial.json` |
 | [**Iris**](https://components.aceternal.in/components/iris/) | A page transition built like a camera aperture: blades close on the screen, turn, and open onto the next section. | `npx shadcn@latest add https://components.aceternal.in/r/iris.json` |
+| [**Knockout**](https://components.aceternal.in/components/knockout/) | A page transition where the screen is a giant word: the letters are windows onto the next section, and you zoom into one. | `npx shadcn@latest add https://components.aceternal.in/r/knockout.json` |
+| [**Flythrough**](https://components.aceternal.in/components/flythrough/) | Huge words hang in depth, and scrolling flies the camera through them one by one. | `npx shadcn@latest add https://components.aceternal.in/r/flythrough.json` |
+| [**Settle**](https://components.aceternal.in/components/settle/) | A headline of huge word rows that slide through in opposite directions and come to rest on your sentence. | `npx shadcn@latest add https://components.aceternal.in/r/settle.json` |
+| [**Mosaic**](https://components.aceternal.in/components/mosaic/) | A page transition made of tiles: a wave covers the screen from the middle, then opens onto the next section. | `npx shadcn@latest add https://components.aceternal.in/r/mosaic.json` |
 
 ## Using a component
 

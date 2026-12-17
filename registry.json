@@ -282,6 +282,62 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "knockout",
+      "type": "registry:component",
+      "title": "Knockout",
+      "description": "A page transition where the screen is a giant word: the letters are windows onto the next section, and you zoom into one.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/knockout/knockout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flythrough",
+      "type": "registry:component",
+      "title": "Flythrough",
+      "description": "Huge words hang in depth, and scrolling flies the camera through them one by one.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/flythrough/flythrough.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settle",
+      "type": "registry:component",
+      "title": "Settle",
+      "description": "A headline of huge word rows that slide through in opposite directions and come to rest on your sentence.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/settle/settle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mosaic",
+      "type": "registry:component",
+      "title": "Mosaic",
+      "description": "A page transition made of tiles: a wave covers the screen from the middle, then opens onto the next section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/mosaic/mosaic.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

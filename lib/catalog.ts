@@ -1548,6 +1548,249 @@ export function Story() {
       { q: "Can the blades be round?", a: "Not yet: more blades give a rounder opening, so try blades={12}." },
     ],
   },
+  {
+    slug: "knockout",
+    title: "Knockout",
+    category: "Scroll & navigation",
+    summary: "A page transition where the screen is a giant word. You zoom into a letter and arrive in the next section.",
+    description:
+      "A transition that starts as a single giant word. The letters are windows onto the next section. As you scroll, the page zooms into the thickest part of the lettering until the window fills the screen, and the next section scrolls on as normal. The letter to dive into is chosen for you, or you can name one.",
+    file: "registry/knockout/knockout.tsx",
+    importFrom: "@/components/knockout",
+    demo: "/demos/knockout/",
+    added: "2026-12-17",
+    tags: ["scroll", "transition", "typography"],
+    usage: `import { Knockout } from "@/components/knockout";
+
+export function Story() {
+  return <Knockout word="ENTER" to={<NextSection />} />;
+}`,
+    notes: [
+      "The first screen of the next section is what shows through the letters, so give it a picture or a block of colour with no text on it. Put the text further down.",
+      "Short, heavy words work best (four to seven letters). The word is fitted to the width of the screen.",
+      "By default the zoom heads for the part of the lettering with the most room. Pass dive with a letter's index to choose one.",
+      "Set color to the first screen's background and ink to the hint's colour.",
+      "The next section can be as tall as you like. After the zoom it scrolls on as normal.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "word", type: "string", default: "-", description: "The word on the first screen." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "color", type: "string", default: '"#efe9dc"', description: "Colour of the first screen, everywhere except the letters." },
+      { name: "ink", type: "string", default: '"#161411"', description: "Colour of the hint text." },
+      { name: "hint", type: "string", default: '"Scroll"', description: 'Small text at the bottom. Use "" to hide it.' },
+      { name: "dive", type: "number", default: "auto", description: "Index of the letter to zoom into." },
+      { name: "length", type: "number", default: "1.3", description: "How much scrolling the zoom takes, in screen heights." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family. It must be a heavy face; the word is set at weight 900." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A light first screen, opening onto a warm sky.", code: `<Knockout word="ENTER" to={<Poster />} />` },
+      { id: "dark", title: "Dark", description: "A dark first screen with light letters of sky.", code: `<Knockout word="OPEN" color="#161411" ink="#f4f1ea" to={<Poster />} />` },
+      { id: "dive", title: "Chosen letter", description: "Zoom into the first letter instead of the best one.", code: `<Knockout word="WORKS" dive={0} hint="Scroll to begin" to={<Poster />} />` },
+      { id: "long", title: "Long zoom", description: "More scrolling, with no hint.", code: `<Knockout word="ENTER" length={2.2} hint="" to={<Poster />} />` },
+    ],
+    howItWorks: [
+      { title: "Cut-out", body: "A sheet of colour covers the screen with the word cut out of it as a mask, so the next section shows through the letters." },
+      { title: "Aim", body: "The word is drawn once off-screen and measured to find the point inside the lettering furthest from any edge. That is the point the zoom heads for." },
+      { title: "Zoom", body: "The word is scaled up from that point, and the point drifts to the middle of the screen, until the cut-out fills it. Then the cover is removed and the section scrolls on." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper, with the next section underneath and an SVG mask on top. The word is measured on a small canvas and a distance transform finds the thickest point. One requestAnimationFrame-throttled scroll handler sets a single transform on the cut-out, so nothing re-renders while you scroll.",
+    accessibility: [
+      "The word is also in the page as a heading that screen readers can read.",
+      "The next section cannot be reached by keyboard or screen reader until the zoom is nearly done.",
+      "With reduced motion there is no zoom: the word is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "The word is thin or the zoom looks wrong.", a: "Use a heavy face. The word is set at weight 900, and a font without that weight gives thin lettering with little room to zoom into." },
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "There is text showing through the letters.", a: "That is the top of your next section. Give it a picture or colour first, and put the text lower down." },
+    ],
+  },
+  {
+    slug: "flythrough",
+    title: "Flythrough",
+    category: "Scroll & navigation",
+    summary: "Huge words hang in depth, and scrolling flies the camera through them one by one.",
+    description:
+      "A word-by-word story told in depth. The words hang one behind another. As you scroll, the next word grows out of the distance toward the centre while the one you are passing swells past you and is gone. Each word can carry a short line under it.",
+    file: "registry/flythrough/flythrough.tsx",
+    importFrom: "@/components/flythrough",
+    demo: "/demos/flythrough/",
+    added: "2026-12-17",
+    tags: ["scroll", "storytelling", "typography"],
+    usage: `import { Flythrough } from "@/components/flythrough";
+
+export function Process() {
+  return (
+    <Flythrough
+      accent="#ff7a45"
+      items={[
+        { word: "Listen", note: "A week of calls." },
+        { word: "Sketch", note: "Pencil lines first." },
+        { word: "Build", note: "A working page." },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "Three to eight words work best. Short words fill the screen best.",
+      "Words are drawn in the page's text colour as outlines until they reach the front, where they fill with accent.",
+      "The note under a word shows only while that word is in front. Keep it to a sentence.",
+      "Set top to your fixed header's height so the stage pins below it.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "FlythroughItem[]", default: "-", description: "The words: { word, note? }." },
+      { name: "accent", type: "string", default: '"#ff5b37"', description: "Fill colour of the word in front." },
+      { name: "per", type: "number", default: "0.8", description: "Scroll for each word, in screen heights." },
+      { name: "size", type: "string", default: '"clamp(4rem, 17vw, 16rem)"', description: "Font size of the words." },
+      { name: "top", type: "number", default: "0", description: "px of fixed header to keep clear of." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Five steps with notes, on black.", code: `<Flythrough items={steps} accent="#ff7a45" />` },
+      { id: "light", title: "On paper", description: "Dark outlines on a light page, with a blue fill.", code: `<Flythrough items={steps} accent="#2743d6" />` },
+      { id: "quick", title: "Quick", description: "Less scrolling per word and smaller type.", code: `<Flythrough items={steps} per={0.5} size="clamp(3rem, 12vw, 11rem)" accent="#8f7bff" />` },
+      { id: "many", title: "Many words", description: "Eight single words, no notes.", code: `<Flythrough items={words} per={0.6} accent="#ffd23f" />` },
+    ],
+    howItWorks: [
+      { title: "Camera", body: "Scroll position becomes a position along the list of words, so the camera is always somewhere between two of them." },
+      { title: "Depth", body: "Each word's distance from the camera sets its size, which grows steeply as it gets close, and how far it drifts to its own side." },
+      { title: "Pass", body: "A word right in front fills with colour and shows its note. As it passes it swells, drifts off and fades out." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper. One requestAnimationFrame-throttled scroll handler sets a transform and opacity on each word directly, so React never re-renders while you scroll. Words more than a screen behind or ahead are hidden. The effect is 2D scale and fade rather than 3D, so it is cheap and crisp at every size.",
+    accessibility: [
+      "The words and notes are in the page as a visually hidden ordered list, in order, for screen readers.",
+      "The moving words are hidden from screen readers so they are not read twice.",
+      "With reduced motion the words stack down the page at full size, with their notes.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "A long word runs off the screen.", a: "Lower size, or use a shorter word. The size is a CSS font-size, so it can use vw units." },
+      { q: "Can I show it inside a smaller box?", a: "Not yet: it pins to the whole screen, below top." },
+    ],
+  },
+  {
+    slug: "settle",
+    title: "Settle",
+    category: "Type & editorial",
+    summary: "A headline of huge word rows that slide in opposite directions and come to rest on your sentence.",
+    description:
+      "A hero headline that arrives by scrolling. Each row is a strip of other words that slides through the screen, in the opposite direction to its neighbours, and stops with your line exactly in the middle. The other words fade to faint outlines.",
+    file: "registry/settle/settle.tsx",
+    importFrom: "@/components/settle",
+    demo: "/demos/settle/",
+    added: "2026-12-17",
+    tags: ["scroll", "typography", "hero"],
+    usage: `import { Settle } from "@/components/settle";
+
+export function Hero() {
+  return <Settle lines={["We make", "websites that", "feel alive"]} accent="#ff5b37" />;
+}`,
+    notes: [
+      "Two to four lines work best. Each line is one row, so keep a line short enough to fit the screen at the chosen size.",
+      "The words that pass through are set in filler. Choose words that belong to your subject.",
+      "One line can take the accent colour: the last by default, or choose one with accentLine, or -1 for none.",
+      "Set the text colour and background on a parent. Settle uses the page's text colour.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "lines", type: "string[]", default: "-", description: "The lines of the headline, top to bottom." },
+      { name: "filler", type: "string[]", default: '["Design", "Build", ...]', description: "Words that pass through the rows." },
+      { name: "accent", type: "string", default: '"#ff5b37"', description: "Colour of the accent line." },
+      { name: "accentLine", type: "number", default: "last", description: "Which line takes the accent colour. -1 for none." },
+      { name: "length", type: "number", default: "1.4", description: "How much scrolling it takes, in screen heights." },
+      { name: "size", type: "string", default: '"clamp(3rem, 11vw, 10rem)"', description: "Font size of the rows." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Three lines on paper, the last in orange.", code: `<Settle lines={["We make", "websites that", "feel alive"]} accent="#ff5b37" />` },
+      { id: "dark", title: "Dark", description: "Light type on black, with a yellow line.", code: `<Settle lines={["Slow", "down", "and look"]} accent="#ffd23f" />` },
+      { id: "two", title: "Two lines", description: "The first line takes the accent, with a shorter scroll.", code: `<Settle lines={["Open", "late"]} accentLine={0} accent="#2743d6" length={1.1} />` },
+      { id: "words", title: "Your own words", description: "Filler that belongs to the subject.", code: `<Settle lines={["Made by", "hand"]} filler={["Folded", "Pressed", "Stitched", "Glued", "Cut", "Bound"]} />` },
+    ],
+    howItWorks: [
+      { title: "Strips", body: "Each row holds your line with five filler words on either side, set in one long strip." },
+      { title: "Slide", body: "Scrolling slides each strip across the screen, rows alternating between moving left and right, one after another." },
+      { title: "Land", body: "The slide eases out and ends with your line exactly centred, while the filler fades to faint outlines." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper. Each strip's target position is measured on load, on resize and when fonts finish loading. One requestAnimationFrame-throttled scroll handler then sets one transform per row and the filler opacity, so React never re-renders while you scroll.",
+    accessibility: [
+      "The headline is a real heading whose label is your lines, and the moving strips are hidden from screen readers.",
+      "Only your line is solid text; the filler is outline only and carries no meaning.",
+      "With reduced motion there is no sliding: the lines are shown at rest.",
+    ],
+    faq: [
+      { q: "A line doesn't fit on a phone.", a: "Lower size, or break the line in two. Each line is one unbroken row." },
+      { q: "The rows jump when the page loads.", a: "The strips are measured again when the font arrives, so use a font that loads quickly, such as one from next/font." },
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+    ],
+  },
+  {
+    slug: "mosaic",
+    title: "Mosaic",
+    category: "Scroll & navigation",
+    summary: "A page transition made of tiles: a wave covers the screen from the middle, then opens onto the next section.",
+    description:
+      "A transition between two sections made of tiles. As you scroll, a wave of tiles grows out from the middle until the screen you are leaving is covered, then the tiles shrink away from the middle again, opening onto the next section. Choose square tiles or overlapping circles, the number of tiles, and where the wave starts.",
+    file: "registry/mosaic/mosaic.tsx",
+    importFrom: "@/components/mosaic",
+    demo: "/demos/mosaic/",
+    added: "2026-12-17",
+    tags: ["scroll", "transition"],
+    usage: `import { Mosaic } from "@/components/mosaic";
+
+export function Story() {
+  return <Mosaic shape="circle" from={<Intro />} to={<Programme />} />;
+}`,
+    notes: [
+      "from is one screen that is pinned while the tiles cover it. Give it a background that fills it.",
+      "to can be as tall as you like. After the tiles open it scrolls on as normal.",
+      "Circles overlap into a bubbled cover. Squares meet edge to edge and read more graphic.",
+      "origin moves the start of the wave: [0, 1] is the bottom-left corner.",
+      "Both sections are moved with transforms, so use it for a hero or chapter break rather than a whole page of anchors and sticky parts.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen you leave." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "cols", type: "number", default: "9", description: "Tiles across the screen." },
+      { name: "shape", type: '"square" | "circle"', default: '"square"', description: "Tile shape." },
+      { name: "colors", type: "[string, string]", default: '["#161616", "#202020"]', description: "Two tile colours, used in a chequer." },
+      { name: "origin", type: "[number, number]", default: "[0.5, 0.5]", description: "Where the wave starts, as fractions of the screen." },
+      { name: "length", type: "number", default: "1.1", description: "How much scrolling the transition takes, in screen heights." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Circles", description: "Dark bubbles from the middle.", code: `<Mosaic shape="circle" from={<Start />} to={<Arrival />} />` },
+      { id: "square", title: "Squares", description: "Eight blue squares across, edge to edge.", code: `<Mosaic cols={8} colors={["#1d2a6b", "#26357f"]} from={<Start />} to={<Arrival />} />` },
+      { id: "corner", title: "From a corner", description: "Orange bubbles starting at the bottom-left.", code: `<Mosaic origin={[0, 1]} cols={7} shape="circle" colors={["#ff5b37", "#ff7a45"]} from={<Start />} to={<Arrival />} />` },
+      { id: "fine", title: "Fine tiles", description: "Sixteen tiles across and a longer scroll.", code: `<Mosaic cols={16} length={1.5} from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Cover", body: "Tiles near the origin grow first and the rest follow in a wave, until every tile is full size and the first screen is hidden behind them." },
+      { title: "Swap", body: "At the instant the screen is fully covered, the screen behind swaps to the next section." },
+      { title: "Open", body: "The tiles shrink away in the same order, starting at the origin, so a hole opens and spreads to the edges." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper, with a grid of tiles over the top. One requestAnimationFrame-throttled scroll handler sets one scale per tile from its distance to the origin. The grid size is measured on load and when the window resizes. The next section is moved up with a transform once the tiles have opened.",
+    accessibility: [
+      "Only the screen you can see takes part: the one you left is inert once the tiles pass the halfway point, and the next section is inert until then.",
+      "The tiles are decorative and hidden from screen readers.",
+      "With reduced motion there are no tiles: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "The transition doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "I can see thin gaps between squares.", a: "Squares are drawn slightly oversize to avoid this. If you still see a gap, use circles or more columns." },
+      { q: "Can the tiles show a picture?", a: "Not yet: tiles are solid colours." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
