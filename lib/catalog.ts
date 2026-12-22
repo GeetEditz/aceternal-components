@@ -2309,6 +2309,64 @@ export function Hero() {
       { q: "It is slow on an old phone.", a: "The map is already drawn at a lower resolution than the screen. Use a larger scale for smoother terrain and fewer levels." },
     ],
   },
+  {
+    slug: "morph",
+    title: "Morph",
+    category: "Scroll & navigation",
+    summary: "One word melts into the next as you scroll, with sharp edges all the way.",
+    description:
+      "A full-screen headline that changes as you scroll. Give it two or more words and each one melts into the next: the strokes flow into their new shapes instead of cross-fading, and the edges stay sharp the whole way. Each word rests for a moment before the change runs across it from left to right. Choose the colours and how long each change takes.",
+    file: "registry/morph/morph.tsx",
+    importFrom: "@/components/morph",
+    demo: "/demos/morph/",
+    added: "2026-12-22",
+    tags: ["scroll", "hero", "type"],
+    usage: `import { Morph } from "@/components/morph";
+
+export function Hero() {
+  return <Morph words={["DESIGN", "BUILD", "SHIP"]} ink="#161411" paper="#efe9dc" />;
+}`,
+    notes: [
+      "words takes two or more. The headline fits the width of the screen, and each word is sized on its own, so a short word becomes taller than a long one.",
+      "Short, heavy words work best. The font is whatever the section inherits (set fontFamily on the component, or on a parent) and it is drawn at weight 900, so use a font that has a heavy weight.",
+      "The change runs across the word from left to right, so only part of it is ever between two shapes and the rest stays readable.",
+      "Colours are plain hex values: ink for the letters and paper for the background.",
+      "length is how many screen heights of scrolling each change takes. The whole component is words minus one times that, plus one screen.",
+      "The headline is also written into the page as a hidden heading that lists all the words, so screen readers and search engines can read them.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "words", type: "string[]", default: "-", description: "Two or more words. Scrolling morphs from each to the next." },
+      { name: "ink", type: "string", default: '"#161411"', description: "Colour of the letters." },
+      { name: "paper", type: "string", default: '"#efe9dc"', description: "Background colour." },
+      { name: "length", type: "number", default: "1.4", description: "Scrolling per change, in screen heights." },
+      { name: "fontFamily", type: "string", default: "inherited", description: "Font of the words." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Three words", description: "Design, build, ship in dark ink on paper.", code: `<Morph words={["DESIGN", "BUILD", "SHIP"]} />` },
+      { id: "dark", title: "Dark", description: "Night to dawn in pale ink on near-black.", code: `<Morph words={["NIGHT", "DAWN"]} ink="#efe9dc" paper="#161411" />` },
+      { id: "coral", title: "Coral, quick", description: "A there-and-back change, with a shorter scroll for each.", code: `<Morph words={["WARM", "COOL", "WARM"]} ink="#ff5b37" paper="#161411" length={1.1} />` },
+      { id: "pair", title: "Before and after", description: "Two words in blue, with a slower change.", code: `<Morph words={["BEFORE", "AFTER"]} ink="#2743d6" length={2} />` },
+    ],
+    howItWorks: [
+      { title: "Distance fields", body: "Each word is drawn once and turned into a map: for every pixel, how far it is from the nearest letter edge, negative inside and positive outside. That map is what gets blended, not the picture." },
+      { title: "Blending", body: "Halfway between two words, every pixel takes the average of its two distances and is coloured by the sign. Where one word is thick and the other thin, the strokes grow or shrink smoothly, and edges stay a pixel wide." },
+      { title: "The wave", body: "The amount of blend is different along the word: it leads on the left and trails on the right. At any moment only a band of the word is between shapes." },
+    ],
+    internals:
+      "One canvas, drawn at up to about 900 thousand pixels and scaled to fill the screen. The distance fields are built once when the size changes, using an exact distance transform. Each scroll frame, one pass over the pixels blends the two fields, turns the result into coverage and looks the colour up in a 256 step palette, so React never re-renders while you scroll.",
+    accessibility: [
+      "The canvas is decorative and hidden from screen readers. A visually hidden heading lists every word.",
+      "With reduced motion there is no change: the last word is shown on its own.",
+      "The words are large and high contrast. Keep your own ink and paper colours at a contrast ratio of at least 4.5 to 1.",
+    ],
+    faq: [
+      { q: "The edges look soft on my screen.", a: "The canvas is drawn at no more than 1.5 times the screen size to stay fast. On a very large display the letters are a little softer than text." },
+      { q: "Can it do more than one line?", a: "Not yet. Each word is a single line fitted to the width, so use short words." },
+      { q: "Why is the middle of the change rough?", a: "Blending two different shapes always produces shapes that are in neither word. The left-to-right wave keeps that to a narrow band." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

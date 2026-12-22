@@ -45,6 +45,7 @@ Free and open source under MIT. Published one at a time.
 | [**Takeover**](https://components.aceternal.in/components/takeover/) | A full-screen menu: one button opens a sheet that wipes down over the page, with giant links rising into place. Keyboard and focus handled. | `npx shadcn@latest add https://components.aceternal.in/r/takeover.json` |
 | [**Rip**](https://components.aceternal.in/components/rip/) | A page transition that tears the screen open like paper: a jagged crack runs down the middle and the halves pull apart with torn white edges. | `npx shadcn@latest add https://components.aceternal.in/r/rip.json` |
 | [**Tide**](https://components.aceternal.in/components/tide/) | A contour map of generated land that floods as you scroll: islands shrink, valleys fill, and the coastline moves across the map. | `npx shadcn@latest add https://components.aceternal.in/r/tide.json` |
+| [**Morph**](https://components.aceternal.in/components/morph/) | One word melts into the next as you scroll, with sharp edges all the way: strokes flow into new shapes instead of cross-fading. | `npx shadcn@latest add https://components.aceternal.in/r/morph.json` |
 
 ## Using a component
 

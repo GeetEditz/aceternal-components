@@ -450,6 +450,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "morph",
+      "type": "registry:component",
+      "title": "Morph",
+      "description": "One word melts into the next as you scroll, with sharp edges all the way: strokes flow into new shapes instead of cross-fading.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/morph/morph.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
