@@ -40,6 +40,9 @@ Free and open source under MIT. Published one at a time.
 | [**Peel**](https://components.aceternal.in/components/peel/) | A page transition that folds the screen back like the corner of a sheet of paper, revealing the next section underneath. | `npx shadcn@latest add https://components.aceternal.in/r/peel.json` |
 | [**Curtain**](https://components.aceternal.in/components/curtain/) | A route transition: bars sweep over the whole screen, your navigation happens underneath, then they sweep away. | `npx shadcn@latest add https://components.aceternal.in/r/curtain.json` |
 | [**Uncover**](https://components.aceternal.in/components/uncover/) | At the end of a page, the page lifts away to uncover a footer with a giant word that rises letter by letter. | `npx shadcn@latest add https://components.aceternal.in/r/uncover.json` |
+| [**Banner**](https://components.aceternal.in/components/banner/) | A page transition carried by a giant word: a tall band with one huge vertical word sweeps across the screen, the old section on one side and the new on the other. | `npx shadcn@latest add https://components.aceternal.in/r/banner.json` |
+| [**Stairs**](https://components.aceternal.in/components/stairs/) | A page transition with a stepped edge: columns of the next section rise one after another into a staircase, each step capped with a bar of colour. | `npx shadcn@latest add https://components.aceternal.in/r/stairs.json` |
+| [**Takeover**](https://components.aceternal.in/components/takeover/) | A full-screen menu: one button opens a sheet that wipes down over the page, with giant links rising into place. Keyboard and focus handled. | `npx shadcn@latest add https://components.aceternal.in/r/takeover.json` |
 
 ## Using a component
 

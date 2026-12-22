@@ -1992,6 +1992,197 @@ export function Page() {
       { q: "The word is too small on a tall screen.", a: "It is limited by the height of the footer as well as the width. Raise height or use a shorter word." },
     ],
   },
+  {
+    slug: "banner",
+    title: "Banner",
+    category: "Scroll & navigation",
+    summary: "A page transition carried by a giant word: a tall band with one huge word sweeps across the screen.",
+    description:
+      "A transition between two sections, carried by a band with one huge word set up its side. As you scroll, the band sweeps across the screen from one edge to the other. The screen you are leaving is on one side of it and the next section is on the other, so the band is the change. Choose the word, the colours and which way it travels.",
+    file: "registry/banner/banner.tsx",
+    importFrom: "@/components/banner",
+    demo: "/demos/banner/",
+    added: "2026-12-22",
+    tags: ["scroll", "transition", "typography"],
+    usage: `import { Banner } from "@/components/banner";
+
+export function Story() {
+  return <Banner word="Opening night" from={<Intro />} to={<Programme />} color="#ff5b37" />;
+}`,
+    notes: [
+      "from is one screen that is pinned while the band sweeps. Give it a background that fills it.",
+      "to can be as tall as you like. After the sweep it scrolls on as normal and the page continues beneath.",
+      "The word is set along the full height of the screen, so short, heavy words (one to three words) work best. It is set at weight 900.",
+      "Set color and ink to pair with your page. A band the colour of your accent works well between two neutral sections.",
+      "direction picks which way it travels: left means it starts at the right edge.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen you leave." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "word", type: "string", default: "-", description: "The word on the band." },
+      { name: "color", type: "string", default: '"#ff5b37"', description: "Colour of the band." },
+      { name: "ink", type: "string", default: '"#161411"', description: "Colour of the word." },
+      { name: "direction", type: '"left" | "right"', default: '"left"', description: "Which way the band travels." },
+      { name: "length", type: "number", default: "1.1", description: "How much scrolling the sweep takes, in screen heights." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family. Use a heavy face; the word is set at weight 900." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "An orange band between a light screen and a dark one.", code: `<Banner word="Opening night" from={<Start />} to={<Arrival />} />` },
+      { id: "right", title: "Travelling right", description: "A yellow band moving the other way, between dark and light.", code: `<Banner word="Next up" direction="right" color="#ffd23f" from={<Start />} to={<Arrival />} />` },
+      { id: "blue", title: "Blue band", description: "A blue band with light type.", code: `<Banner word="Chapter two" color="#2743d6" ink="#f4f1ea" from={<Start />} to={<Arrival />} />` },
+      { id: "slow", title: "Slow", description: "A short word and a long scroll.", code: `<Banner word="Hello" length={1.8} from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Fit", body: "The word is measured and set to run the height of the screen, turned up the side so it reads from bottom to top. The band is as wide as the letters are tall." },
+      { title: "Sweep", body: "Scroll position moves the band from just off one edge to just off the other, easing in and out." },
+      { title: "Split", body: "The screen you are leaving is clipped to the side the band has not reached yet. The next section is behind it the whole time, so it is revealed as the band passes." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper, with the next section underneath, the first screen clipped on top and the band above both. The word is measured on a small canvas on load, on resize and when fonts finish loading. One requestAnimationFrame-throttled scroll handler sets the band's transform and the first screen's clip-path, so nothing re-renders while you scroll.",
+    accessibility: [
+      "Only the screen you can see takes part: the one you left is inert once the band passes the halfway point, and the next section is inert until then.",
+      "The band and its word are decorative and hidden from screen readers.",
+      "With reduced motion there is no band: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "The word is too small.", a: "Short words are set larger. A long phrase is shrunk to fit the height of the screen, so use fewer words." },
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "Can the word run across the band instead of up it?", a: "Not yet. Setting it up the side is what lets it be so large." },
+    ],
+  },
+  {
+    slug: "stairs",
+    title: "Stairs",
+    category: "Scroll & navigation",
+    summary: "A page transition with a stepped edge: columns of the next section rise into a staircase, each step capped with colour.",
+    description:
+      "A transition between two sections with a stepped edge. As you scroll, columns of the next section rise one after another to form a staircase that climbs across the screen, each step capped with a bar of colour, until the next section fills it. Choose the number of steps, the corner it climbs from, the cap colour, and how staggered the steps are.",
+    file: "registry/stairs/stairs.tsx",
+    importFrom: "@/components/stairs",
+    demo: "/demos/stairs/",
+    added: "2026-12-22",
+    tags: ["scroll", "transition"],
+    usage: `import { Stairs } from "@/components/stairs";
+
+export function Story() {
+  return <Stairs from={<Intro />} to={<Programme />} accent="#ff5b37" />;
+}`,
+    notes: [
+      "from is one screen that is pinned while the stairs climb over it. Give it a background that fills it.",
+      "to can be as tall as you like. After the climb it scrolls on as normal and the page continues beneath.",
+      "Fewer steps look bolder and more graphic; more steps look finer. Eight to twelve is a good starting range.",
+      "spread controls the angle of the staircase: 0 raises every step together, 1 raises them one at a time.",
+      "Set accent to a colour that stands apart from both screens, or to the colour of the next section for no cap at all, with cap={0}.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen you leave." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "steps", type: "number", default: "8", description: "How many steps." },
+      { name: "corner", type: '"bl" | "br" | "tl" | "tr"', default: '"bl"', description: "The corner the climb starts from." },
+      { name: "accent", type: "string", default: '"#ff5b37"', description: "Colour of the cap on each step." },
+      { name: "cap", type: "number", default: "10", description: "Thickness of the cap, in px." },
+      { name: "spread", type: "number", default: "0.7", description: "How far apart the steps start, from 0 to 1." },
+      { name: "length", type: "number", default: "1", description: "How much scrolling the climb takes, in screen heights." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Eight steps climbing from the bottom-left, with orange caps.", code: `<Stairs from={<Start />} to={<Arrival />} />` },
+      { id: "right", title: "From the top-right", description: "Five bold steps with yellow caps.", code: `<Stairs corner="tr" steps={5} accent="#ffd23f" cap={14} from={<Start />} to={<Arrival />} />` },
+      { id: "fine", title: "Fine steps", description: "Sixteen thin steps with a more pronounced slope.", code: `<Stairs corner="br" steps={16} cap={6} spread={0.9} from={<Start />} to={<Arrival />} />` },
+      { id: "slow", title: "Slow and flat", description: "Ten steps that rise almost together, over a longer scroll.", code: `<Stairs corner="tl" steps={10} spread={0.25} length={1.5} from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Columns", body: "The screen is divided into columns, one per step. Each column of the next section rises from the baseline edge." },
+      { title: "Stagger", body: "The columns start one after another, beginning at the corner you chose, so together they make a diagonal staircase." },
+      { title: "Caps", body: "A bar of colour sits on the top of every step. When the last column has risen, the next section fills the screen." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper. One requestAnimationFrame-throttled scroll handler works out each column's height, joins them into a single polygon used as the next section's clip-path, and sets one rectangle per cap in an SVG overlay. The next section is moved up with a transform once the climb has finished.",
+    accessibility: [
+      "Only the screen you can see takes part: the one you left is inert once the climb is nearly done, and the next section is inert until then.",
+      "The caps are decorative and hidden from screen readers.",
+      "With reduced motion there are no steps: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "I can see hairlines between steps.", a: "Columns overlap by a pixel to avoid this. If a line still shows, use a whole number of steps that divides your width evenly, or hide the caps with cap={0}." },
+      { q: "Can the steps be diagonal rather than level?", a: "Not yet. Level steps are what give the staircase its look." },
+    ],
+  },
+  {
+    slug: "takeover",
+    title: "Takeover",
+    category: "Interface",
+    summary: "A full-screen menu: one button opens a sheet that wipes down over the page, with giant links rising into place.",
+    description:
+      "A full-screen navigation menu. One button opens a sheet that wipes down over the page, and giant links rise into place one after another. Pointing at a link dims the rest and slides an arrow in. It handles the details of a menu: Escape closes it, Tab stays inside while it is open, the page behind does not scroll, and focus goes back to the button when it closes.",
+    file: "registry/takeover/takeover.tsx",
+    importFrom: "@/components/takeover",
+    demo: "/demos/takeover/",
+    added: "2026-12-22",
+    tags: ["menu", "navigation", "overlay"],
+    usage: `import { Takeover } from "@/components/takeover";
+
+export function Header() {
+  return (
+    <Takeover
+      items={[
+        { label: "Work", href: "/work", note: "Forty projects" },
+        { label: "Studio", href: "/studio", note: "Six people" },
+        { label: "Contact", href: "/contact" },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "By default the button is fixed to the top-right corner of the screen. Use placement=\"inline\" to leave it where you put it, for example inside a header.",
+      "Links are real anchors, so they work without JavaScript. For client-side routing pass onSelect to an item; the menu closes first and then your function runs.",
+      "Three to six links work best. Each is set very large, so keep labels to one word.",
+      "On screens narrower than 560px the notes are hidden so the links get the room.",
+      "It can be controlled: pass open and onOpenChange to open it from elsewhere, for example from a button of your own.",
+      "Colours are props. Choose a sheet background and text colour that contrast with the page behind.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "TakeoverItem[]", default: "-", description: "The links: { label, href?, note?, onSelect? }." },
+      { name: "label", type: "string", default: '"Menu"', description: "Text of the button when closed." },
+      { name: "closeLabel", type: "string", default: '"Close"', description: "Text of the button when open." },
+      { name: "background", type: "string", default: '"#161411"', description: "Background of the sheet." },
+      { name: "color", type: "string", default: '"#f4f1ea"', description: "Colour of the links." },
+      { name: "accent", type: "string", default: '"#ff5b37"', description: "Colour of the number and arrow of the link you point at." },
+      { name: "placement", type: '"fixed" | "inline"', default: '"fixed"', description: "Where the button sits." },
+      { name: "open", type: "boolean", default: "-", description: "Controlled open state." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "Called when the menu opens or closes." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family. Use a heavy face." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A dark sheet with orange accents and a note on each row.", code: `<Takeover items={items} />` },
+      { id: "light", title: "Light sheet", description: "A paper sheet with blue accents and your own button words.", code: `<Takeover items={items} background="#f4f1ea" color="#161411" accent="#2743d6" label="Index" closeLabel="Shut" />` },
+      { id: "inline", title: "Inline button", description: "The button sits in the header, over an orange sheet.", code: `<Takeover placement="inline" background="#ff5b37" color="#161411" accent="#fff8ee" items={items} />` },
+      { id: "controlled", title: "Controlled", description: "Opened by a button of your own through state.", code: `<Takeover items={items} open={open} onOpenChange={setOpen} />` },
+    ],
+    howItWorks: [
+      { title: "Wipe", body: "The sheet is always in the page but clipped to nothing. Opening reveals it from the top down, over about three quarters of a second." },
+      { title: "Rise", body: "Each link slides up from behind its own line, one after another, so they appear in order." },
+      { title: "Hold", body: "While it is open, the page behind stops scrolling, Tab cycles through the links and the button, and Escape closes it and returns you to the button." },
+    ],
+    internals:
+      "A fixed full-screen sheet shown with a clip-path transition, with each link in an overflow-hidden row that animates a transform. Which link you point at is the only React state that changes, so the rest of the page is not re-rendered. The sheet is hidden from assistive technology and from tabbing whenever it is closed.",
+    accessibility: [
+      "The sheet is a modal dialog with the button as its trigger, and the button reports whether it is expanded.",
+      "Focus moves to the first link when it opens, Tab and Shift+Tab stay inside, and Escape closes it and puts focus back on the button.",
+      "The links are real anchors in order, and the page behind does not scroll while it is open.",
+      "With reduced motion the sheet appears and disappears without a wipe.",
+    ],
+    faq: [
+      { q: "The menu button is hidden by my header.", a: "The button is fixed with a high z-index. If your header is higher, lower it or use placement=\"inline\" and put the button inside the header." },
+      { q: "Clicking a link doesn't navigate in my router.", a: "Give the item an onSelect that calls your router, as in router.push. The menu closes first, then your function runs." },
+      { q: "A long word runs off the screen.", a: "The links are sized to the width of the screen but do not wrap. Use shorter labels." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

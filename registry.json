@@ -380,6 +380,48 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:component",
+      "title": "Banner",
+      "description": "A page transition carried by a giant word: a tall band with one huge vertical word sweeps across the screen, the old section on one side and the new on the other.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/banner/banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stairs",
+      "type": "registry:component",
+      "title": "Stairs",
+      "description": "A page transition with a stepped edge: columns of the next section rise one after another into a staircase, each step capped with a bar of colour.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/stairs/stairs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "takeover",
+      "type": "registry:component",
+      "title": "Takeover",
+      "description": "A full-screen menu: one button opens a sheet that wipes down over the page, with giant links rising into place. Keyboard and focus handled.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/takeover/takeover.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
