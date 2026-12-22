@@ -338,6 +338,48 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "peel",
+      "type": "registry:component",
+      "title": "Peel",
+      "description": "A page transition that folds the screen back like the corner of a sheet of paper, revealing the next section underneath.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/peel/peel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "curtain",
+      "type": "registry:component",
+      "title": "Curtain",
+      "description": "A route transition: bars sweep over the whole screen, your navigation happens underneath, then they sweep away.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/curtain/curtain.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "uncover",
+      "type": "registry:component",
+      "title": "Uncover",
+      "description": "At the end of a page, the page lifts away to uncover a footer with a giant word that rises letter by letter.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/uncover/uncover.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

@@ -1791,6 +1791,207 @@ export function Story() {
       { q: "Can the tiles show a picture?", a: "Not yet: tiles are solid colours." },
     ],
   },
+  {
+    slug: "peel",
+    title: "Peel",
+    category: "Scroll & navigation",
+    summary: "A page transition that folds the screen back like the corner of a sheet of paper, revealing the next section underneath.",
+    description:
+      "A transition between two sections that works like lifting the corner of a sheet of paper. As you scroll, a straight fold sweeps diagonally across the screen you are leaving. The paper turns over to show its back, with shading and a soft shadow, and the next section is revealed underneath. Choose the corner, the colour of the paper's back and how strong the shadows are.",
+    file: "registry/peel/peel.tsx",
+    importFrom: "@/components/peel",
+    demo: "/demos/peel/",
+    added: "2026-12-22",
+    tags: ["scroll", "transition", "storytelling"],
+    usage: `import { Peel } from "@/components/peel";
+
+export function Story() {
+  return <Peel from={<Intro />} to={<Programme />} back="#e3dccb" />;
+}`,
+    notes: [
+      "from is one screen that is pinned while it peels away. Give it a background that fills it.",
+      "to can be as tall as you like. After the peel it scrolls on as normal and the page continues beneath.",
+      "The fold is straight and runs square to the diagonal, so the paper turns over as a flat sheet. The back is a plain colour.",
+      "Set back to a slightly different shade from your first screen's background so it reads as the back of the sheet.",
+      "Both sections are moved with transforms, so use it for a hero or chapter break rather than a whole page of anchors and sticky parts.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen you leave." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "corner", type: '"br" | "bl" | "tr" | "tl"', default: '"br"', description: "The corner the paper is lifted from." },
+      { name: "back", type: "string", default: '"#e9e3d6"', description: "Colour of the back of the paper." },
+      { name: "shadow", type: "number", default: "0.4", description: "Strength of the shadows, from 0 to 1." },
+      { name: "length", type: "number", default: "1", description: "How much scrolling the peel takes, in screen heights." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Lifted from the bottom-right, onto orange.", code: `<Peel back="#e3dccb" from={<Start />} to={<Arrival />} />` },
+      { id: "left", title: "From the top-left", description: "Onto a deep blue section.", code: `<Peel corner="tl" back="#e3dccb" from={<Start />} to={<Arrival />} />` },
+      { id: "dark", title: "Dark paper", description: "A dark sheet lifted from the bottom-left.", code: `<Peel corner="bl" back="#2a2723" from={<Start />} to={<Arrival />} />` },
+      { id: "slow", title: "Slow and deep", description: "A longer scroll and heavier shadows, from the top-right.", code: `<Peel corner="tr" length={1.7} shadow={0.9} from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Fold", body: "A straight line sweeps from the lifted corner towards the far one. The screen you are leaving is clipped to the side of the line that is still flat." },
+      { title: "Turn over", body: "The corner that has been lifted is reflected in the fold and drawn as the back of the paper, shaded dark at the fold and light at its edge." },
+      { title: "Reveal", body: "The next section sits underneath the whole time, with a soft shadow where the paper lifts away. When the fold reaches the far corner the first screen is gone." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper. One requestAnimationFrame-throttled scroll handler works out the fold, cuts the screen into the flat part and the lifted part with simple polygon maths, and sets a clip-path on the first screen and the points of four SVG polygons for the paper and shadows. The next section is moved up with a transform once the peel has finished.",
+    accessibility: [
+      "Only the screen you can see takes part: the one you left is inert once the peel is nearly done, and the next section is inert until then.",
+      "The paper and shadows are decorative and hidden from screen readers.",
+      "With reduced motion there is no peel: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "The peel doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "Can the paper curl instead of folding flat?", a: "Not yet. The fold is straight, which keeps it crisp and fast at any size." },
+      { q: "The back of the paper looks flat.", a: "Raise shadow, and choose a back colour a few shades darker than the first screen." },
+    ],
+  },
+  {
+    slug: "curtain",
+    title: "Curtain",
+    category: "Scroll & navigation",
+    summary: "A route transition: bars sweep over the whole screen, your navigation happens underneath, then they sweep away.",
+    description:
+      "A transition for moving between pages. Mount it once in your layout and call play() when a link is clicked. Bars sweep across the screen to cover it, a big label can show in the middle, your navigation runs while nothing is visible, and the bars sweep away to the new page. Choose the direction, the number of bars, the colours, the timing and where the sweep starts.",
+    file: "registry/curtain/curtain.tsx",
+    importFrom: "@/components/curtain",
+    demo: "/demos/curtain/",
+    added: "2026-12-22",
+    tags: ["transition", "navigation", "route"],
+    usage: `"use client";
+
+import { useRef } from "react";
+import { useRouter } from "next/navigation";
+import { Curtain, type CurtainHandle } from "@/components/curtain";
+
+export function Nav() {
+  const curtain = useRef<CurtainHandle>(null);
+  const router = useRouter();
+  return (
+    <>
+      <Curtain ref={curtain} bars={7} from="center" />
+      <a
+        href="/work"
+        onClick={(e) => {
+          e.preventDefault();
+          void curtain.current?.play(() => router.push("/work"));
+        }}
+      >
+        Work
+      </a>
+    </>
+  );
+}`,
+    notes: [
+      "Mount one Curtain high in the layout so it stays while the page underneath changes, and call play() from any link.",
+      "play() runs your function while the screen is covered, waits for it if it is async, then uncovers. It resolves when the screen is clear. Calling it again while it plays does nothing.",
+      "It is not tied to a router. Use it with Next.js, React Router, or a plain state change, as in the demo.",
+      "Give the covered screen a label by passing label, for example the name of the page you are going to.",
+      "The overlay blocks clicks while it plays and does nothing when idle.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "ref", type: "Ref<CurtainHandle>", default: "-", description: "Gives you play(midpoint?)." },
+      { name: "bars", type: "number", default: "6", description: "How many bars." },
+      { name: "direction", type: '"up" | "down" | "left" | "right"', default: '"up"', description: "Which way the bars travel as they cover the screen." },
+      { name: "colors", type: "[string, string]", default: '["#161616", "#202020"]', description: "Two bar colours, used in turn." },
+      { name: "label", type: "ReactNode", default: "-", description: "Large text shown in the middle while covered." },
+      { name: "labelColor", type: "string", default: '"#f4f1ea"', description: "Colour of the label." },
+      { name: "duration", type: "number", default: "650", description: "How long each bar takes to cross, in ms." },
+      { name: "stagger", type: "number", default: "70", description: "Delay between one bar and the next, in ms." },
+      { name: "from", type: '"start" | "end" | "center"', default: '"start"', description: "Where the delay starts." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family of the label." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Seven dark bars rising from the middle outwards.", code: `<Curtain ref={curtain} bars={7} from="center" colors={["#161411", "#232019"]} />` },
+      { id: "rows", title: "Sideways", description: "Five blue bars sweeping across from the left.", code: `<Curtain ref={curtain} bars={5} direction="right" colors={["#2743d6", "#1f36b0"]} stagger={90} />` },
+      { id: "label", title: "With a label", description: "Four black bars, with the name of the page you are going to.", code: `<Curtain ref={curtain} bars={4} label="Work" labelColor="#ffd23f" colors={["#161411", "#161411"]} />` },
+      { id: "fine", title: "Fine bars", description: "Sixteen quick orange bars.", code: `<Curtain ref={curtain} bars={16} from="end" duration={450} stagger={28} colors={["#ff5b37", "#ff7a45"]} />` },
+    ],
+    howItWorks: [
+      { title: "Cover", body: "The bars grow across the screen, one after another, until nothing of the page is visible." },
+      { title: "Swap", body: "While it is covered, your function runs: change the route, set state, load data. The label fades in and out around it." },
+      { title: "Uncover", body: "The bars carry on in the same direction and leave, showing the new page." },
+    ],
+    internals:
+      "A fixed overlay of bars driven by the Web Animations API, started from an imperative play() so it composes with any router. The bars are the only thing that animates, with transforms only. Between plays the overlay is hidden and does not take clicks.",
+    accessibility: [
+      "The overlay is decorative and hidden from screen readers; the real navigation is yours, so keep real links with href as well as the click handler.",
+      "While it plays, clicks are blocked so a second navigation cannot start halfway.",
+      "With reduced motion there is no curtain: play() just runs your function straight away.",
+    ],
+    faq: [
+      { q: "The new page shows before the bars leave.", a: "Await the page in your function: return a promise that resolves when the new page has rendered, and the curtain will wait for it." },
+      { q: "Can it play on a plain link without JavaScript?", a: "No. It needs a click handler that calls play(). Keep the href on the link so it still works if the script fails." },
+      { q: "Where should I mount it?", a: "In a layout that does not unmount between pages, so the bars survive the route change." },
+    ],
+  },
+  {
+    slug: "uncover",
+    title: "Uncover",
+    category: "Scroll & navigation",
+    summary: "At the end of a page, the page lifts away to uncover a footer with a giant word that rises letter by letter.",
+    description:
+      "A footer that was waiting under the page. When you reach the bottom, the page lifts away like a curtain and the footer is uncovered, still and full-screen. Its giant word rises into place one letter after another as it appears, and the links beneath it fade in. Good for a sign-off or a contact page.",
+    file: "registry/uncover/uncover.tsx",
+    importFrom: "@/components/uncover",
+    demo: "/demos/uncover/",
+    added: "2026-12-22",
+    tags: ["scroll", "footer", "typography"],
+    usage: `import { Uncover } from "@/components/uncover";
+
+export function Page() {
+  return (
+    <Uncover word="Hello" accent="#ff5b37" reveal={<FooterLinks />}>
+      <YourPage />
+    </Uncover>
+  );
+}`,
+    notes: [
+      "The page you wrap is what lifts away, so it needs an opaque background. Set pageBackground to match.",
+      "The word is fitted to the width of the screen. Short words (two to nine letters) work best.",
+      "reveal is anything you want under the word: links, a line of text or a button. It fades in last.",
+      "Set height for a shorter footer, such as 70vh.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The page. It lifts away, so it needs an opaque background." },
+      { name: "word", type: "string", default: "-", description: "The giant word." },
+      { name: "reveal", type: "ReactNode", default: "-", description: "Content shown under the word." },
+      { name: "background", type: "string", default: '"#0b0b0b"', description: "Background of the footer." },
+      { name: "color", type: "string", default: '"#f4f1ea"', description: "Colour of the word and the footer's text." },
+      { name: "pageBackground", type: "string", default: '"#f4f1ea"', description: "Background of the page that lifts away." },
+      { name: "accent", type: "string", default: "-", description: "Colour of the letters while they are rising." },
+      { name: "height", type: "string", default: '"100vh"', description: "Height of the footer." },
+      { name: "fontFamily", type: "string", default: '"inherit"', description: "Type family." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A dark footer with an orange rise.", code: `<Uncover word="Hello" accent="#ff5b37" reveal={<Links />}><Page /></Uncover>` },
+      { id: "light", title: "Light footer", description: "A light footer under a dark page.", code: `<Uncover word="Thanks" background="#f4f1ea" color="#161411" pageBackground="#161411" accent="#2743d6" reveal={<Links />}><Page /></Uncover>` },
+      { id: "long", title: "Long word", description: "Nine letters, shrunk to fit.", code: `<Uncover word="Aceternal" background="#ff5b37" color="#161411" accent="#fff8ee"><Page /></Uncover>` },
+      { id: "short", title: "Short footer", description: "A word and nothing else, in a 70vh footer.", code: `<Uncover word="Hi" height="70vh" background="#1d2a6b" accent="#ffd23f"><Page /></Uncover>` },
+    ],
+    howItWorks: [
+      { title: "Hold", body: "The footer is fixed to the bottom of the screen but clipped to an empty space at the end of the page, so it is invisible until that space scrolls into view." },
+      { title: "Lift", body: "As the end of the page moves up, the clip opens and the footer is uncovered, as if the page were a curtain." },
+      { title: "Rise", body: "How much of the footer is showing sets how far each letter has risen, one after another, and fades in the links last." },
+    ],
+    internals:
+      "The page sits above the footer in a stacking context. The footer is position: fixed inside a container with clip-path: inset(0), so it only shows through that container. One requestAnimationFrame-throttled scroll handler reads how much of the container is on screen and sets a transform on each letter, so React never re-renders while you scroll.",
+    accessibility: [
+      "The word is in the page as real text for screen readers; the moving letters are hidden so it is not read twice.",
+      "The footer's links are normal elements in document order, reachable by keyboard.",
+      "With reduced motion there is no lift or rise: the footer follows the page as a normal section.",
+    ],
+    faq: [
+      { q: "The page isn't lifting away.", a: "Give the page an opaque background, and set pageBackground. A transparent page lets the footer show through." },
+      { q: "A parent has transform or overflow.", a: "A transform on a parent changes how fixed works, which breaks the effect. Keep Uncover outside such parents." },
+      { q: "The word is too small on a tall screen.", a: "It is limited by the height of the footer as well as the width. Raise height or use a shorter word." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

@@ -37,6 +37,9 @@ Free and open source under MIT. Published one at a time.
 | [**Flythrough**](https://components.aceternal.in/components/flythrough/) | Huge words hang in depth, and scrolling flies the camera through them one by one. | `npx shadcn@latest add https://components.aceternal.in/r/flythrough.json` |
 | [**Settle**](https://components.aceternal.in/components/settle/) | A headline of huge word rows that slide through in opposite directions and come to rest on your sentence. | `npx shadcn@latest add https://components.aceternal.in/r/settle.json` |
 | [**Mosaic**](https://components.aceternal.in/components/mosaic/) | A page transition made of tiles: a wave covers the screen from the middle, then opens onto the next section. | `npx shadcn@latest add https://components.aceternal.in/r/mosaic.json` |
+| [**Peel**](https://components.aceternal.in/components/peel/) | A page transition that folds the screen back like the corner of a sheet of paper, revealing the next section underneath. | `npx shadcn@latest add https://components.aceternal.in/r/peel.json` |
+| [**Curtain**](https://components.aceternal.in/components/curtain/) | A route transition: bars sweep over the whole screen, your navigation happens underneath, then they sweep away. | `npx shadcn@latest add https://components.aceternal.in/r/curtain.json` |
+| [**Uncover**](https://components.aceternal.in/components/uncover/) | At the end of a page, the page lifts away to uncover a footer with a giant word that rises letter by letter. | `npx shadcn@latest add https://components.aceternal.in/r/uncover.json` |
 
 ## Using a component
 
