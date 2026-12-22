@@ -422,6 +422,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "rip",
+      "type": "registry:component",
+      "title": "Rip",
+      "description": "A page transition that tears the screen open like paper: a jagged crack runs down the middle and the halves pull apart with torn white edges.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/rip/rip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tide",
+      "type": "registry:component",
+      "title": "Tide",
+      "description": "A contour map of generated land that floods as you scroll: islands shrink, valleys fill, and the coastline moves across the map.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tide/tide.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

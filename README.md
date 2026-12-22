@@ -43,6 +43,8 @@ Free and open source under MIT. Published one at a time.
 | [**Banner**](https://components.aceternal.in/components/banner/) | A page transition carried by a giant word: a tall band with one huge vertical word sweeps across the screen, the old section on one side and the new on the other. | `npx shadcn@latest add https://components.aceternal.in/r/banner.json` |
 | [**Stairs**](https://components.aceternal.in/components/stairs/) | A page transition with a stepped edge: columns of the next section rise one after another into a staircase, each step capped with a bar of colour. | `npx shadcn@latest add https://components.aceternal.in/r/stairs.json` |
 | [**Takeover**](https://components.aceternal.in/components/takeover/) | A full-screen menu: one button opens a sheet that wipes down over the page, with giant links rising into place. Keyboard and focus handled. | `npx shadcn@latest add https://components.aceternal.in/r/takeover.json` |
+| [**Rip**](https://components.aceternal.in/components/rip/) | A page transition that tears the screen open like paper: a jagged crack runs down the middle and the halves pull apart with torn white edges. | `npx shadcn@latest add https://components.aceternal.in/r/rip.json` |
+| [**Tide**](https://components.aceternal.in/components/tide/) | A contour map of generated land that floods as you scroll: islands shrink, valleys fill, and the coastline moves across the map. | `npx shadcn@latest add https://components.aceternal.in/r/tide.json` |
 
 ## Using a component
 

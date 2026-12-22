@@ -2183,6 +2183,132 @@ export function Header() {
       { q: "A long word runs off the screen.", a: "The links are sized to the width of the screen but do not wrap. Use shorter labels." },
     ],
   },
+  {
+    slug: "rip",
+    title: "Rip",
+    category: "Scroll & navigation",
+    summary: "A page transition that tears the screen open like paper, with torn white edges, and the next section underneath.",
+    description:
+      "A transition between two sections that tears the screen open like a sheet of paper. A jagged crack runs down the middle from top to bottom, then the two halves pull apart with torn white edges and a soft shadow, and the next section is underneath. Choose how rough the tear is, the colour of the torn edge, and a seed that changes its shape.",
+    file: "registry/rip/rip.tsx",
+    importFrom: "@/components/rip",
+    demo: "/demos/rip/",
+    added: "2026-12-22",
+    tags: ["scroll", "transition", "tactile"],
+    usage: `import { Rip } from "@/components/rip";
+
+export function Story() {
+  return <Rip from={<Intro />} to={<Programme />} paper="#f6f2ea" />;
+}`,
+    notes: [
+      "from is one screen that is pinned while it tears. Give it a background that fills it.",
+      "to can be as tall as you like. After the tear it scrolls on as normal and the page continues beneath.",
+      "paper is the colour of the torn edge, the white paper showing under the print. Choose a pale colour that sits well with your first screen.",
+      "roughness 0 is a clean cut; 1 is natural; higher is more ragged. seed changes the shape, and the same seed always tears the same way.",
+      "Both sections are moved with transforms, so use it for a hero or chapter break rather than a whole page of anchors and sticky parts.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen you leave." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "paper", type: "string", default: '"#f6f2ea"', description: "Colour of the torn edge." },
+      { name: "roughness", type: "number", default: "1", description: "How rough the tear is. 0 is a clean cut." },
+      { name: "seed", type: "number", default: "7", description: "Changes the shape of the tear." },
+      { name: "length", type: "number", default: "1", description: "How much scrolling the tear takes, in screen heights." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "A natural tear onto orange.", code: `<Rip from={<Start />} to={<Arrival />} />` },
+      { id: "rough", title: "Ragged", description: "A rougher tear with a different shape.", code: `<Rip roughness={1.8} seed={3} from={<Start />} to={<Arrival />} />` },
+      { id: "clean", title: "Clean cut", description: "Almost straight, like a ruler and a knife.", code: `<Rip roughness={0.2} seed={11} from={<Start />} to={<Arrival />} />` },
+      { id: "dark", title: "Dark sheet", description: "A dark first screen with a greyer torn edge and a longer scroll.", code: `<Rip paper="#d9d2c2" seed={21} length={1.4} from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Crack", body: "A wandering centre line is built from a seeded random walk. The crack runs down it from the top to the bottom over the first fifth of the scroll." },
+      { title: "Pull apart", body: "The two halves of the first screen are clipped along rough edges that move apart as you scroll, until both are off the sides of the screen." },
+      { title: "Fibres", body: "Between the end of the print and the end of the paper on each side there is a strip of white, varying in width, which is what reads as torn paper." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper, with the next section underneath, the first screen on top clipped with a two-part path, and an SVG overlay for the white edges and shadow. One requestAnimationFrame-throttled scroll handler rebuilds the path and the two strips from about sixty points. The next section is moved up with a transform once the tear has finished.",
+    accessibility: [
+      "Only the screen you can see takes part: the one you left is inert once the tear passes the halfway point, and the next section is inert until then.",
+      "The torn edges are decorative and hidden from screen readers.",
+      "With reduced motion there is no tear: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "The torn edge looks too white.", a: "Set paper to a colour closer to your first screen's background, a few shades lighter." },
+      { q: "Can it tear across instead of down?", a: "Not yet. A vertical tear is what lets the two halves clear the sides of the screen cleanly." },
+    ],
+  },
+  {
+    slug: "tide",
+    title: "Tide",
+    category: "Scroll & navigation",
+    summary: "A contour map of generated land that floods as you scroll, with your headline on top.",
+    description:
+      "A map that fills a section of the page. It is a contour map of land the code invents, with shaded heights and contour lines, and your headline sits on top. As you scroll, the sea rises over the land: islands shrink, valleys fill and the coastline moves across the map while a sea-level readout counts up in the corner. Choose the colours, the number of contour levels, the size of the features and a seed that changes the land.",
+    file: "registry/tide/tide.tsx",
+    importFrom: "@/components/tide",
+    demo: "/demos/tide/",
+    added: "2026-12-22",
+    tags: ["scroll", "hero", "generative"],
+    usage: `import { Tide } from "@/components/tide";
+
+export function Hero() {
+  return (
+    <Tide seed={3}>
+      <h1 style={{ color: "#fff", fontSize: "12vw" }}>Rising water</h1>
+    </Tide>
+  );
+}`,
+    notes: [
+      "Put your headline in as children. It is centred over the map; give it a strong, light colour and a soft text shadow so it reads over the land.",
+      "The land is made once, at the size of the screen, and only the sea level changes as you scroll, so it stays fast.",
+      "seed changes the shape of the land. The same seed always makes the same map, so you can pick one you like.",
+      "scale sets the size of the features: below 1 is rougher and more detailed, above 1 is smoother and broader.",
+      "range is the sea level at the top and bottom of the scroll, from 0 to 1. A higher start leaves less land.",
+      "The readout is decorative, a count from -30 m to +120 m. Turn it off with readout={false}.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "Anything to show over the map, such as a headline." },
+      { name: "sea", type: "[string, string]", default: '["#2f7191", "#12354b"]', description: "Shallow and deep water." },
+      { name: "land", type: "string[]", default: "six sand to green colours", description: "Land colours from the shore up to the peaks." },
+      { name: "line", type: "string", default: '"#3a2f20"', description: "Colour of the contour lines on land." },
+      { name: "coast", type: "string", default: '"#ffffff"', description: "Colour of the coastline." },
+      { name: "levels", type: "number", default: "14", description: "How many contour levels." },
+      { name: "seed", type: "number", default: "3", description: "Changes the shape of the land." },
+      { name: "scale", type: "number", default: "1", description: "Size of the land features." },
+      { name: "range", type: "[number, number]", default: "[0.2, 0.74]", description: "Sea level at the start and end of the scroll." },
+      { name: "readout", type: "boolean", default: "true", description: "Show the sea level readout." },
+      { name: "length", type: "number", default: "2", description: "How much scrolling the flood takes, in screen heights." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Sand and green land with a blue sea.", code: `<Tide><Title>Rising water</Title></Tide>` },
+      { id: "night", title: "After dark", description: "A night map in blues and violets with a cyan coast.", code: `<Tide sea={["#1c3a5e", "#050d1f"]} land={nightLand} line="#c9d3f5" coast="#7fd6ff" seed={9}>...</Tide>` },
+      { id: "islands", title: "Islands", description: "The sea starts high, so only islands are left, with no readout.", code: `<Tide seed={21} range={[0.45, 0.8]} readout={false}>...</Tide>` },
+      { id: "coarse", title: "Coarse and warm", description: "Eight levels, broad features and desert colours.", code: `<Tide levels={8} scale={1.8} seed={5} land={desert} sea={["#8cc4d6", "#3d7f9c"]}>...</Tide>` },
+    ],
+    howItWorks: [
+      { title: "Land", body: "A height for every pixel is made from layered smooth noise and stored. The slope at each pixel is stored with it, so lines stay one pixel thick wherever the land is steep or flat." },
+      { title: "Sea", body: "Scroll position sets the sea level. Everything below it is water, shaded from shallow to deep, with a pale band along the shore. Everything above is land, coloured by height." },
+      { title: "Lines", body: "Contour lines are drawn where the height crosses each level, with every fourth line stronger. The coastline is drawn where the height equals the sea level." },
+    ],
+    internals:
+      "One canvas, drawn at up to 900 pixels wide and scaled to fill the screen. The terrain and slope arrays are built once when the size changes. Each scroll frame, a single pass over the pixels sets their colours from the stored height and the current sea level, so React never re-renders while you scroll.",
+    accessibility: [
+      "The map is decorative and hidden from screen readers; your headline is real text over it.",
+      "Give your headline enough contrast against both the land and the sea colours you choose.",
+      "With reduced motion the map is shown at one fixed sea level and does not change as you scroll.",
+    ],
+    faq: [
+      { q: "The text is hard to read.", a: "Use a large white heading with a text shadow, as in the demo, or choose lighter land colours and a darker heading." },
+      { q: "Can I use a real map?", a: "No. The land is generated from a seed. Use a different seed or scale to get a shape you like." },
+      { q: "It is slow on an old phone.", a: "The map is already drawn at a lower resolution than the screen. Use a larger scale for smoother terrain and fewer levels." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
