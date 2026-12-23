@@ -506,6 +506,48 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "press",
+      "type": "registry:component",
+      "title": "Press",
+      "description": "The next section comes down like a hydraulic press and crushes the headline under it: it shakes, buckles, and goes flat.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/press/press.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hop",
+      "type": "registry:component",
+      "title": "Hop",
+      "description": "The full stop of a headline bounces back along its letters, squashing each one, then jumps at the screen and becomes the next section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/hop/hop.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bite",
+      "type": "registry:component",
+      "title": "Bite",
+      "description": "A page transition that eats the screen: bite after bite, with tooth marks and falling crumbs, down to the next section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/bite/bite.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

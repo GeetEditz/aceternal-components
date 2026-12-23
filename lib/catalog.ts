@@ -2540,6 +2540,180 @@ export function Story() {
       { q: "Can I use lower case?", a: "Yes. Capitals give a more even row of bars, but any text works." },
     ],
   },
+  {
+    slug: "press",
+    title: "Press",
+    category: "Scroll & navigation",
+    summary: "The next section comes down like a hydraulic press and crushes the headline under it.",
+    description:
+      "A headline stands on the floor of the screen in tall poster letters. As you scroll, the next section comes down on a heavy plate. It meets the letters and slows: they shake, bow into an S and hold. Then they give way and are crushed flat, and the section that crushed them fills the screen. Scroll back up and they spring back.",
+    file: "registry/press/press.tsx",
+    importFrom: "@/components/press",
+    demo: "/demos/press/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "hero", "type"],
+    usage: `import { Press } from "@/components/press";
+
+export function Story() {
+  return <Press word="CRUSH" to={<Programme />} />;
+}`,
+    notes: [
+      "Four to six letters work best. Capitals look best, as each letter is stretched to full height.",
+      "The bottom of the next section arrives first, so its first screen can hold a normal centred headline.",
+      "to can be as tall as you like. After the crush it scrolls on as normal.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "word", type: "string", default: "-", description: "The word that is crushed." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "ink", type: "string", default: "\"#161411\"", description: "Colour of the letters." },
+      { name: "paper", type: "string", default: "\"#efe9dc\"", description: "Background behind the word." },
+      { name: "plate", type: "string", default: "\"#161411\"", description: "Colour of the plate under the section." },
+      { name: "length", type: "number", default: "2", description: "How much scrolling it takes, in screen heights." },
+      { name: "fontFamily", type: "string", default: "inherited", description: "Font of the word. Use one with a heavy weight." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Crush", description: "Black letters on paper, under a yellow section.", code: `<Press word="CRUSH" to={<Arrival />} />` },
+      { id: "short", title: "Four letters", description: "Wide blue letters with a matching plate.", code: `<Press word="FLAT" ink="#2743d6" plate="#2743d6" to={<Arrival />} />` },
+      { id: "dark", title: "Dark", description: "Yellow letters and plate on near-black.", code: `<Press word="HEAVY" ink="#ffc53d" paper="#161411" plate="#ffc53d" to={<Arrival />} />` },
+      { id: "slow", title: "Slow press", description: "Eight letters and a longer scroll, so they hold out for longer.", code: `<Press word="PRESSURE" length={3.2} ink="#d8361a" to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Contact", body: "The plate moves quickly through the empty space above the word and stops just as it touches the tops of the letters." },
+      { title: "Strain", body: "For a third of the scroll the plate gains only a little. Every letter bows the same way into an S and shakes slightly, so the load can be seen." },
+      { title: "Collapse", body: "Then the plate goes through. The letters lose their height, spread sideways and end as a flat line, and the plate slips out of sight." },
+    ],
+    internals:
+      "Each letter is drawn once on its own small canvas, stretched to poster height. On scroll, every letter is redrawn on one canvas in thin horizontal bands, each with its own shift and width, and squeezed into the room left under the plate. Everything comes from scroll position, with no timers, so it runs backwards exactly.",
+    accessibility: [
+      "The word is a real heading for screen readers; the canvas is decorative.",
+      "The next section is inert until it has nearly landed.",
+      "With reduced motion nothing moves or shakes: the word stands still and the next section follows below.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "Can I turn off the shaking?", a: "Yes. In the file, set shake to 0. The letters still buckle." },
+      { q: "Can I crush an image instead of a word?", a: "Not yet. It works with text only." },
+    ],
+  },
+  {
+    slug: "hop",
+    title: "Hop",
+    category: "Scroll & navigation",
+    summary: "The full stop of a headline comes to life, bounces along the letters and becomes the next section.",
+    description:
+      "A plain headline with a full stop. Scroll, and the full stop crouches and jumps. It lands on the last letter, squashes it, and hops on to the one before, all the way back to the first. Each letter springs up again behind it. From the first letter it leaps at the screen, grows until it covers everything, and the next section appears in its colour.",
+    file: "registry/hop/hop.tsx",
+    importFrom: "@/components/hop",
+    demo: "/demos/hop/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "hero", "type"],
+    usage: `import { Hop } from "@/components/hop";
+
+export function Story() {
+  // Programme has the same background as dot
+  return <Hop word="Hello" dot="#ff5b37" to={<Programme />} />;
+}`,
+    notes: [
+      "Leave the full stop out of word. The component adds it.",
+      "Give the next section the same background colour as dot, so the change is seamless.",
+      "Three to six letters work best. Give longer words a larger length, so the hops don't rush.",
+      "A mix of tall and short letters makes the most varied path. Try Hello or Night.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "word", type: "string", default: "-", description: "The headline, without its full stop." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "ink", type: "string", default: "\"#161411\"", description: "Colour of the letters." },
+      { name: "dot", type: "string", default: "\"#ff5b37\"", description: "Colour of the full stop. Match the background of to." },
+      { name: "paper", type: "string", default: "\"#efe9dc\"", description: "Background behind the word." },
+      { name: "length", type: "number", default: "2.8", description: "How much scrolling it takes, in screen heights." },
+      { name: "fontFamily", type: "string", default: "inherited", description: "Font of the word. Use one with a heavy weight." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Hello", description: "An orange full stop on five letters.", code: `<Hop word="Hello" to={<Arrival />} />` },
+      { id: "short", title: "Three letters", description: "A shorter trip in blue.", code: `<Hop word="Hey" dot="#2743d6" length={2.2} to={<Arrival />} />` },
+      { id: "dark", title: "Night", description: "A yellow full stop on a dark page.", code: `<Hop word="Night" ink="#efe9dc" dot="#ffc53d" paper="#161411" to={<Arrival />} />` },
+      { id: "capitals", title: "Capitals", description: "Six even letters and a longer scroll.", code: `<Hop word="BOUNCE" ink="#2743d6" dot="#d8361a" length={3.4} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Landing spots", body: "The word is drawn once off screen, and the ball is lowered onto each letter until its edge meets the ink. So it sits in the dip of a y and on the stem of an h, in any font." },
+      { title: "Hops", body: "Between two letters the ball follows the path of a real throw. While it rests, the ball and the letter under it are squashed together; when it leaves, the letter overshoots and settles." },
+      { title: "The leap", body: "From the first letter the ball flies to the middle of the screen and grows until it reaches every corner. Then only its colour is left, and that fades to the next section." },
+    ],
+    internals:
+      "An SVG with one text element per letter and one circle, on top of the next section. The landing spots are read from the pixels of the word once, when the size changes. Each scroll frame works out which hop it is in and writes one transform per letter and one for the ball.",
+    accessibility: [
+      "The word is a real heading for screen readers; the drawing is decorative.",
+      "The next section is inert until the ball has covered the screen.",
+      "With reduced motion the headline stands still with its full stop, and the next section follows below.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "There is a flash of another colour at the end.", a: "dot and the background of the next section are different. Use the same value for both." },
+      { q: "Can I use more than one word?", a: "A space counts as a letter and leaves the ball nowhere to land. Use one word." },
+    ],
+  },
+  {
+    slug: "bite",
+    title: "Bite",
+    category: "Scroll & navigation",
+    summary: "A page transition that eats the screen, one bite after another.",
+    description:
+      "The page gets eaten. The first bite comes out of the top corner, with tooth marks and a rim like the inside of a biscuit. More follow, working across the screen, and crumbs drop from each one. When the last piece is gone you are in the next section. Set the size of the bites, the colour and thickness of the rim, and the order they come in.",
+    file: "registry/bite/bite.tsx",
+    importFrom: "@/components/bite",
+    demo: "/demos/bite/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "reveal"],
+    usage: `import { Bite } from "@/components/bite";
+
+export function Story() {
+  return <Bite from={<Intro />} to={<Programme />} crumb="#c98a45" />;
+}`,
+    notes: [
+      "from is one screen. Give it height: 100% and a background that fills it.",
+      "to can be as tall as you like. After the last bite it scrolls on as normal.",
+      "The rim shows best when crumb is unlike both backgrounds.",
+      "The same seed always gives the same bites. Try a few and keep the one you like.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen that is eaten." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "crumb", type: "string", default: "\"#c98a45\"", description: "Colour of the rim and the crumbs." },
+      { name: "depth", type: "number", default: "14", description: "Thickness of the rim, in pixels." },
+      { name: "size", type: "number", default: "0.42", description: "Size of a bite, as a part of the shorter side of the screen. From 0.18 to 0.6." },
+      { name: "seed", type: "number", default: "5", description: "Changes the order and the angles of the bites." },
+      { name: "length", type: "number", default: "2.4", description: "How much scrolling it takes, in screen heights." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Biscuit", description: "Big bites with a baked rim.", code: `<Bite from={<Start />} to={<Arrival />} />` },
+      { id: "small", title: "Nibbles", description: "Smaller bites, and more of them.", code: `<Bite size={0.26} seed={8} from={<Start />} to={<Arrival />} />` },
+      { id: "thick", title: "Thick rim", description: "A wide cream rim on red.", code: `<Bite depth={26} crumb="#fff8ee" from={<Start />} to={<Arrival />} />` },
+      { id: "chocolate", title: "Chocolate", description: "A dark page with a brown rim.", code: `<Bite seed={3} crumb="#8a4f2a" from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "The bite", body: "One bite mark is a circle with a row of tooth marks for a rim. Each bite uses it at a different angle." },
+      { title: "The order", body: "Bites are placed close enough together to clear the whole screen, then sorted by distance from the top right corner with a little chance mixed in." },
+      { title: "Rim and crumbs", body: "The page is cut by the full bite and a layer behind it by a slightly smaller one, which leaves the rim. Six crumbs fall from every bite." },
+    ],
+    internals:
+      "Two SVG masks with the same bites, one for the page and one for the rim layer behind it. The scroll handler moves each bite in from the corner and sets the crumbs along their fall. Positions are worked out again only when the size changes, and everything follows scroll position, so scrolling back puts the page together again.",
+    accessibility: [
+      "The page stays real content while it is eaten, and the crumbs are decorative.",
+      "The page that is being eaten becomes inert part of the way through, and the next section takes over soon after.",
+      "With reduced motion nothing is eaten: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "Thin bits of the rim colour are left behind.", a: "The rim is too thick for the size of the bites. Lower depth or raise size." },
+      { q: "Can the bites start in another corner?", a: "Not with a prop. In the file, change the point that distance is measured from in plan." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

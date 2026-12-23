@@ -49,6 +49,9 @@ Free and open source under MIT. Published one at a time.
 | [**Solve**](https://components.aceternal.in/components/solve/) | A page transition that turns the screen into a sliding puzzle: rows and columns slide across until it solves itself into the next section. | `npx shadcn@latest add https://components.aceternal.in/r/solve.json` |
 | [**Domino**](https://components.aceternal.in/components/domino/) | A word of giant slabs that knock each other over, until the last one hits the page itself and the whole screen falls away. | `npx shadcn@latest add https://components.aceternal.in/r/domino.json` |
 | [**Stretch**](https://components.aceternal.in/components/stretch/) | A page transition made from a word: its letters are pulled out into full-height bars, which widen until they are the next section. | `npx shadcn@latest add https://components.aceternal.in/r/stretch.json` |
+| [**Press**](https://components.aceternal.in/components/press/) | The next section comes down like a hydraulic press and crushes the headline under it: it shakes, buckles, and goes flat. | `npx shadcn@latest add https://components.aceternal.in/r/press.json` |
+| [**Hop**](https://components.aceternal.in/components/hop/) | The full stop of a headline bounces back along its letters, squashing each one, then jumps at the screen and becomes the next section. | `npx shadcn@latest add https://components.aceternal.in/r/hop.json` |
+| [**Bite**](https://components.aceternal.in/components/bite/) | A page transition that eats the screen: bite after bite, with tooth marks and falling crumbs, down to the next section. | `npx shadcn@latest add https://components.aceternal.in/r/bite.json` |
 
 ## Using a component
 
