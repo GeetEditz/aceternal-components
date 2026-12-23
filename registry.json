@@ -590,6 +590,174 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:component",
+      "title": "Menubar",
+      "description": "A site navigation with one panel for all its menus, which slides and resizes from item to item.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/menubar/menubar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "daterange",
+      "type": "registry:component",
+      "title": "DateRange",
+      "description": "A date range calendar in which the chosen days are one band that you can pull from either end.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/daterange/daterange.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "finder",
+      "type": "registry:component",
+      "title": "Finder",
+      "description": "A search button that opens into the search box and its results, as one surface.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/finder/finder.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "picker",
+      "type": "registry:component",
+      "title": "Picker",
+      "description": "A multi-select in which every choice travels from the list into the field and back.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/picker/picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "addtocart",
+      "type": "registry:component",
+      "title": "AddToCart",
+      "description": "An add to cart button that becomes its own quantity stepper, with a plus that never moves.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/addtocart/addtocart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "undo",
+      "type": "registry:component",
+      "title": "Undo",
+      "description": "A delete button without a confirmation: it deletes at once and becomes Undo while the time runs out.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/undo/undo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento",
+      "type": "registry:component",
+      "title": "Bento",
+      "description": "A feature grid in which the tile you choose grows where it stands and the others make room.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/bento/bento.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wallet",
+      "type": "registry:component",
+      "title": "Wallet",
+      "description": "A payment card picker: a stack that fans open and hands you the card you choose.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/wallet/wallet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sortable",
+      "type": "registry:component",
+      "title": "Sortable",
+      "description": "A list you put in order by hand, with rows that swing as you move them.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sortable/sortable.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "allocate",
+      "type": "registry:component",
+      "title": "Allocate",
+      "description": "A bar that divides an amount: pull the borders and the parts always add up.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/allocate/allocate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "meetingtime",
+      "type": "registry:component",
+      "title": "MeetingTime",
+      "description": "A meeting planner for several time zones: pull one line across everybody's day.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/meetingtime/meetingtime.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:component",
+      "title": "Dropzone",
+      "description": "A file upload in which every file is a sheet of paper that lands in the list and fills with ink.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropzone/dropzone.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

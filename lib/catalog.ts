@@ -2889,6 +2889,750 @@ export function Story() {
       { q: "The folds are hard to see.", a: "back is too close to the background of from. Pick a colour that differs." },
     ],
   },
+  {
+    slug: "menubar",
+    title: "Menubar",
+    category: "Interface",
+    summary: "Navigation with one menu panel that slides and resizes from item to item.",
+    description:
+      "A navigation bar whose menus share one panel. Open Product, move to Developers, and the panel travels along, takes its new size and swaps its content in the direction you moved. Nothing closes and opens again. On a narrow page the same items unfold as one list.",
+    file: "registry/menubar/menubar.tsx",
+    importFrom: "@/components/menubar",
+    demo: "/demos/menubar/",
+    added: "2026-12-23",
+    tags: ["navigation", "menu", "header"],
+    usage: `import { Menubar } from "@/components/menubar";
+
+const items = [
+  { label: "Product", columns: 2, links: [{ label: "Reports", note: "Numbers your team will read", href: "/reports" }] },
+  { label: "Pricing", href: "/pricing" },
+];
+
+export function Header() {
+  return <Menubar brand="Northwind" items={items} action={<a href="/start">Get started</a>} />;
+}`,
+    notes: [
+      "Leave room for the panel: a parent with overflow: hidden cuts it off.",
+      "It becomes a list below breakpoint. That is the width of the bar itself, so it also works in a narrow column.",
+      "Give the bar sticky or fixed positioning through style if it has to follow the page.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "brand", type: "ReactNode", default: "-", description: "Your logo or name." },
+      { name: "items", type: "MenubarItem[]", default: "-", description: "Each has a label and either href or links, and optionally columns (1 or 2) and aside." },
+      { name: "action", type: "ReactNode", default: "-", description: "The button on the right." },
+      { name: "breakpoint", type: "number", default: "760", description: "Below this width it is one list." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Three menus", description: "Two columns, one column and a menu with a picture.", code: `<Menubar brand={<Logo />} items={items} action={<Start />} />` },
+      { id: "simple", title: "Without icons", description: "Only words.", code: `<Menubar brand={<Logo />} items={plain} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Menubar ink="#f4f4f5" paper="#18181b" brand={<Logo />} items={items} />` },
+      { id: "list", title: "Narrow", description: "A high breakpoint, so the list shows on every screen.", code: `<Menubar breakpoint={5000} brand={<Logo />} items={items} />` },
+    ],
+    howItWorks: [
+      { title: "One panel", body: "Every menu is laid out in the same panel, on top of one another. Only one is visible." },
+      { title: "The move", body: "When you change item, the size of the new menu is read and the panel moves and resizes to it. The old content leaves on the side you came from." },
+      { title: "Leaving", body: "The panel waits for a moment before it closes, so you can cross the gap or cut a corner without losing it." },
+    ],
+    internals:
+      "The menus are always in the page, so their size is known before they show. Position comes from the middle of the item, limited to the width of the bar. CSS transitions do the rest; on first opening the panel skips the slide and only fades in.",
+    accessibility: [
+      "Items with a menu are buttons with aria-expanded; the rest are links.",
+      "Tab and the arrow keys go from the item into its menu and back. Escape closes it and returns focus.",
+      "Hidden menus are inert.",
+      "With reduced motion the panel changes at once.",
+    ],
+    faq: [
+      { q: "The panel is cut off.", a: "A parent has overflow: hidden. Remove it, or put the bar outside that parent." },
+      { q: "Can I use the Next.js Link?", a: "The links are plain anchors. Swap the a in the link function for Link; nothing else changes." },
+    ],
+  },
+  {
+    slug: "daterange",
+    title: "DateRange",
+    category: "Interface",
+    summary: "A calendar whose chosen days are one band you can pull from either end.",
+    description:
+      "Pick a first and a last day and they join into one band that flows from week to week. Take either end and pull it to change your mind, or press one of the ready-made ranges and watch the band run there. The line below always says what you have chosen, and for how many nights.",
+    file: "registry/daterange/daterange.tsx",
+    importFrom: "@/components/daterange",
+    demo: "/demos/daterange/",
+    added: "2026-12-23",
+    tags: ["calendar", "form", "date"],
+    usage: `import { DateRange } from "@/components/daterange";
+
+export function Stay() {
+  return (
+    <DateRange
+      defaultValue={["2027-03-10", "2027-03-19"]}
+      onChange={(from, to) => console.log(from, to)}
+      presets={[{ label: "Long weekend", value: ["2027-03-05", "2027-03-08"] }]}
+    />
+  );
+}`,
+    notes: [
+      "Days go in and come out as text, such as 2027-03-10, so time zones cannot shift them.",
+      "onChange runs when both ends are set, not during the pull.",
+      "For whole days instead of nights, set unit to an empty pair and count them yourself.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "defaultValue", type: "[string, string]", default: "-", description: "First and last day." },
+      { name: "month", type: "string", default: "-", description: "Month to show first, such as 2027-03." },
+      { name: "onChange", type: "(from, to) => void", default: "-", description: "Runs when a range is complete." },
+      { name: "presets", type: "{ label, value }[]", default: "[]", description: "Buttons under the calendar." },
+      { name: "weekStart", type: "0 | 1", default: "1", description: "Sunday or Monday." },
+      { name: "locale", type: "string", default: "\"en-GB\"", description: "Language of months and days." },
+      { name: "unit", type: "[string, string]", default: "[\"night\", \"nights\"]", description: "Word for the length, one and many." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A stay", description: "With three ready-made ranges.", code: `<DateRange defaultValue={["2027-03-10", "2027-03-19"]} presets={presets} />` },
+      { id: "empty", title: "Nothing chosen", description: "Starts on Sunday.", code: `<DateRange month="2027-05" weekStart={0} />` },
+      { id: "dark", title: "Dark", description: "Green on near-black.", code: `<DateRange ink="#c9f24b" paper="#111113" defaultValue={range} />` },
+      { id: "french", title: "In French", description: "Names of months and days follow the locale.", code: `<DateRange locale="fr-FR" unit={["nuit", "nuits"]} defaultValue={range} />` },
+    ],
+    howItWorks: [
+      { title: "The band", body: "Each week has its own piece of the band. The pieces move one after another, so a new range seems to flow down the month." },
+      { title: "The ends", body: "The two round ends are separate and travel straight to their new day." },
+      { title: "The pull", body: "Press on an end and the other one stays. Pull past it and they change places. Press anywhere else and pull to start a new range." },
+    ],
+    internals:
+      "Days are whole numbers counted in UTC, which leaves daylight saving out of it. The band is one element per week with a left and a width in percent; CSS transitions move it. One pointer handler on the grid turns a position into a day.",
+    accessibility: [
+      "Every day is a button with its full date as a name, and says whether it is in the range.",
+      "Arrow keys move from day to day and on into the next month. Enter or Space chooses.",
+      "With reduced motion the band changes at once.",
+    ],
+    faq: [
+      { q: "Can I block days?", a: "Not yet. Add a check in pick and set disabled on the button of that day." },
+      { q: "Can it show two months?", a: "It is made for one, so it fits on a phone. Ranges can run on into the next month." },
+    ],
+  },
+  {
+    slug: "finder",
+    title: "Finder",
+    category: "Interface",
+    summary: "A search button that opens into the search box and its results.",
+    description:
+      "A small search button that is also the search. Click it or press Ctrl K and it widens where it stands, with the results under it in the same surface. As you type, the results slide to their new places and the box shrinks to fit what is left. Choose something, or press Escape, and it folds back into the button.",
+    file: "registry/finder/finder.tsx",
+    importFrom: "@/components/finder",
+    demo: "/demos/finder/",
+    added: "2026-12-23",
+    tags: ["search", "command", "navigation"],
+    usage: `import { Finder } from "@/components/finder";
+
+const items = [
+  { id: "invoice", label: "Create an invoice", note: "Payments" },
+  { id: "report", label: "Monthly report", note: "Reports", keywords: "numbers chart" },
+];
+
+export function Search() {
+  return <Finder items={items} onSelect={(item) => console.log(item.id)} />;
+}`,
+    notes: [
+      "It opens from its middle. Keep it away from the edge of the page, or make the open width smaller.",
+      "keywords are searched but not shown.",
+      "With more than one on a page, set hotkey to an empty text on all but one.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "FinderItem[]", default: "-", description: "id and label, and optionally note, icon and keywords." },
+      { name: "onSelect", type: "(item) => void", default: "-", description: "Runs when something is chosen." },
+      { name: "label", type: "string", default: "\"Search\"", description: "Text on the button." },
+      { name: "placeholder", type: "string", default: "\"Search or jump to\"", description: "Text in the open box." },
+      { name: "empty", type: "string", default: "\"Nothing found\"", description: "Shown when nothing matches." },
+      { name: "limit", type: "number", default: "5", description: "Most results at one time." },
+      { name: "hotkey", type: "string", default: "\"k\"", description: "Key that opens it with Ctrl or Cmd." },
+      { name: "width", type: "[number, number]", default: "[220, 440]", description: "Width closed and open." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Search", description: "Click it, or press Ctrl K.", code: `<Finder items={items} onSelect={open} />` },
+      { id: "plain", title: "Without icons", description: "Three results at most.", code: `<Finder items={plain} limit={3} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Finder ink="#f4f4f5" paper="#18181b" items={items} />` },
+      { id: "wide", title: "Wide", description: "For the middle of a page.", code: `<Finder width={[360, 600]} label="What are you looking for?" items={items} />` },
+    ],
+    howItWorks: [
+      { title: "One surface", body: "Button, field and list are the same box. Only its width and height change." },
+      { title: "The results", body: "Every item stays in the page and moves to its new row, so you see where a result went." },
+      { title: "The match", body: "A whole piece of a word counts most, then letters in the right order. Matching letters are bold." },
+    ],
+    internals:
+      "The field is always there; closed, it looks like a button. Rows are placed with translateY from their rank, and the height of the box is the number of rows times the height of one. The matching is a small function in the file, with no index and no dependency.",
+    accessibility: [
+      "It follows the combobox pattern: arrow keys move, Enter chooses, Escape closes.",
+      "The active row is announced through aria-activedescendant.",
+      "With reduced motion it opens and sorts at once.",
+    ],
+    faq: [
+      { q: "Can it search on a server?", a: "Pass the results of your request as items. Items whose label does not match the text are still left out." },
+      { q: "Ctrl K does something else on my site.", a: "Set hotkey to another letter, or to an empty text." },
+    ],
+  },
+  {
+    slug: "picker",
+    title: "Picker",
+    category: "Interface",
+    summary: "A multi-select where choices travel into the field and back.",
+    description:
+      "Choose from a set of options and each one lifts out of the list, crosses over and lands in the field, while the others close the gap. Take it away and it returns to its own place. Type to narrow the options down, press Enter for the first, and Backspace to take back the last.",
+    file: "registry/picker/picker.tsx",
+    importFrom: "@/components/picker",
+    demo: "/demos/picker/",
+    added: "2026-12-23",
+    tags: ["form", "select", "tags"],
+    usage: `import { Picker } from "@/components/picker";
+
+const teams = [
+  { id: "design", label: "Design" },
+  { id: "support", label: "Support" },
+];
+
+export function Access() {
+  return <Picker label="Teams with access" options={teams} onChange={(ids) => console.log(ids)} />;
+}`,
+    notes: [
+      "Made for up to about thirty options, as they are all in view.",
+      "The options below can take a second row when the field grows. Give it a minimum height if the page under it must not move.",
+      "Reorder nothing: options always return to their place in the list you pass.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "options", type: "PickerOption[]", default: "-", description: "id and label, and optionally a mark in front." },
+      { name: "label", type: "string", default: "-", description: "Name of the field." },
+      { name: "placeholder", type: "string", default: "\"Add\"", description: "Text in the empty field." },
+      { name: "defaultValue", type: "string[]", default: "[]", description: "Chosen at the start." },
+      { name: "onChange", type: "(ids) => void", default: "-", description: "Runs after every change." },
+      { name: "max", type: "number", default: "-", description: "Most that can be chosen." },
+      { name: "empty", type: "string", default: "\"No match\"", description: "Shown when the text matches nothing." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Teams", description: "One chosen at the start.", code: `<Picker label="Teams with access" options={teams} defaultValue={["design"]} />` },
+      { id: "colour", title: "With colours", description: "A dot in front of every label.", code: `<Picker label="Labels" options={labels} />` },
+      { id: "max", title: "At most three", description: "The rest is dimmed when it is full.", code: `<Picker label="Pick up to three" max={3} options={teams} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Picker ink="#f4f4f5" paper="#18181b" label="Teams" options={teams} />` },
+    ],
+    howItWorks: [
+      { title: "The crossing", body: "The chosen option rises a little, grows and lands in the field as a filled tag." },
+      { title: "The others", body: "Everything that has to make room slides to its new place at the same time." },
+      { title: "Typing", body: "The field filters the options. The first match gets a dark edge and is what Enter adds." },
+    ],
+    internals:
+      "This is the FLIP technique: positions are read before the change and again after it, and the Web Animations API plays the difference with transforms. The tag in the field and the option in the list are different elements that share an id, which is why it looks like one thing.",
+    accessibility: [
+      "Options and tags are buttons that say what they do, such as Add Design or Remove Design.",
+      "The number of choices is announced.",
+      "With reduced motion choices change place at once.",
+    ],
+    faq: [
+      { q: "Can people add their own?", a: "Not built in. Add the text to options in your own state when nothing matches." },
+      { q: "How do I send it with a form?", a: "Keep the ids from onChange in a hidden input." },
+    ],
+  },
+  {
+    slug: "addtocart",
+    title: "AddToCart",
+    category: "Interface",
+    summary: "An add to cart button that becomes its own quantity stepper.",
+    description:
+      "Press Add to cart and the button closes up into a stepper with the number in it. The plus stays exactly where it was, so three of something is three clicks in one place. Hold it down and it counts faster and faster. Back at zero, it is a button again.",
+    file: "registry/addtocart/addtocart.tsx",
+    importFrom: "@/components/addtocart",
+    demo: "/demos/addtocart/",
+    added: "2026-12-23",
+    tags: ["shop", "button", "number"],
+    usage: `import { AddToCart } from "@/components/addtocart";
+
+export function Product() {
+  return <AddToCart product="Table lamp" max={24} onChange={(count) => console.log(count)} />;
+}`,
+    notes: [
+      "Without value it keeps its own number. Pass value to control it from your cart.",
+      "The right edge is the one that moves. Place it against the right with margin-left: auto to keep the plus still on the screen.",
+      "Give product a name, so screen readers say what is added.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "label", type: "string", default: "\"Add to cart\"", description: "Text on the button." },
+      { name: "value", type: "number", default: "-", description: "The number, when you control it." },
+      { name: "defaultValue", type: "number", default: "0", description: "The number at the start." },
+      { name: "max", type: "number", default: "99", description: "Highest number." },
+      { name: "onChange", type: "(value) => void", default: "-", description: "Runs after every change." },
+      { name: "product", type: "string", default: "-", description: "Name of the product, for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "In a product card", description: "The usual place.", code: `<AddToCart product="Table lamp" max={24} />` },
+      { id: "colour", title: "Colour", description: "Blue, with two in the cart.", code: `<AddToCart ink="#1d3bff" defaultValue={2} />` },
+      { id: "light", title: "Light", description: "A quiet version for a list.", code: `<AddToCart ink="#ffffff" paper="#111113" label="Add" />` },
+      { id: "limit", title: "Only four left", description: "It shakes its head at the limit.", code: `<AddToCart max={4} label="Add to bag" />` },
+    ],
+    howItWorks: [
+      { title: "The change", body: "The width closes in, the label leaves upwards and the number comes from below." },
+      { title: "The number", body: "Every digit is a strip from 0 to 9 that rolls to its place." },
+      { title: "The hold", body: "After half a second it starts to count by itself, with a shorter wait every time." },
+    ],
+    internals:
+      "While the number is zero the plus button covers the whole component, and after that only its own corner. It is one element throughout, which is why quick clicks never miss. The width of the label is measured, so any text fits.",
+    accessibility: [
+      "Two real buttons with clear names, in a group named after the product.",
+      "The number is announced after every change.",
+      "At zero, keyboard focus goes from the minus to the button that remains.",
+      "With reduced motion it changes at once.",
+    ],
+    faq: [
+      { q: "The plus moves on my page.", a: "The button is lined up on the left, so its right edge moves when it closes up. Line it up on the right." },
+      { q: "Can people type a number?", a: "No. For large amounts a number field is the better choice." },
+    ],
+  },
+  {
+    slug: "undo",
+    title: "Undo",
+    category: "Interface",
+    summary: "A delete button that becomes Undo while the time runs out.",
+    description:
+      "No question first. Press Delete and it is done, and in the same place the same button now says Undo, with the time you have left draining away behind the word. Let it run out and it says Deleted. Move onto the button and the clock waits for you.",
+    file: "registry/undo/undo.tsx",
+    importFrom: "@/components/undo",
+    demo: "/demos/undo/",
+    added: "2026-12-23",
+    tags: ["button", "feedback", "delete"],
+    usage: `import { Undo } from "@/components/undo";
+
+export function Row() {
+  return <Undo subject="Contract.docx" seconds={5} onDelete={() => console.log("really delete it now")} />;
+}`,
+    notes: [
+      "onDelete runs when the time is up, not at the first press. Delete for real there.",
+      "If people leave the page while it runs, onDelete does not happen, so nothing is lost by accident.",
+      "Use onStateChange to strike through or dim the row meanwhile.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "label", type: "string", default: "\"Delete\"", description: "Text at the start." },
+      { name: "undoLabel", type: "string", default: "\"Undo\"", description: "Text while it can be taken back." },
+      { name: "doneLabel", type: "string", default: "\"Deleted\"", description: "Text at the end." },
+      { name: "seconds", type: "number", default: "5", description: "Time to take it back." },
+      { name: "onDelete", type: "() => void", default: "-", description: "Runs when the time is up." },
+      { name: "onUndo", type: "() => void", default: "-", description: "Runs when it is taken back." },
+      { name: "onStateChange", type: "(state) => void", default: "-", description: "idle, waiting or done." },
+      { name: "subject", type: "string", default: "-", description: "What is deleted, for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "danger", type: "string", default: "\"#d4311f\"", description: "Colour at the start." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "In a list", description: "Three files, each with its own clock.", code: `<Undo subject={file.name} onDelete={() => remove(file)} />` },
+      { id: "single", title: "On its own", description: "Eight seconds.", code: `<Undo seconds={8} />` },
+      { id: "archive", title: "Archive", description: "Other words and a calm colour.", code: `<Undo label="Archive" doneLabel="Archived" danger="#1d3bff" />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Undo ink="#f4f4f5" paper="#18181b" danger="#ff7a6b" />` },
+    ],
+    howItWorks: [
+      { title: "Three faces", body: "Delete, Undo and Deleted are on top of one another and roll past like a counter. The button takes the width of the one that shows." },
+      { title: "The clock", body: "A dark layer behind the word shrinks from full to nothing in the time you set." },
+      { title: "The pause", body: "While the mouse or keyboard focus is on the button, the clock stands still." },
+    ],
+    internals:
+      "The draining layer is a Web Animation, and its end is what calls onDelete. What you see and what happens can therefore never differ, and pausing one pauses the other.",
+    accessibility: [
+      "One button throughout, so focus never jumps. Its name changes with its state.",
+      "The clock stops while it has keyboard focus.",
+      "With reduced motion the faces change at once; the time still shows.",
+    ],
+    faq: [
+      { q: "The clock does not run after I click.", a: "Your mouse is still on the button, and that pauses it. Move away and it goes on." },
+      { q: "Can the server delete right away?", a: "Yes. Do it in onStateChange when the state is waiting, and restore it in onUndo." },
+    ],
+  },
+  {
+    slug: "bento",
+    title: "Bento",
+    category: "Interface",
+    summary: "A feature grid where any tile can grow and the rest make room.",
+    description:
+      "One tile is large and tells its story; the others are small. Choose another and it swells to four times its size where it stands. The rest find the nearest free place, and the grid closes to a full rectangle again. The picture in each tile knows when it is large and can do something with the space.",
+    file: "registry/bento/bento.tsx",
+    importFrom: "@/components/bento",
+    demo: "/demos/bento/",
+    added: "2026-12-23",
+    tags: ["grid", "features", "layout"],
+    usage: `import { Bento } from "@/components/bento";
+
+const items = [
+  { id: "fast", title: "Fast", text: "Every page opens in a tenth of a second.", art: (open) => <Speed large={open} />, background: "#c9f24b" },
+  // five more
+];
+
+export function Features() {
+  return <Bento items={items} />;
+}`,
+    notes: [
+      "Six items fill three columns exactly, and on a phone two columns with one wide tile. Other numbers work and leave one wider tile.",
+      "art is a function. Give things inside it a CSS transition and they change along with the tile.",
+      "Tiles are buttons, so keep links and other controls out of them.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "BentoItem[]", default: "-", description: "id, title, text and art, and optionally background and color." },
+      { name: "defaultOpen", type: "string", default: "first", description: "The tile that is large at the start." },
+      { name: "onChange", type: "(id) => void", default: "-", description: "Runs when another tile is chosen." },
+      { name: "row", type: "number", default: "210", description: "Height of a row." },
+      { name: "gap", type: "number", default: "12", description: "Space between tiles." },
+      { name: "radius", type: "number", default: "24", description: "Round corners." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Features", description: "Six tiles, six colours.", code: `<Bento items={features} />` },
+      { id: "quiet", title: "Quiet", description: "White tiles on grey.", code: `<Bento items={plain} />` },
+      { id: "sharp", title: "Tight", description: "Square corners and thin gaps.", code: `<Bento radius={0} gap={2} items={features} />` },
+      { id: "last", title: "Another start", description: "The last tile is large at first.", code: `<Bento defaultOpen="world" items={features} />` },
+    ],
+    howItWorks: [
+      { title: "The large tile", body: "It keeps its corner of the grid if it can, so it grows from under your finger." },
+      { title: "The others", body: "Each one goes to a free cell close to where it was, the shortest moves first, so most of them hardly travel." },
+      { title: "The text", body: "It waits until the tile has nearly grown, then opens under the title." },
+    ],
+    internals:
+      "The arrangement is worked out from the last one and kept in state. Tiles are absolutely placed with calc from the number of columns, so a resize needs no JavaScript, and left, top, width and height are plain CSS transitions.",
+    accessibility: [
+      "Every tile is a button that says whether it is open.",
+      "The order in the page never changes, only the place on the screen.",
+      "With reduced motion the tiles change place at once.",
+    ],
+    faq: [
+      { q: "Can I use photos?", a: "Yes. Return an img from art with width and height 100% and object-fit: cover." },
+      { q: "Two tiles cross each other.", a: "That can happen for a moment when they swap sides. They never end on top of each other." },
+    ],
+  },
+  {
+    slug: "wallet",
+    title: "Wallet",
+    category: "Interface",
+    summary: "Choose a payment card from a stack that fans open.",
+    description:
+      "The card you pay with lies on top, with the others peeping out behind it. Tap the stack and it fans open so that every name can be read. Take one and it rises out of the stack, comes to the front, and the rest closes up behind it.",
+    file: "registry/wallet/wallet.tsx",
+    importFrom: "@/components/wallet",
+    demo: "/demos/wallet/",
+    added: "2026-12-23",
+    tags: ["shop", "cards", "select"],
+    usage: `import { Wallet } from "@/components/wallet";
+
+const cards = [
+  { id: "daily", name: "Everyday", digits: "8052", expires: "02/30", background: "#111113" },
+  { id: "travel", name: "Travel", digits: "4417", expires: "09/29", background: "#1d3bff" },
+];
+
+export function Checkout() {
+  return <Wallet cards={cards} onChange={(id) => console.log(id)} />;
+}`,
+    notes: [
+      "Never pass a full card number, only the last four digits.",
+      "Open, the stack is taller and pushes the page down. Give the parent a minimum height if that is a problem.",
+      "Two to six cards work best. mark can hold a logo.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "cards", type: "WalletCard[]", default: "-", description: "id, name, digits and background, and optionally expires, color and mark." },
+      { name: "defaultValue", type: "string", default: "first", description: "The card in front at the start." },
+      { name: "onChange", type: "(id) => void", default: "-", description: "Runs when another card is chosen." },
+      { name: "label", type: "string", default: "\"Pay with\"", description: "Name for screen readers." },
+      { name: "hint", type: "string", default: "\"Tap to change card\"", description: "Text under the closed stack." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Four cards", description: "A colour for each.", code: `<Wallet cards={cards} />` },
+      { id: "two", title: "Two cards", description: "The smallest useful stack.", code: `<Wallet cards={cards.slice(0, 2)} />` },
+      { id: "ink", title: "All dark", description: "Told apart by name only.", code: `<Wallet cards={dark} />` },
+      { id: "loyalty", title: "Loyalty cards", description: "Not only for payments.", code: `<Wallet label="Loyalty cards" hint="Tap to switch" cards={shops} />` },
+    ],
+    howItWorks: [
+      { title: "Closed", body: "Two cards at most look out above the front one, each a little smaller." },
+      { title: "Open", body: "The cards spread downwards, one after another, each showing the strip with its name." },
+      { title: "The choice", body: "First the card comes up out of the stack, then it moves to the front while the stack closes." },
+    ],
+    internals:
+      "Every card is one element, placed with a transform from its position in the order. Opening, lifting and closing are three sets of transforms with a CSS transition between them. Choosing changes the order after a short wait, so the lift can be seen.",
+    accessibility: [
+      "It is a radio group: each card says its name, last digits and whether it is chosen.",
+      "Arrow keys open the stack and go from card to card, Enter chooses, Escape closes.",
+      "With reduced motion the stack opens and closes at once.",
+    ],
+    faq: [
+      { q: "Can the last card be Add new?", a: "Yes. Give it its own background and name, and open your form when its id arrives in onChange." },
+      { q: "Does it handle payments?", a: "No. It only lets people choose. Paying is up to your payment provider." },
+    ],
+  },
+  {
+    slug: "sortable",
+    title: "Sortable",
+    category: "Interface",
+    summary: "A list to put in order by hand, with rows that swing as you move them.",
+    description:
+      "Pick up a row and it lifts off the list. It follows your hand and swings with the movement, the others make room as it passes, and the numbers roll to the new order before you have even let go. Works with a mouse, a finger or the arrow keys.",
+    file: "registry/sortable/sortable.tsx",
+    importFrom: "@/components/sortable",
+    demo: "/demos/sortable/",
+    added: "2026-12-23",
+    tags: ["list", "drag", "form"],
+    usage: `import { Sortable } from "@/components/sortable";
+
+const items = [
+  { id: "a", label: "Ship the new pricing page" },
+  { id: "b", label: "Talk to five customers" },
+];
+
+export function Priorities() {
+  return <Sortable label="Priorities" items={items} onChange={(ids) => console.log(ids)} />;
+}`,
+    notes: [
+      "All rows have the same height, which you set with row.",
+      "content replaces the label in a row. Links, fields and buttons in it keep working.",
+      "With a finger, rows are moved by the grip, so the page can still be scrolled.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "SortableItem[]", default: "-", description: "id and label, and optionally content." },
+      { name: "label", type: "string", default: "-", description: "Name of the list." },
+      { name: "onChange", type: "(ids) => void", default: "-", description: "Runs when a row lands in a new place." },
+      { name: "row", type: "number", default: "64", description: "Height of a row." },
+      { name: "gap", type: "number", default: "8", description: "Space between rows." },
+      { name: "numbers", type: "boolean", default: "true", description: "Show the place of every row." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Priorities", description: "Five rows with numbers.", code: `<Sortable label="Priorities" items={tasks} />` },
+      { id: "content", title: "Your own rows", description: "A colour and a length in every row.", code: `<Sortable label="Queue" row={76} items={songs} />` },
+      { id: "tight", title: "Compact", description: "Low rows, no gaps to speak of.", code: `<Sortable row={48} gap={2} numbers={false} items={tasks} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Sortable ink="#f4f4f5" paper="#18181b" items={tasks} />` },
+    ],
+    howItWorks: [
+      { title: "The hold", body: "The row grows a little, gets a shadow and follows your hand, more loosely sideways than up and down." },
+      { title: "The swing", body: "Its angle comes from its speed, so a quick move tilts it and standing still brings it level." },
+      { title: "The order", body: "As soon as it is over another place, the others move and the numbers roll." },
+    ],
+    internals:
+      "The rows stay in the same order in the page and are placed with translateY. While one is held, a requestAnimationFrame loop moves only that row; the others use a CSS transition. The loop ends when you let go.",
+    accessibility: [
+      "Each grip is a button. The arrow keys move its row up and down.",
+      "The new place is announced after every move with the keys.",
+      "With reduced motion the row follows without swinging.",
+    ],
+    faq: [
+      { q: "Can I drag between two lists?", a: "No, it sorts one list." },
+      { q: "New items do not show up.", a: "The order is kept inside. Give the component a key that changes when the set of items changes." },
+    ],
+  },
+  {
+    slug: "allocate",
+    title: "Allocate",
+    category: "Interface",
+    summary: "Divide an amount by pulling borders. It always adds up.",
+    description:
+      "A budget as one bar, cut into parts. Pull a border and one part grows at the cost of its neighbour, with the amounts following along below. When the neighbour has nothing left to give, it pushes on into the next one. Whatever you do, the total stays the same.",
+    file: "registry/allocate/allocate.tsx",
+    importFrom: "@/components/allocate",
+    demo: "/demos/allocate/",
+    added: "2026-12-23",
+    tags: ["form", "budget", "slider"],
+    usage: `import { Allocate } from "@/components/allocate";
+
+const parts = [
+  { id: "ads", label: "Advertising", share: 60, color: "#1d3bff" },
+  { id: "events", label: "Events", share: 40, color: "#111113" },
+];
+
+export function Budget() {
+  return <Allocate total={48000} parts={parts} onChange={(shares) => console.log(shares)} />;
+}`,
+    notes: [
+      "The shares you pass must add up to 100.",
+      "Two to six parts fit on a phone.",
+      "When you let go, shares are rounded to whole percentages that still make 100.",
+      "Set ink on a part with a light colour, so its number can be read.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "parts", type: "AllocatePart[]", default: "-", description: "id, label, share and color, and optionally ink." },
+      { name: "total", type: "number", default: "-", description: "The amount that is divided." },
+      { name: "label", type: "string", default: "\"Budget\"", description: "Text above the amount." },
+      { name: "format", type: "(amount) => string", default: "dollars", description: "Turns an amount into text." },
+      { name: "min", type: "number", default: "4", description: "Smallest share of a part, in percent." },
+      { name: "onChange", type: "(shares) => void", default: "-", description: "Runs when a border is let go." },
+      { name: "evenLabel", type: "string", default: "\"Divide evenly\"", description: "Text on the button." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A budget", description: "Four parts of 48,000 dollars.", code: `<Allocate total={48000} parts={parts} />` },
+      { id: "time", title: "A week", description: "Hours instead of money.", code: `<Allocate label="Your week" total={40} format={(h) => \`\${Math.round(h)} h\`} parts={week} />` },
+      { id: "two", title: "Two parts", description: "One border.", code: `<Allocate label="Split the bill" total={86} parts={two} />` },
+      { id: "many", title: "Six parts", description: "With a smaller minimum.", code: `<Allocate total={120000} min={2} parts={six} />` },
+    ],
+    howItWorks: [
+      { title: "The pull", body: "A border takes from the part it moves into and gives to the part behind it." },
+      { title: "The push", body: "At its smallest size a part stops giving, and the next one along pays instead." },
+      { title: "The numbers", body: "Each percentage grows with its part, and hides when there is no room for it." },
+    ],
+    internals:
+      "The parts are flex items whose flex-grow is the share. A pull always starts from the shares at the moment you pressed, so going back undoes the push as well. The text size uses container units, so no measuring is needed.",
+    accessibility: [
+      "Every border is a slider for the keyboard: arrows move it by one percent, Page Up and Page Down by ten.",
+      "It reads out both neighbours and their shares.",
+      "With reduced motion Divide evenly changes at once.",
+    ],
+    faq: [
+      { q: "Can a part be zero?", a: "Set min to 0. Its borders then lie on top of each other, so it can be hard to get hold of it again." },
+      { q: "Can the total change?", a: "Yes, pass another total. The shares stay the same and the amounts follow." },
+    ],
+  },
+  {
+    slug: "meetingtime",
+    title: "MeetingTime",
+    category: "Interface",
+    summary: "Find an hour that suits everybody, in every time zone.",
+    description:
+      "Every city has its own day, drawn as a row of half hours, with working hours in black. Pull the line and the bars rise around it while each clock follows. When everybody is at work, it all turns green. Or press Best time and let it find the middle of the longest stretch that suits most people.",
+    file: "registry/meetingtime/meetingtime.tsx",
+    importFrom: "@/components/meetingtime",
+    demo: "/demos/meetingtime/",
+    added: "2026-12-23",
+    tags: ["time", "form", "slider"],
+    usage: `import { MeetingTime } from "@/components/meetingtime";
+
+const cities = [
+  { name: "Lisbon", zone: "Europe/Lisbon" },
+  { name: "New York", zone: "America/New_York" },
+];
+
+export function Plan() {
+  return <MeetingTime date="2027-03-10" cities={cities} onChange={(iso) => console.log(iso)} />;
+}`,
+    notes: [
+      "The first city sets the day: the line runs from its midnight to its midnight.",
+      "onChange gives the moment in UTC, ready to store.",
+      "Summer time is taken from the date, so London and New York are right in March as well.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "cities", type: "{ name, zone }[]", default: "-", description: "Zones by their official name, such as Europe/Lisbon." },
+      { name: "date", type: "string", default: "-", description: "The day in the first city, such as 2027-03-10." },
+      { name: "hours", type: "[number, number]", default: "[9, 18]", description: "First and last hour of a working day." },
+      { name: "defaultTime", type: "number", default: "10", description: "Time in the first city at the start. 10.5 is half past ten." },
+      { name: "onChange", type: "(iso) => void", default: "-", description: "Runs when the time changes." },
+      { name: "locale", type: "string", default: "\"en-GB\"", description: "How times are written." },
+      { name: "hour12", type: "boolean", default: "false", description: "Use am and pm." },
+      { name: "good", type: "string", default: "\"#0f8a52\"", description: "Colour when it suits everybody." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Three cities", description: "With a stretch that suits everybody.", code: `<MeetingTime date="2027-03-10" cities={cities} />` },
+      { id: "far", title: "Far apart", description: "No time suits all, so it finds the best there is.", code: `<MeetingTime date="2027-03-10" cities={far} />` },
+      { id: "early", title: "Early birds", description: "Seven to four, with am and pm.", code: `<MeetingTime hours={[7, 16]} hour12 locale="en-US" cities={cities} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<MeetingTime ink="#f4f4f5" paper="#111113" good="#3ddc91" cities={cities} />` },
+    ],
+    howItWorks: [
+      { title: "The rows", body: "Each row is one day in the first city, moved by the time difference. Below each other they mean the same moment." },
+      { title: "The line", body: "The bars near it rise, highest in the middle, so you can see where you are in each row." },
+      { title: "The best time", body: "It counts who is at work in every half hour, takes the longest run with the most people and goes to the middle of it." },
+    ],
+    internals:
+      "Time differences come from Intl, the time zone data in the browser, for the date you pass. Everything is counted in half hours; the bars get their height from their distance to the line and move with a CSS transition.",
+    accessibility: [
+      "It is one slider: arrows move by half an hour, Page Up and Page Down by two hours.",
+      "It reads out the time in every city, and the verdict is announced.",
+      "The verdict is always in words, never by colour alone.",
+      "With reduced motion the bars change at once.",
+    ],
+    faq: [
+      { q: "What about India or Nepal?", a: "Half-hour zones fit exactly. Quarter-hour zones such as Nepal show the right time, with bars rounded to half an hour." },
+      { q: "Can each city have its own hours?", a: "Not yet; hours are shared by all." },
+    ],
+  },
+  {
+    slug: "dropzone",
+    title: "Dropzone",
+    category: "Interface",
+    summary: "A file upload where every file is a sheet that fills up as it is sent.",
+    description:
+      "Hold files over it and the small pile of paper fans out to take them. Let go and each file falls as a sheet from your hand into the list. While it is sent, ink rises in the sheet; when it is there, it gets a tick. What went wrong is said in words, with a button to try again.",
+    file: "registry/dropzone/dropzone.tsx",
+    importFrom: "@/components/dropzone",
+    demo: "/demos/dropzone/",
+    added: "2026-12-23",
+    tags: ["form", "upload", "files"],
+    usage: `import { Dropzone } from "@/components/dropzone";
+
+async function upload(file, progress, signal) {
+  // Send the file your own way and report from 0 to 1. Throw if it fails.
+  await fetch("/api/upload", { method: "POST", body: file, signal });
+  progress(1);
+}
+
+export function Attachments() {
+  return <Dropzone upload={upload} accept=".pdf,image/*" maxSize={20e6} />;
+}`,
+    notes: [
+      "You supply the sending. fetch cannot report progress of an upload; use XMLHttpRequest or your storage SDK for that.",
+      "accept and maxSize are checked in the browser as a help to people. Check again on the server.",
+      "Removing a file that is being sent aborts it through signal.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "upload", type: "(file, progress, signal) => Promise<void>", default: "-", description: "Sends one file." },
+      { name: "accept", type: "string", default: "-", description: "Allowed kinds, as in a file input." },
+      { name: "multiple", type: "boolean", default: "true", description: "Allow more than one file." },
+      { name: "maxSize", type: "number", default: "-", description: "Largest file in bytes." },
+      { name: "title", type: "string", default: "\"Drop files here\"", description: "Main text." },
+      { name: "note", type: "string", default: "\"or click to choose\"", description: "Smaller text." },
+      { name: "onRemove", type: "(file) => void", default: "-", description: "Runs when a file is taken away." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "danger", type: "string", default: "\"#d4311f\"", description: "Colour of a failure." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Any file", description: "Sending is simulated here.", code: `<Dropzone upload={upload} maxSize={50e6} />` },
+      { id: "images", title: "Only pictures", description: "Other files are refused, with the reason.", code: `<Dropzone accept="image/*" title="Drop pictures here" upload={upload} />` },
+      { id: "failing", title: "When it fails", description: "Every first try fails. Press Try again.", code: `<Dropzone upload={unreliable} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Dropzone ink="#f4f4f5" paper="#18181b" upload={upload} />` },
+    ],
+    howItWorks: [
+      { title: "The pile", body: "Three sheets spread out under the mouse, and wider when files are held over them." },
+      { title: "The fall", body: "A sheet starts at the point where you let go, turns a little and lands in its row." },
+      { title: "The ink", body: "A dark copy of the sheet lies over the light one and is uncovered from below as the upload goes on." },
+    ],
+    internals:
+      "A real file input covers the box, so clicking and the keyboard work by themselves. Rows open with a grid-row transition, the fall is a Web Animation from the drop point, and the ink is a clip-path that follows the progress you report.",
+    accessibility: [
+      "The box is a native file input with a label.",
+      "Progress, size and errors are text next to the file, not only a picture.",
+      "Remove and Try again are buttons, 44 pixels high.",
+      "With reduced motion sheets appear in place.",
+    ],
+    faq: [
+      { q: "The bar jumps from 0 to 100.", a: "Your upload function does not call progress on the way. fetch cannot; use XMLHttpRequest and its upload.onprogress." },
+      { q: "How do I get the files with a form?", a: "Upload them here, keep the addresses the server returns, and send those with the form." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

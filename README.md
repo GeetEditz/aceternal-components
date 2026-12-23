@@ -55,6 +55,18 @@ Free and open source under MIT. Published one at a time.
 | [**Snake**](https://components.aceternal.in/components/snake/) | A fat snake eats the headline letter by letter and keeps growing until its body fills the screen and becomes the next section. | `npx shadcn@latest add https://components.aceternal.in/r/snake.json` |
 | [**Fuse**](https://components.aceternal.in/components/fuse/) | A spark runs along a fuse that weaves through the headline to a bomb, and the bang blows the screen open to the next section. | `npx shadcn@latest add https://components.aceternal.in/r/fuse.json` |
 | [**Plane**](https://components.aceternal.in/components/plane/) | A page transition that folds the screen into a paper plane, crease by crease, and flies it away. | `npx shadcn@latest add https://components.aceternal.in/r/plane.json` |
+| [**Menubar**](https://components.aceternal.in/components/menubar/) | A site navigation with one panel for all its menus, which slides and resizes from item to item. | `npx shadcn@latest add https://components.aceternal.in/r/menubar.json` |
+| [**DateRange**](https://components.aceternal.in/components/daterange/) | A date range calendar in which the chosen days are one band that you can pull from either end. | `npx shadcn@latest add https://components.aceternal.in/r/daterange.json` |
+| [**Finder**](https://components.aceternal.in/components/finder/) | A search button that opens into the search box and its results, as one surface. | `npx shadcn@latest add https://components.aceternal.in/r/finder.json` |
+| [**Picker**](https://components.aceternal.in/components/picker/) | A multi-select in which every choice travels from the list into the field and back. | `npx shadcn@latest add https://components.aceternal.in/r/picker.json` |
+| [**AddToCart**](https://components.aceternal.in/components/addtocart/) | An add to cart button that becomes its own quantity stepper, with a plus that never moves. | `npx shadcn@latest add https://components.aceternal.in/r/addtocart.json` |
+| [**Undo**](https://components.aceternal.in/components/undo/) | A delete button without a confirmation: it deletes at once and becomes Undo while the time runs out. | `npx shadcn@latest add https://components.aceternal.in/r/undo.json` |
+| [**Bento**](https://components.aceternal.in/components/bento/) | A feature grid in which the tile you choose grows where it stands and the others make room. | `npx shadcn@latest add https://components.aceternal.in/r/bento.json` |
+| [**Wallet**](https://components.aceternal.in/components/wallet/) | A payment card picker: a stack that fans open and hands you the card you choose. | `npx shadcn@latest add https://components.aceternal.in/r/wallet.json` |
+| [**Sortable**](https://components.aceternal.in/components/sortable/) | A list you put in order by hand, with rows that swing as you move them. | `npx shadcn@latest add https://components.aceternal.in/r/sortable.json` |
+| [**Allocate**](https://components.aceternal.in/components/allocate/) | A bar that divides an amount: pull the borders and the parts always add up. | `npx shadcn@latest add https://components.aceternal.in/r/allocate.json` |
+| [**MeetingTime**](https://components.aceternal.in/components/meetingtime/) | A meeting planner for several time zones: pull one line across everybody's day. | `npx shadcn@latest add https://components.aceternal.in/r/meetingtime.json` |
+| [**Dropzone**](https://components.aceternal.in/components/dropzone/) | A file upload in which every file is a sheet of paper that lands in the list and fills with ink. | `npx shadcn@latest add https://components.aceternal.in/r/dropzone.json` |
 
 ## Using a component
 
