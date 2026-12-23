@@ -548,6 +548,48 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "snake",
+      "type": "registry:component",
+      "title": "Snake",
+      "description": "A fat snake eats the headline letter by letter and keeps growing until its body fills the screen and becomes the next section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/snake/snake.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fuse",
+      "type": "registry:component",
+      "title": "Fuse",
+      "description": "A spark runs along a fuse that weaves through the headline to a bomb, and the bang blows the screen open to the next section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/fuse/fuse.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plane",
+      "type": "registry:component",
+      "title": "Plane",
+      "description": "A page transition that folds the screen into a paper plane, crease by crease, and flies it away.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/plane/plane.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

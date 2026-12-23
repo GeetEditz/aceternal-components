@@ -2714,6 +2714,181 @@ export function Story() {
       { q: "Can the bites start in another corner?", a: "Not with a prop. In the file, change the point that distance is measured from in plan." },
     ],
   },
+  {
+    slug: "snake",
+    title: "Snake",
+    category: "Scroll & navigation",
+    summary: "A fat snake eats the headline letter by letter and grows until it is the next section.",
+    description:
+      "A word sits in the middle of the page. Scroll, and a fat snake slides in from the left and eats it, one letter at a time, each one a lump in its body. Then it keeps going: up the side and back and forth across the screen, growing all the way. When it has covered everything it shuts its eyes, the coils swell until they touch, and the snake is the background of the next section.",
+    file: "registry/snake/snake.tsx",
+    importFrom: "@/components/snake",
+    demo: "/demos/snake/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "hero", "game"],
+    usage: `import { Snake } from "@/components/snake";
+
+export function Story() {
+  // Programme has the same background as snake
+  return <Snake word="SNACK" snake="#2743d6" to={<Programme />} />;
+}`,
+    notes: [
+      "Give the next section the same background colour as snake, so the change is seamless.",
+      "Three to six letters work best. Longer words make a finer grid and a thinner snake.",
+      "Capitals look best, as each letter gets a square of the same size.",
+      "to can be as tall as you like. After the change it scrolls on as normal.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "word", type: "string", default: "-", description: "The word that is eaten." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "snake", type: "string", default: "\"#2743d6\"", description: "Colour of the snake. Match the background of to." },
+      { name: "ink", type: "string", default: "\"#161411\"", description: "Colour of the letters." },
+      { name: "paper", type: "string", default: "\"#efe9dc\"", description: "Background behind the word." },
+      { name: "tongue", type: "string", default: "\"#ff5b37\"", description: "Colour of the tongue." },
+      { name: "length", type: "number", default: "3", description: "How much scrolling it takes, in screen heights." },
+      { name: "fontFamily", type: "string", default: "inherited", description: "Font of the word. Use one with a heavy weight." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Snack", description: "A blue snake and five letters.", code: `<Snake word="SNACK" to={<Arrival />} />` },
+      { id: "short", title: "A quick bite", description: "Three letters and an orange snake.", code: `<Snake word="EAT" snake="#ff5b37" tongue="#2743d6" to={<Arrival />} />` },
+      { id: "dark", title: "Night", description: "A yellow snake on a dark page.", code: `<Snake word="NIGHT" snake="#ffc53d" ink="#efe9dc" paper="#161411" to={<Arrival />} />` },
+      { id: "long", title: "Hungry", description: "Six letters and a longer scroll.", code: `<Snake word="HUNGRY" length={4} snake="#161411" paper="#ffc53d" ink="#d8361a" to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "The board", body: "The screen is divided into cells, close to square, with one letter in each cell of the middle row." },
+      { title: "The meal", body: "The head follows a route of cells along the word. Its mouth opens just before each letter, and every letter makes the body longer." },
+      { title: "The coil", body: "After the last letter the route covers every cell, row by row. The tail stops and the body keeps growing, so at the end the snake fills the board exactly." },
+    ],
+    internals:
+      "One canvas over the next section. The route is a list of cells, worked out when the size changes. Each scroll frame turns the scroll position into a distance along the route and draws the body as one thick line from tail to head, then the lumps, eyes and tongue. There is no game loop, so scrolling back runs it in reverse and the letters come out again.",
+    accessibility: [
+      "The word is a real heading for screen readers; the canvas is decorative.",
+      "The next section is inert until the snake has filled the screen.",
+      "With reduced motion the word stands still and the next section follows below.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "There is a flash of another colour at the end.", a: "snake and the background of the next section are different. Use the same value for both." },
+      { q: "Can people steer it?", a: "No. It follows the scroll along a fixed route, so it always ends with a full screen." },
+    ],
+  },
+  {
+    slug: "fuse",
+    title: "Fuse",
+    category: "Scroll & navigation",
+    summary: "A burning fuse weaves through the headline to a bomb, and the bang opens the next section.",
+    description:
+      "A headline with a lit fuse. As you scroll, a spark burns along a line that goes over one letter and under the next, and knocks each one as it passes. At the end of the word it reaches a bomb. The bomb swells, once, twice, three times, and goes off: the letters are thrown off the page, flat comic flashes burst out one after another, and the last one is the next section.",
+    file: "registry/fuse/fuse.tsx",
+    importFrom: "@/components/fuse",
+    demo: "/demos/fuse/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "hero", "type"],
+    usage: `import { Fuse } from "@/components/fuse";
+
+export function Story() {
+  return <Fuse word="BOOM" to={<Programme />} />;
+}`,
+    notes: [
+      "Three to six letters work best. Give longer words a larger length, so the fuse burns at a steady pace.",
+      "The flashes open in the order spark, flash, ink, then the next section. Strong contrast between neighbours looks best.",
+      "The section behind the bang can have any background.",
+      "to can be as tall as you like. After the bang it scrolls on as normal.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "word", type: "string", default: "-", description: "The word the fuse runs through." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "ink", type: "string", default: "\"#161411\"", description: "Colour of the letters, the bomb and the fuse." },
+      { name: "paper", type: "string", default: "\"#efe9dc\"", description: "Background behind the word." },
+      { name: "spark", type: "string", default: "\"#ffc53d\"", description: "Colour of the spark and the first flash." },
+      { name: "flash", type: "string", default: "\"#ff5b37\"", description: "Colour of the second flash." },
+      { name: "length", type: "number", default: "2.6", description: "How much scrolling it takes, in screen heights." },
+      { name: "fontFamily", type: "string", default: "inherited", description: "Font of the word. Use one with a heavy weight." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Boom", description: "Black on paper, with yellow and orange flashes.", code: `<Fuse word="BOOM" to={<Arrival />} />` },
+      { id: "short", title: "Three letters", description: "Bigger letters in blue.", code: `<Fuse word="TNT" ink="#2743d6" to={<Arrival />} />` },
+      { id: "dark", title: "Dark", description: "Light letters on near-black, with a red flash.", code: `<Fuse word="BLAST" ink="#efe9dc" paper="#161411" flash="#d8361a" to={<Arrival />} />` },
+      { id: "long", title: "Long fuse", description: "Nine letters and a longer scroll.", code: `<Fuse word="COUNTDOWN" length={3.4} ink="#d8361a" flash="#fff8ee" to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "The fuse", body: "One line is drawn through the gaps between the letters, over and under in turn, so that it always comes down onto the bomb from above." },
+      { title: "The burn", body: "The burnt part of the line is hidden and the spark sits at its end. The spark is a jagged star that changes shape every few pixels, like a hand-drawn cartoon." },
+      { title: "The bang", body: "Three flat stars grow out of the bomb one after another. The next section is cut to a fourth star, which grows until it covers the screen." },
+    ],
+    internals:
+      "An SVG holds the letters, fuse, bomb and flashes, with the next section above it in a clip-path star. Letters are measured once when the size changes. On scroll, getPointAtLength gives the place of the spark, and everything else follows from scroll position, so it all goes back together when you scroll up.",
+    accessibility: [
+      "The word is a real heading for screen readers; the drawing is decorative.",
+      "The next section is inert until the bang has cleared the screen.",
+      "It runs on scroll only and never flashes by itself, but the bang is a large, quick change of colour. A larger length makes it gentler.",
+      "With reduced motion there is no spark and no bang: the word stands still and the next section follows below.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "The fuse is too close to the letters.", a: "It keeps a distance that follows the height of the letters. In the file, raise the value of out." },
+      { q: "Can I use more than one word?", a: "A space counts as a letter and leaves an odd loop in the fuse. Use one word." },
+    ],
+  },
+  {
+    slug: "plane",
+    title: "Plane",
+    category: "Scroll & navigation",
+    summary: "The screen folds itself into a paper plane and flies away.",
+    description:
+      "The page lifts off as a sheet of paper. Two corners fold to the middle, then two edges, each one turning over along its crease to show the back of the page. The wings open, it banks, drops back a little and takes off past you, with your own content still printed on it. The next section is already there behind it.",
+    file: "registry/plane/plane.tsx",
+    importFrom: "@/components/plane",
+    demo: "/demos/plane/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "fold"],
+    usage: `import { Plane } from "@/components/plane";
+
+export function Story() {
+  return <Plane from={<Intro />} to={<Programme />} back="#fff8ee" />;
+}`,
+    notes: [
+      "from is one screen. Give it height: 100% and a background that fills it.",
+      "The folding sheet is made of copies of from, six in all, so keep it light: type, colour and a few images. Avoid video, iframes, forms and fixed ids in it.",
+      "Give to a background unlike from and back, so the plane stands out against it.",
+      "On a wide screen the plane points right. On a tall one it points up.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen that is folded up." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "back", type: "string", default: "\"#fff8ee\"", description: "Colour of the back of the page." },
+      { name: "length", type: "number", default: "2.6", description: "How much scrolling it takes, in screen heights." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Paper", description: "A cream page over a yellow section.", code: `<Plane from={<Start />} to={<Arrival />} />` },
+      { id: "colour", title: "Coloured back", description: "A red page with a yellow back, so every fold shows.", code: `<Plane back="#ffc53d" from={<Start />} to={<Arrival />} />` },
+      { id: "dark", title: "Dark page", description: "Near-black with an orange back.", code: `<Plane back="#ff5b37" from={<Start />} to={<Arrival />} />` },
+      { id: "slow", title: "Slow folds", description: "A longer scroll, to watch each crease.", code: `<Plane length={3.6} back="#efe9dc" from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "The sheet", body: "The screen shrinks to a sheet of paper. It is handled as two halves that mirror each other, with the nose in the middle of the far edge." },
+      { title: "The folds", body: "Each flap is the part of the page beyond a crease: first at 45 degrees, then at 22.5. It turns over along that line, showing the front until it stands on edge and the back after that. The second fold carries part of the first one with it." },
+      { title: "The flight", body: "One wing narrows more than the other, which reads as banking. The plane drops back first, then speeds up and grows as it passes." },
+    ],
+    internals:
+      "The creases are worked out from the size of the screen by cutting polygons along lines. Each piece is a copy of the page, or plain paper, in a clip-path, and a fold is one 2D matrix that squeezes the piece towards its crease and out the other side. The real first screen is used until the scroll starts, and nothing needs 3D or WebGL.",
+    accessibility: [
+      "The folding copies are hidden from screen readers and cannot be focused.",
+      "The next section is inert until the plane is on its way.",
+      "With reduced motion nothing folds: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "My video plays several times.", a: "The sheet is made of copies. Use a still image in the first screen and put the video further down." },
+      { q: "The folds are hard to see.", a: "back is too close to the background of from. Pick a colour that differs." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

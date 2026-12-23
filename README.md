@@ -52,6 +52,9 @@ Free and open source under MIT. Published one at a time.
 | [**Press**](https://components.aceternal.in/components/press/) | The next section comes down like a hydraulic press and crushes the headline under it: it shakes, buckles, and goes flat. | `npx shadcn@latest add https://components.aceternal.in/r/press.json` |
 | [**Hop**](https://components.aceternal.in/components/hop/) | The full stop of a headline bounces back along its letters, squashing each one, then jumps at the screen and becomes the next section. | `npx shadcn@latest add https://components.aceternal.in/r/hop.json` |
 | [**Bite**](https://components.aceternal.in/components/bite/) | A page transition that eats the screen: bite after bite, with tooth marks and falling crumbs, down to the next section. | `npx shadcn@latest add https://components.aceternal.in/r/bite.json` |
+| [**Snake**](https://components.aceternal.in/components/snake/) | A fat snake eats the headline letter by letter and keeps growing until its body fills the screen and becomes the next section. | `npx shadcn@latest add https://components.aceternal.in/r/snake.json` |
+| [**Fuse**](https://components.aceternal.in/components/fuse/) | A spark runs along a fuse that weaves through the headline to a bomb, and the bang blows the screen open to the next section. | `npx shadcn@latest add https://components.aceternal.in/r/fuse.json` |
+| [**Plane**](https://components.aceternal.in/components/plane/) | A page transition that folds the screen into a paper plane, crease by crease, and flies it away. | `npx shadcn@latest add https://components.aceternal.in/r/plane.json` |
 
 ## Using a component
 
