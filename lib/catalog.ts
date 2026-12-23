@@ -3633,6 +3633,397 @@ export function Attachments() {
       { q: "How do I get the files with a form?", a: "Upload them here, keep the addresses the server returns, and send those with the form." },
     ],
   },
+  {
+    slug: "plans",
+    title: "Plans",
+    category: "Interface",
+    summary: "A pricing table that finds the right plan for the size of a team.",
+    description:
+      "Most pricing tables leave the sums to the reader. In this one you pull the number of people, every price rolls to its new amount, and the dark card travels to the plan that fits. Plans that are too small step back and say so. A switch shows what paying by the year saves.",
+    file: "registry/plans/plans.tsx",
+    importFrom: "@/components/plans",
+    demo: "/demos/plans/",
+    added: "2026-12-23",
+    tags: ["pricing", "form", "slider"],
+    usage: `import { Plans } from "@/components/plans";
+
+const plans = [
+  { id: "studio", name: "Studio", text: "For a small team.", price: (n) => 12 * n, upTo: 10, features: ["Unlimited projects"] },
+  { id: "company", name: "Company", text: "For many teams.", price: (n) => 180 + 7 * n, features: ["Single sign-on"] },
+];
+
+export function Pricing() {
+  return <Plans plans={plans} onChoose={(plan, people, yearly) => console.log(plan, people, yearly)} />;
+}`,
+    notes: [
+      "Put the plans in order from small to large. The first one with enough room is the one that is pointed out.",
+      "price is a function of the number of people, so fixed fees, steps and discounts are all possible.",
+      "As price is a function, define the plans in a client component.",
+      "Give the last plan no upTo, so there is always one that fits.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "plans", type: "Plan[]", default: "-", description: "id, name, text, price and features, and optionally upTo." },
+      { name: "defaultPeople", type: "number", default: "8", description: "Number of people at the start." },
+      { name: "maxPeople", type: "number", default: "100", description: "Highest number, shown with a plus." },
+      { name: "yearlyOff", type: "number", default: "0.2", description: "Part taken off when paying by the year. 0 hides the switch." },
+      { name: "currency", type: "string", default: "\"USD\"", description: "Currency code." },
+      { name: "locale", type: "string", default: "\"en-US\"", description: "How amounts are written." },
+      { name: "onChoose", type: "(plan, people, yearly) => void", default: "-", description: "Runs when a plan is chosen." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#c9f24b\"", description: "Button on the plan that fits." },
+      { name: "accentInk", type: "string", default: "\"#111113\"", description: "Text on that button." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Three plans", description: "Per person, with a fixed fee on the larger ones.", code: `<Plans plans={plans} />` },
+      { id: "two", title: "Two plans", description: "No yearly price.", code: `<Plans plans={two} yearlyOff={0} />` },
+      { id: "euro", title: "In euros", description: "Blue, written the German way.", code: `<Plans currency="EUR" locale="de-DE" ink="#1d3bff" accent="#ffffff" accentInk="#1d3bff" plans={plans} />` },
+      { id: "large", title: "Large teams", description: "Up to a thousand people.", code: `<Plans maxPeople={1000} defaultPeople={120} plans={plans} />` },
+    ],
+    howItWorks: [
+      { title: "The line", body: "Small numbers get more room on it than large ones, because that is where one person more makes a difference." },
+      { title: "The card", body: "One dark card lies behind the plans and moves to the one that fits. The text on it changes colour on the way." },
+      { title: "The prices", body: "Every digit is a strip from 0 to 9 that rolls to its place." },
+    ],
+    internals:
+      "The slider is a native range input over a drawn line, on a logarithmic scale. The place of the dark card is read from the plan it belongs to and kept up to date with a ResizeObserver. Columns follow a container query, so it also fits in a narrow part of a page.",
+    accessibility: [
+      "The slider is a real range input. Arrow keys change it by one person, Page Up and Page Down by ten.",
+      "It reads out the number and the plan that fits.",
+      "The plan that fits is named in words, not by colour alone.",
+      "With reduced motion the card and the prices change at once.",
+    ],
+    faq: [
+      { q: "Can a plan have no price, such as Ask us?", a: "Not built in. Add a line for it below the table." },
+      { q: "Is the yearly price per year?", a: "No, it is what a month costs when you pay by the year." },
+    ],
+  },
+  {
+    slug: "colorway",
+    title: "Colorway",
+    category: "Interface",
+    summary: "Choose a product colour and it floods the picture from the button.",
+    description:
+      "Pick a colour and it does not just swap the picture. It runs out of the button you pressed, spreads over the whole panel, and the product changes exactly where the edge passes over it, with its name along with it. Pick another halfway and the next flood runs over the first.",
+    file: "registry/colorway/colorway.tsx",
+    importFrom: "@/components/colorway",
+    demo: "/demos/colorway/",
+    added: "2026-12-23",
+    tags: ["shop", "colour", "select"],
+    usage: `import { Colorway } from "@/components/colorway";
+
+const options = [
+  { id: "blue", name: "Harbour blue", swatch: "#1d3bff", background: "#cfd8ff" },
+  { id: "red", name: "Tomato", swatch: "#f0431c", background: "#ffd2c4" },
+];
+
+export function Product() {
+  return (
+    <Colorway options={options}>
+      {(option) => <img src={"/chair-" + option.id + ".png"} alt="" width={420} />}
+    </Colorway>
+  );
+}`,
+    notes: [
+      "The product must have the same size and place in every colour. Photos taken from one spot, without a background, work best.",
+      "With photos, load them all early, or the first flood uncovers an empty panel.",
+      "The function draws the product, so it can be an image, an SVG or anything else.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "options", type: "ColorwayOption[]", default: "-", description: "id, name, swatch and background, and optionally ink and note." },
+      { name: "children", type: "(option) => ReactNode", default: "-", description: "Draws the product in one colour." },
+      { name: "defaultValue", type: "string", default: "first", description: "The colour at the start." },
+      { name: "onChange", type: "(id) => void", default: "-", description: "Runs when a colour is chosen." },
+      { name: "label", type: "string", default: "\"Colour\"", description: "Name for screen readers." },
+      { name: "duration", type: "number", default: "0.9", description: "Length of the flood in seconds." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A chair", description: "Five colours, each with a light panel to match.", code: `<Colorway options={colours}>{(o) => <Chair color={o.swatch} />}</Colorway>` },
+      { id: "solid", title: "Strong panels", description: "The panel takes the full colour and the chair is white.", code: `<Colorway options={strong}>{() => <Chair color="#fff" />}</Colorway>` },
+      { id: "slow", title: "Slow", description: "Two seconds, to see the edge go by.", code: `<Colorway duration={2} options={colours}>{(o) => <Chair color={o.swatch} />}</Colorway>` },
+      { id: "three", title: "Three colours", description: "Begins with the last one.", code: `<Colorway defaultValue="red" options={colours.slice(0, 3)}>{(o) => <Chair color={o.swatch} />}</Colorway>` },
+    ],
+    howItWorks: [
+      { title: "The flood", body: "The new version of the whole panel lies on top of the old one, cut to a circle around the button. The circle grows until it covers everything." },
+      { title: "The product", body: "The new one turns into place a little while the edge goes over it." },
+      { title: "Quick choices", body: "Each choice adds a layer. As soon as the top one covers the panel, those below it are taken away." },
+    ],
+    internals:
+      "Each layer is a full copy of the panel, animated with clip-path through the Web Animations API. The circle ends at the distance to the farthest corner, so it is just large enough. Usually there is one layer in the page.",
+    accessibility: [
+      "The buttons are a radio group with the name of each colour.",
+      "Arrow keys go from colour to colour.",
+      "Covered layers are hidden from screen readers.",
+      "With reduced motion the colour changes at once.",
+    ],
+    faq: [
+      { q: "How do I change its height?", a: "Set height in style. It is 560 pixels unless you do." },
+      { q: "Can it change the picture gallery too?", a: "Use onChange to know the colour, and change the rest of the page yourself." },
+    ],
+  },
+  {
+    slug: "seats",
+    title: "Seats",
+    category: "Interface",
+    summary: "A seat plan that finds places next to each other.",
+    description:
+      "Booking for four usually means hunting for four free squares in a row. Here you say how many you are and move over the hall: the nearest free seats next to each other rise under your pointer, with their row, numbers and price. One click takes them all. One person more, and the group grows where it sits.",
+    file: "registry/seats/seats.tsx",
+    importFrom: "@/components/seats",
+    demo: "/demos/seats/",
+    added: "2026-12-23",
+    tags: ["booking", "select", "tickets"],
+    usage: `import { Seats } from "@/components/seats";
+
+export function Booking() {
+  return (
+    <Seats
+      rows={["bb aaaa bb", "bb aaaa bb"]}
+      classes={{
+        a: { name: "Front", price: 48, color: "#ff5b2e" },
+        b: { name: "Side", price: 34, color: "#ffb224" },
+      }}
+      taken={["A3", "B5"]}
+      onChange={(seats, total) => console.log(seats, total)}
+    />
+  );
+}`,
+    notes: [
+      "Each row is a text: a letter is a seat of that class, a space is an aisle.",
+      "Rows are named A, B, C from the front and seats are counted from the left, without the aisles.",
+      "A group never crosses an aisle or a taken seat.",
+      "It only lets people choose. Hold the seats on your server before you take payment.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "rows", type: "string[]", default: "-", description: "The hall, one text per row." },
+      { name: "classes", type: "Record<string, { name, price, color }>", default: "-", description: "What each letter stands for." },
+      { name: "taken", type: "string[]", default: "[]", description: "Seats that are gone, such as C7." },
+      { name: "defaultCount", type: "number", default: "2", description: "Size of the group at the start." },
+      { name: "maxCount", type: "number", default: "8", description: "Largest group." },
+      { name: "format", type: "(price) => string", default: "dollars", description: "Turns a price into text." },
+      { name: "onChange", type: "(seats, total) => void", default: "-", description: "Runs when seats are taken or given back." },
+      { name: "front", type: "string", default: "\"Stage\"", description: "Word for the front of the hall." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A theatre", description: "Three price classes and two aisles.", code: `<Seats rows={hall} taken={taken} classes={classes} defaultCount={3} />` },
+      { id: "cinema", title: "A cinema", description: "One price, with a screen in front.", code: `<Seats front="Screen" rows={cinema} classes={one} />` },
+      { id: "bus", title: "A bus", description: "Two and two.", code: `<Seats front="Driver" maxCount={2} rows={bus} classes={one} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Seats ink="#f4f4f5" paper="#111113" rows={hall} classes={classes} />` },
+    ],
+    howItWorks: [
+      { title: "The search", body: "In the row under your pointer it looks at every group of free neighbours and takes the closest one." },
+      { title: "The rise", body: "The seats come up one after another and get a dark edge. The line below says which they are and what they cost." },
+      { title: "The choice", body: "A click makes them yours and the rest of the hall steps back. Click them again to give them back." },
+    ],
+    internals:
+      "Seats are placed in container units, so the plan scales to any width without measuring. The bend of the rows is a parabola across the hall, and the pointer handler takes it into account. The search looks at one row only, which keeps it instant in large halls.",
+    accessibility: [
+      "The plan takes keyboard focus as one thing: arrow keys go from group to group, Enter takes one.",
+      "The row, the numbers and the price are announced.",
+      "Taken seats differ in shape from free ones, not only in colour.",
+      "With reduced motion seats do not move.",
+    ],
+    faq: [
+      { q: "Can people pick seats that are apart?", a: "Set the group to one for a single seat. Separate seats in one booking are not supported." },
+      { q: "The wrong row lights up near the edge.", a: "That happens if you change the bend in arc in one place only. Drawing and pointer use the same function." },
+    ],
+  },
+  {
+    slug: "lightbox",
+    title: "Lightbox",
+    category: "Interface",
+    summary: "Photos that open from their place in the page and fly back to it.",
+    description:
+      "A wall of photos in tidy rows. Press one and it grows out of its own place to fill the screen. Swipe to the next. Pull it down and it shrinks in your hand while the page comes back behind it; let go and it flies to exactly where it belongs, even if you have swiped to another picture in the meantime.",
+    file: "registry/lightbox/lightbox.tsx",
+    importFrom: "@/components/lightbox",
+    demo: "/demos/lightbox/",
+    added: "2026-12-23",
+    tags: ["gallery", "images", "gesture"],
+    usage: `import { Lightbox } from "@/components/lightbox";
+
+const images = [
+  { src: "/harbour.jpg", alt: "Boats in the harbour", width: 1600, height: 1000, caption: "Harbour, early morning" },
+  { src: "/stairs.jpg", alt: "A white staircase", width: 1000, height: 1400 },
+];
+
+export function Gallery() {
+  return <Lightbox images={images} />;
+}`,
+    notes: [
+      "width and height are needed for the layout. Only their proportion counts.",
+      "The same file is used small and large. Around 1600 pixels wide is a good size.",
+      "Each src may appear once.",
+      "Rows grow a little to fill the width. A picture that is alone in the last row stays close to its normal size.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "images", type: "LightboxImage[]", default: "-", description: "src, alt, width and height, and optionally caption." },
+      { name: "row", type: "number", default: "260", description: "Height a row aims for." },
+      { name: "gap", type: "number", default: "10", description: "Space between pictures." },
+      { name: "radius", type: "number", default: "14", description: "Round corners." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A wall", description: "Six pictures in two rows.", code: `<Lightbox images={images} />` },
+      { id: "small", title: "Small rows", description: "For many pictures.", code: `<Lightbox row={110} gap={6} radius={8} images={images} />` },
+      { id: "dark", title: "Dark", description: "Opens on black.", code: `<Lightbox ink="#ffffff" paper="#0b0b0d" images={images} />` },
+      { id: "single", title: "Two pictures", description: "One row, square corners.", code: `<Lightbox row={360} radius={0} images={images.slice(2, 4)} />` },
+    ],
+    howItWorks: [
+      { title: "Opening", body: "The large picture starts exactly on top of the small one and grows from there. The small one leaves a gap in the wall, so there is only ever one." },
+      { title: "The pull", body: "Sideways goes to the next picture. Up or down shrinks it and lets the page through." },
+      { title: "Going back", body: "The page scrolls along behind the viewer, so the picture always has a visible place to return to." },
+    ],
+    internals:
+      "It is a native dialog, so it lies above everything and keeps focus inside. The flight is one Web Animation between the two rectangles, with the corners corrected for the scale. Only the picture in view and two on each side are in the page.",
+    accessibility: [
+      "Every picture is a button named after its alt text.",
+      "Arrow keys go from picture to picture, Escape closes.",
+      "The caption is announced, and on closing focus goes back to the picture in the wall.",
+      "With reduced motion it opens and closes at once.",
+    ],
+    faq: [
+      { q: "Can I zoom in?", a: "Not further than the screen. On a phone, turning it gives wide pictures more room." },
+      { q: "Does it work with next/image?", a: "It uses plain img elements. For small previews, change the img in the wall to Image; the viewer can stay as it is." },
+    ],
+  },
+  {
+    slug: "openhours",
+    title: "OpenHours",
+    category: "Interface",
+    summary: "Draw a week of opening hours instead of filling in fourteen fields.",
+    description:
+      "Every day is a line. Pull across it and that is when you are open. Take an end to change it, move the whole block, or push two together and they become one. Drag a block off its line to be closed. When one day is right, one button drops it onto all the others.",
+    file: "registry/openhours/openhours.tsx",
+    importFrom: "@/components/openhours",
+    demo: "/demos/openhours/",
+    added: "2026-12-23",
+    tags: ["form", "time", "drag"],
+    usage: `import { OpenHours } from "@/components/openhours";
+
+export function Settings() {
+  return <OpenHours onChange={(week) => console.log(week)} />;
+  // week[0] is Monday: [[9, 12.5], [14, 19]]
+}`,
+    notes: [
+      "Hours are plain numbers: 13.5 is half past one. A day without blocks is closed.",
+      "With the mouse or a finger it moves in half hours, with the keyboard in quarters.",
+      "A single press on an empty line opens four hours.",
+      "Hours after midnight are possible with a range such as [6, 28].",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "defaultValue", type: "Hours[]", default: "weekdays, 9 to 5", description: "Seven days from Monday, each a list of [from, to]." },
+      { name: "onChange", type: "(week) => void", default: "-", description: "Runs after every change." },
+      { name: "range", type: "[number, number]", default: "[6, 24]", description: "First and last hour on the line." },
+      { name: "days", type: "string[]", default: "Monday to Sunday", description: "Names of the days." },
+      { name: "color", type: "string", default: "\"#1d3bff\"", description: "Colour of the blocks." },
+      { name: "colorInk", type: "string", default: "\"#ffffff\"", description: "Text on the blocks." },
+      { name: "hour12", type: "boolean", default: "false", description: "Use am and pm." },
+      { name: "closedLabel", type: "string", default: "\"Closed\"", description: "Shown for a day without hours." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A shop", description: "With a lunch break on Tuesday.", code: `<OpenHours defaultValue={shop} />` },
+      { id: "bar", title: "A bar", description: "Open past midnight.", code: `<OpenHours range={[14, 28]} color="#ff5b2e" colorInk="#111113" defaultValue={bar} />` },
+      { id: "availability", title: "When are you free?", description: "Five days, with am and pm.", code: `<OpenHours hour12 closedLabel="Not free" color="#0f6b4a" days={weekdays} defaultValue={free} />` },
+      { id: "dark", title: "Dark", description: "Green on near-black.", code: `<OpenHours ink="#f4f4f5" paper="#111113" color="#c9f24b" colorInk="#111113" />` },
+    ],
+    howItWorks: [
+      { title: "Drawing", body: "A block starts where you press and follows your hand in both directions." },
+      { title: "Joining", body: "When you let go, blocks that touch or overlap become one." },
+      { title: "Copying", body: "The day is dropped onto the others one after another, starting with its neighbours." },
+    ],
+    internals:
+      "Times are whole quarters of an hour, so nothing is lost in rounding. Each line has one pointer handler and works out from its own width what time is under the pointer. Everything that moves is a CSS transition on left and width.",
+    accessibility: [
+      "Both ends of a block are sliders that read out the day and the time.",
+      "Arrow keys move an end by a quarter of an hour. Delete removes the block.",
+      "Copying is announced.",
+      "With reduced motion blocks change at once.",
+    ],
+    faq: [
+      { q: "How do I add a block with the keyboard?", a: "Copy a day that has one, then change it. If your users often need this, add a button that puts a block in defaultValue." },
+      { q: "Can I scroll on a phone?", a: "Yes, up and down over an empty line scrolls the page. Sideways draws." },
+    ],
+  },
+  {
+    slug: "people",
+    title: "People",
+    category: "Interface",
+    summary: "A row of faces that opens into the list of members.",
+    description:
+      "Four faces and a number, as you know it from the corner of any shared page. Open it and the row itself becomes the list: each face travels to its own line, the ones behind the number come out after them, and every name slides out from behind its face. Close it and they all go back.",
+    file: "registry/people/people.tsx",
+    importFrom: "@/components/people",
+    demo: "/demos/people/",
+    added: "2026-12-23",
+    tags: ["avatar", "list", "menu"],
+    usage: `import { People } from "@/components/people";
+
+const people = [
+  { id: "1", name: "Amara Osei", note: "Design", image: "/amara.jpg", online: true },
+  { id: "2", name: "Jonas Lindqvist", note: "Engineering" },
+];
+
+export function Members() {
+  return <People people={people} align="right" />;
+}`,
+    notes: [
+      "It opens over the page below it and moves nothing. A parent with overflow: hidden cuts it off.",
+      "Set align to the side of the page it stands on.",
+      "Without a picture it shows initials on the colour you give.",
+      "Longer lists scroll after six people.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "people", type: "Person[]", default: "-", description: "id and name, and optionally note, image, color, ink and online." },
+      { name: "faces", type: "number", default: "4", description: "Faces to show when closed." },
+      { name: "title", type: "string", default: "\"Members\"", description: "Heading of the list." },
+      { name: "action", type: "(person) => ReactNode", default: "-", description: "Something at the end of a line." },
+      { name: "align", type: "\"left\" | \"right\" | \"center\"", default: "\"left\"", description: "The side that stays in place." },
+      { name: "width", type: "number", default: "340", description: "Width when open." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A team", description: "Seven members, four faces.", code: `<People people={team} />` },
+      { id: "action", title: "With a button", description: "Write to anyone on the list.", code: `<People action={(p) => <button>Write</button>} people={team} />` },
+      { id: "few", title: "Three people", description: "All in view, so no number.", code: `<People people={team.slice(0, 3)} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<People ink="#f4f4f5" paper="#18181b" people={team} />` },
+    ],
+    howItWorks: [
+      { title: "Closed", body: "All lines of the list lie on top of each other, and only the faces show, each a little further to the right." },
+      { title: "Opening", body: "The box grows while each line moves down to its place and its face moves left. Every next one starts a moment later." },
+      { title: "The names", body: "They come out from behind the faces and fade in on the way." },
+    ],
+    internals:
+      "The row and the list are the same elements, so there is nothing to match up or swap. Lines move with a transform, faces with left, and a small delay per line makes them follow one another. CSS transitions reverse by themselves when you close it halfway.",
+    accessibility: [
+      "Closed, it is one button that reads out the names in view and how many more there are.",
+      "Focus moves to the close button and back. Escape and a click outside close it.",
+      "The hidden list is inert.",
+      "With reduced motion it opens at once.",
+    ],
+    faq: [
+      { q: "It is cut off.", a: "A parent has overflow: hidden, or it opens past the edge of the page. Try another align." },
+      { q: "How do I say who is online to screen readers?", a: "The green dot is only visual. Add the word to note." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

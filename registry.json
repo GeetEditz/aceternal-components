@@ -758,6 +758,90 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "plans",
+      "type": "registry:component",
+      "title": "Plans",
+      "description": "A pricing table that points to the plan that fits: pull the number of people and every price follows.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/plans/plans.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "colorway",
+      "type": "registry:component",
+      "title": "Colorway",
+      "description": "A product colour picker in which the colour floods out of the button and changes the product as it passes.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/colorway/colorway.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "seats",
+      "type": "registry:component",
+      "title": "Seats",
+      "description": "A seat plan for groups: move over the hall and the nearest free seats together rise to meet you.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/seats/seats.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:component",
+      "title": "Lightbox",
+      "description": "A photo viewer in which every picture opens from its own place, can be swiped and pulled down, and flies back.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lightbox/lightbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "openhours",
+      "type": "registry:component",
+      "title": "OpenHours",
+      "description": "A week of opening hours that you draw: pull, join, remove, and copy a day to the whole week.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/openhours/openhours.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "type": "registry:component",
+      "title": "People",
+      "description": "A row of faces that opens into the member list, with every face travelling to its own line.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/people/people.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

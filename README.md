@@ -67,6 +67,12 @@ Free and open source under MIT. Published one at a time.
 | [**Allocate**](https://components.aceternal.in/components/allocate/) | A bar that divides an amount: pull the borders and the parts always add up. | `npx shadcn@latest add https://components.aceternal.in/r/allocate.json` |
 | [**MeetingTime**](https://components.aceternal.in/components/meetingtime/) | A meeting planner for several time zones: pull one line across everybody's day. | `npx shadcn@latest add https://components.aceternal.in/r/meetingtime.json` |
 | [**Dropzone**](https://components.aceternal.in/components/dropzone/) | A file upload in which every file is a sheet of paper that lands in the list and fills with ink. | `npx shadcn@latest add https://components.aceternal.in/r/dropzone.json` |
+| [**Plans**](https://components.aceternal.in/components/plans/) | A pricing table that points to the plan that fits: pull the number of people and every price follows. | `npx shadcn@latest add https://components.aceternal.in/r/plans.json` |
+| [**Colorway**](https://components.aceternal.in/components/colorway/) | A product colour picker in which the colour floods out of the button and changes the product as it passes. | `npx shadcn@latest add https://components.aceternal.in/r/colorway.json` |
+| [**Seats**](https://components.aceternal.in/components/seats/) | A seat plan for groups: move over the hall and the nearest free seats together rise to meet you. | `npx shadcn@latest add https://components.aceternal.in/r/seats.json` |
+| [**Lightbox**](https://components.aceternal.in/components/lightbox/) | A photo viewer in which every picture opens from its own place, can be swiped and pulled down, and flies back. | `npx shadcn@latest add https://components.aceternal.in/r/lightbox.json` |
+| [**OpenHours**](https://components.aceternal.in/components/openhours/) | A week of opening hours that you draw: pull, join, remove, and copy a day to the whole week. | `npx shadcn@latest add https://components.aceternal.in/r/openhours.json` |
+| [**People**](https://components.aceternal.in/components/people/) | A row of faces that opens into the member list, with every face travelling to its own line. | `npx shadcn@latest add https://components.aceternal.in/r/people.json` |
 
 ## Using a component
 
