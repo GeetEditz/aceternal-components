@@ -2367,6 +2367,179 @@ export function Hero() {
       { q: "Why is the middle of the change rough?", a: "Blending two different shapes always produces shapes that are in neither word. The left-to-right wave keeps that to a narrow band." },
     ],
   },
+  {
+    slug: "solve",
+    title: "Solve",
+    category: "Scroll & navigation",
+    summary: "A page transition that turns the screen into a sliding puzzle and solves it into the next section.",
+    description:
+      "A transition between two sections, played as a sliding puzzle. The screen steps back and breaks into nine tiles. Whole rows and columns slide across one after another, each pushing out part of the old screen and bringing in part of the new one. When the last row lands the picture is complete, the tiles close up, and you are in the next section. Set the space between tiles, their corners and the colour of the board.",
+    file: "registry/solve/solve.tsx",
+    importFrom: "@/components/solve",
+    demo: "/demos/solve/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "puzzle"],
+    usage: `import { Solve } from "@/components/solve";
+
+export function Story() {
+  return <Solve from={<Intro />} to={<Programme />} board="#0e0d0c" />;
+}`,
+    notes: [
+      "from is one screen. Give it height: 100% and a background that fills it.",
+      "to can be as tall as you like. After the puzzle it scrolls on as normal.",
+      "Each tile holds its own copy of a section, 24 in all, so keep both first screens light: type, colour and a few images. Avoid video, iframes, forms and fixed ids in them.",
+      "Strong contrast between the two backgrounds makes the moves easiest to read.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from", type: "ReactNode", default: "-", description: "The screen you leave." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "board", type: "string", default: "\"#0e0d0c\"", description: "Colour behind the tiles." },
+      { name: "gap", type: "number", default: "5", description: "Space between tiles, in pixels." },
+      { name: "radius", type: "number", default: "10", description: "Corner radius of the tiles, in pixels." },
+      { name: "length", type: "number", default: "2.4", description: "How much scrolling it takes, in screen heights." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Small gaps on a black board.", code: `<Solve from={<Start />} to={<Arrival />} />` },
+      { id: "flush", title: "Flush", description: "No gaps and square corners, so only the picture moves.", code: `<Solve gap={0} radius={0} from={<Start />} to={<Arrival />} />` },
+      { id: "round", title: "Round tiles", description: "Wide gaps and round corners on a yellow board.", code: `<Solve board="#ffc53d" gap={14} radius={28} from={<Start />} to={<Arrival />} />` },
+      { id: "quick", title: "Quick", description: "The same five moves in a shorter scroll.", code: `<Solve length={1.4} board="#efe9dc" from={<Start />} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Tiles", body: "The screen is a grid of three by three. Each tile is a window onto its own part of a full-size copy of the section." },
+      { title: "Moves", body: "Five moves cross the board: top row, right column, bottom row, left column, middle row. Each one pushes three tiles out and three tiles of the next section in." },
+      { title: "Solved", body: "Every cell is crossed at least once, so after the middle row the whole board shows the next section. It grows back to full size and the real section takes over." },
+    ],
+    internals:
+      "A sticky stage inside a tall wrapper. The list of tiles is worked out once from the list of moves: when each tile arrives and when it is pushed out. One requestAnimationFrame-throttled scroll handler sets a transform and a clip on each visible tile, and hides the rest. The copies are only shown while the puzzle is in play.",
+    accessibility: [
+      "The tiles are hidden from screen readers and cannot be focused. The real sections are used before and after the puzzle.",
+      "The next section is inert until the puzzle is solved.",
+      "With reduced motion there is no puzzle: the first screen is followed directly by the next section.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "Can I change the grid or the moves?", a: "The moves are a short list at the top of the file. Edit it there; make sure every cell is crossed at least once." },
+      { q: "My video plays many times.", a: "Each tile holds a copy of the section. Use a still image in the first screen and put the video further down." },
+    ],
+  },
+  {
+    slug: "domino",
+    title: "Domino",
+    category: "Scroll & navigation",
+    summary: "A word of giant slabs that knock each other over, and the last one knocks over the page.",
+    description:
+      "A word made of tall slabs standing on the floor of the screen, one letter on each. Scrolling tips the first one, and each slab knocks over the next. The last one hits the edge of the page, and the page is a domino too: the whole screen tips over and falls away, with the next section behind it. Scroll back and it all stands up again.",
+    file: "registry/domino/domino.tsx",
+    importFrom: "@/components/domino",
+    demo: "/demos/domino/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "hero", "type"],
+    usage: `import { Domino } from "@/components/domino";
+
+export function Story() {
+  return <Domino word="IMPACT" to={<Programme />} />;
+}`,
+    notes: [
+      "Four to seven letters work best. Longer words make thinner slabs.",
+      "Each letter is stretched to fill its slab, like condensed poster type. Capitals look best.",
+      "to can be as tall as you like. After the fall it scrolls on as normal.",
+      "Give to a background unlike paper, so the falling page stands out against it.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "word", type: "string", default: "-", description: "The word on the slabs, one letter each." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "ink", type: "string", default: "\"#161411\"", description: "Colour of the slabs." },
+      { name: "paper", type: "string", default: "\"#efe9dc\"", description: "Colour of the page and the letters." },
+      { name: "length", type: "number", default: "2.2", description: "How much scrolling it takes, in screen heights." },
+      { name: "fontFamily", type: "string", default: "inherited", description: "Font of the word. Use one with a heavy weight." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Impact", description: "Black slabs on paper, falling onto yellow.", code: `<Domino word="IMPACT" to={<Arrival />} />` },
+      { id: "short", title: "Four letters", description: "Wider slabs in blue.", code: `<Domino word="FALL" ink="#2743d6" to={<Arrival />} />` },
+      { id: "dark", title: "Dark page", description: "Yellow slabs on near-black.", code: `<Domino word="KNOCK" ink="#ffc53d" paper="#161411" to={<Arrival />} />` },
+      { id: "long", title: "Long chain", description: "Eight slabs and a longer scroll.", code: `<Domino word="REACTION" length={3} ink="#d8361a" to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Falling", body: "Each slab turns on its bottom right corner, slowly at first and then faster. A slab starts to fall at the moment the one before it would touch it." },
+      { title: "Leaning", body: "A slab can only lean until it meets the next one. That angle is worked out from the real corners and faces, from the last slab back to the first, so they rest on each other and never overlap." },
+      { title: "The page", body: "The last slab comes to rest against the edge of the screen. That is the push: the whole page turns on its own bottom right corner and falls out of view." },
+    ],
+    internals:
+      "An SVG of rectangles and stretched letters inside a page layer, with the next section underneath. The scroll handler works out every angle from scroll position alone, with a short search for each contact, and writes one rotation per slab and one for the page. Nothing is simulated over time, so it runs backwards exactly.",
+    accessibility: [
+      "The word is a real heading for screen readers; the slabs are decorative.",
+      "The next section is inert until the page has mostly fallen.",
+      "With reduced motion the slabs stand still and the next section follows below.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "Can it fall to the left?", a: "Not yet. The slabs and the page both fall to the right." },
+      { q: "The slabs are short on a phone.", a: "Their width comes from the number of letters. Use a shorter word for bigger slabs." },
+    ],
+  },
+  {
+    slug: "stretch",
+    title: "Stretch",
+    category: "Scroll & navigation",
+    summary: "A word pulled out into full-height bars, which widen until they are the next section.",
+    description:
+      "A page transition made from a single word. Two cuts close in on the letters from above and below, and whatever they pass is pulled out to the edges of the screen, like stretched poster type. When the cuts meet, the word is a row of full-height bars. The bars widen until they touch, the screen is one solid colour, and the next section appears on it.",
+    file: "registry/stretch/stretch.tsx",
+    importFrom: "@/components/stretch",
+    demo: "/demos/stretch/",
+    added: "2026-12-23",
+    tags: ["scroll", "transition", "type"],
+    usage: `import { Stretch } from "@/components/stretch";
+
+export function Story() {
+  // Programme has the same background as ink
+  return <Stretch word="STRETCH" ink="#ff5b37" to={<Programme />} />;
+}`,
+    notes: [
+      "Give the next section the same background colour as ink. The bars become that background, so the change is seamless.",
+      "The bars come from the letters, so every word makes its own pattern. Try a few.",
+      "meet moves the row where the cuts meet. Rows through the crossbar of an E or H make wide bars; rows between make thin ones.",
+      "to can be as tall as you like. After the change it scrolls on as normal.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "word", type: "string", default: "-", description: "The word that is pulled apart." },
+      { name: "to", type: "ReactNode", default: "-", description: "The section you arrive in. May be taller than the screen." },
+      { name: "ink", type: "string", default: "\"#ff5b37\"", description: "Colour of the letters and bars. Match the background of to." },
+      { name: "paper", type: "string", default: "\"#efe9dc\"", description: "Background behind the word." },
+      { name: "meet", type: "number", default: "0.34", description: "Where the cuts meet, from 0 (top of the letters) to 1 (bottom)." },
+      { name: "length", type: "number", default: "2", description: "How much scrolling it takes, in screen heights." },
+      { name: "fontFamily", type: "string", default: "inherited", description: "Font of the word. Use one with a heavy weight." },
+      { name: "style", type: "CSSProperties", default: "-", description: "Styles for the wrapper." },
+    ],
+    examples: [
+      { id: "default", title: "Default", description: "Orange letters on paper.", code: `<Stretch word="STRETCH" to={<Arrival />} />` },
+      { id: "blue", title: "Short word", description: "Four wide letters in blue.", code: `<Stretch word="WIDE" ink="#2743d6" to={<Arrival />} />` },
+      { id: "ink", title: "Into the dark", description: "Black on yellow, into a black section.", code: `<Stretch word="NIGHT" ink="#161411" paper="#ffc53d" to={<Arrival />} />` },
+      { id: "low", title: "Low cut", description: "The cuts meet low in the letters, with a longer scroll.", code: `<Stretch word="POSTER" ink="#d8361a" meet={0.75} length={2.6} to={<Arrival />} />` },
+    ],
+    howItWorks: [
+      { title: "Cuts", body: "The word is drawn once. One cut moves down from the top of the letters and one moves up from the bottom." },
+      { title: "Pull", body: "At each cut, the solid parts of that one row of pixels are drawn as bars to the edge of the screen. As the cut moves through the curves of a letter, the bars slide and change width." },
+      { title: "Widen", body: "Once the cuts meet, the spaces between the bars close on their own centres, starting in the middle of the screen. Then the solid colour fades to the next section, which has the same background." },
+    ],
+    internals:
+      "One canvas over the next section. The word's pixels are read once when the size changes. Each scroll frame finds the solid stretches in two rows and fills a few dozen rectangles, so it is cheap and the edges stay hard at any screen density.",
+    accessibility: [
+      "The word is a real heading for screen readers; the canvas is decorative.",
+      "The next section is inert until the bars have closed.",
+      "With reduced motion the word stands still and the next section follows below.",
+    ],
+    faq: [
+      { q: "It doesn't pin.", a: "A parent has overflow: hidden or auto, which breaks position: sticky. Remove it, or use overflow: clip." },
+      { q: "There is a flash of another colour at the end.", a: "ink and the background of the next section are different. Use the same value for both." },
+      { q: "Can I use lower case?", a: "Yes. Capitals give a more even row of bars, but any text works." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

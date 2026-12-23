@@ -46,6 +46,9 @@ Free and open source under MIT. Published one at a time.
 | [**Rip**](https://components.aceternal.in/components/rip/) | A page transition that tears the screen open like paper: a jagged crack runs down the middle and the halves pull apart with torn white edges. | `npx shadcn@latest add https://components.aceternal.in/r/rip.json` |
 | [**Tide**](https://components.aceternal.in/components/tide/) | A contour map of generated land that floods as you scroll: islands shrink, valleys fill, and the coastline moves across the map. | `npx shadcn@latest add https://components.aceternal.in/r/tide.json` |
 | [**Morph**](https://components.aceternal.in/components/morph/) | One word melts into the next as you scroll, with sharp edges all the way: strokes flow into new shapes instead of cross-fading. | `npx shadcn@latest add https://components.aceternal.in/r/morph.json` |
+| [**Solve**](https://components.aceternal.in/components/solve/) | A page transition that turns the screen into a sliding puzzle: rows and columns slide across until it solves itself into the next section. | `npx shadcn@latest add https://components.aceternal.in/r/solve.json` |
+| [**Domino**](https://components.aceternal.in/components/domino/) | A word of giant slabs that knock each other over, until the last one hits the page itself and the whole screen falls away. | `npx shadcn@latest add https://components.aceternal.in/r/domino.json` |
+| [**Stretch**](https://components.aceternal.in/components/stretch/) | A page transition made from a word: its letters are pulled out into full-height bars, which widen until they are the next section. | `npx shadcn@latest add https://components.aceternal.in/r/stretch.json` |
 
 ## Using a component
 

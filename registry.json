@@ -464,6 +464,48 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "solve",
+      "type": "registry:component",
+      "title": "Solve",
+      "description": "A page transition that turns the screen into a sliding puzzle: rows and columns slide across until it solves itself into the next section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/solve/solve.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "domino",
+      "type": "registry:component",
+      "title": "Domino",
+      "description": "A word of giant slabs that knock each other over, until the last one hits the page itself and the whole screen falls away.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/domino/domino.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stretch",
+      "type": "registry:component",
+      "title": "Stretch",
+      "description": "A page transition made from a word: its letters are pulled out into full-height bars, which widen until they are the next section.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/stretch/stretch.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
