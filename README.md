@@ -85,6 +85,12 @@ Free and open source under MIT. Published one at a time.
 | [**Ledger**](https://components.aceternal.in/components/ledger/) | A table for invoices and orders: pull down the boxes to choose rows, and the total adds up exactly those. | `npx shadcn@latest add https://components.aceternal.in/r/ledger.json` |
 | [**Tags**](https://components.aceternal.in/components/tags/) | A field for labels, skills or people: your words become the tag where they stand, and suggestions fly in. | `npx shadcn@latest add https://components.aceternal.in/r/tags.json` |
 | [**Poll**](https://components.aceternal.in/components/poll/) | A poll in which the answers are the chart: your choice floods with colour, then drains to its share. | `npx shadcn@latest add https://components.aceternal.in/r/poll.json` |
+| [**Shelf**](https://components.aceternal.in/components/shelf/) | A row of cards with one open: pull it, and one card closes at the speed the next one opens. | `npx shadcn@latest add https://components.aceternal.in/r/shelf.json` |
+| [**Questions**](https://components.aceternal.in/components/questions/) | A long form, one question at a time: every answer flies up into a summary you can change. | `npx shadcn@latest add https://components.aceternal.in/r/questions.json` |
+| [**Hue**](https://components.aceternal.in/components/hue/) | A colour picker that shows how far you can go before text gets hard to read, and fixes it for you. | `npx shadcn@latest add https://components.aceternal.in/r/hue.json` |
+| [**Tree**](https://components.aceternal.in/components/tree/) | Folders and files you can move: a tint shows where something will land, and folders open when you wait. | `npx shadcn@latest add https://components.aceternal.in/r/tree.json` |
+| [**PriceRange**](https://components.aceternal.in/components/pricerange/) | A price filter on top of your real prices: the bars rise where you pull, and two amounts become one. | `npx shadcn@latest add https://components.aceternal.in/r/pricerange.json` |
+| [**Password**](https://components.aceternal.in/components/password/) | A field for a new password: every rule folds into a tick once it is met, so you read only what is left. | `npx shadcn@latest add https://components.aceternal.in/r/password.json` |
 
 ## Using a component
 

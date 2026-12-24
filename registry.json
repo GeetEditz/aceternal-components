@@ -1010,6 +1010,90 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "shelf",
+      "type": "registry:component",
+      "title": "Shelf",
+      "description": "A row of cards with one open: pull it, and one card closes at the speed the next one opens.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/shelf/shelf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "questions",
+      "type": "registry:component",
+      "title": "Questions",
+      "description": "A long form, one question at a time: every answer flies up into a summary you can change.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/questions/questions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hue",
+      "type": "registry:component",
+      "title": "Hue",
+      "description": "A colour picker that shows how far you can go before text gets hard to read, and fixes it for you.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/hue/hue.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:component",
+      "title": "Tree",
+      "description": "Folders and files you can move: a tint shows where something will land, and folders open when you wait.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tree/tree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricerange",
+      "type": "registry:component",
+      "title": "PriceRange",
+      "description": "A price filter on top of your real prices: the bars rise where you pull, and two amounts become one.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/pricerange/pricerange.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "password",
+      "type": "registry:component",
+      "title": "Password",
+      "description": "A field for a new password: every rule folds into a tick once it is met, so you read only what is left.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/password/password.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

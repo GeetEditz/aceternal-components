@@ -4846,6 +4846,405 @@ export function Meeting() {
       { q: "Can I hide the result until the end?", a: "Not as it is. Voting shows the result." },
     ],
   },
+  {
+    slug: "shelf",
+    title: "Shelf",
+    category: "Interface",
+    summary: "A row of cards that open and close under your hand.",
+    description:
+      "One card is open, the others stand beside it like books, with their titles upright. Pull the row and the open card closes at exactly the speed at which the next one opens, while the titles swing from standing to lying. Stop halfway and everything stops halfway. A short flick is enough for the next one.",
+    file: "registry/shelf/shelf.tsx",
+    importFrom: "@/components/shelf",
+    demo: "/demos/shelf/",
+    added: "2026-12-24",
+    tags: ["cards", "carousel", "drag"],
+    usage: `import { Shelf } from "@/components/shelf";
+
+const items = [
+  { id: "brand", title: "Brand identity", color: "#d9d4ff", content: <p>Name, logo, type and colour.</p> },
+  { id: "web", title: "Websites", color: "#c9f24b", content: <p>Designed and built by the same people.</p> },
+  { id: "pack", title: "Packaging", color: "#ff5b2e", content: <p>From cardboard model to printer.</p> },
+];
+
+export function Services() {
+  return <Shelf label="What we do" items={items} />;
+}`,
+    notes: [
+      "Keep titles short, up to about 16 letters, so they fit on one line on a phone.",
+      "wide is a wish: the open card grows when there is room and shrinks on a small screen.",
+      "back fills the card behind the words, for a photo or a large number. In it, var(--o) runs from 0 closed to 1 open.",
+      "Four to seven cards work best.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "ShelfItem[]", default: "-", description: "id, title and color, and optionally ink, content and back." },
+      { name: "label", type: "string", default: "-", description: "Name of the row for screen readers." },
+      { name: "defaultOpen", type: "number", default: "0", description: "The card that is open to begin with." },
+      { name: "onOpen", type: "(index) => void", default: "-", description: "Runs when another card opens." },
+      { name: "height", type: "number", default: "460", description: "Height of the row." },
+      { name: "wide, narrow", type: "number", default: "520, 92", description: "Width of the open card and of a closed one." },
+      { name: "gap, radius", type: "number", default: "10, 28", description: "Room between cards, and their roundness." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Services", description: "Five cards in flat colours.", code: `<Shelf label="What we do" items={services} />` },
+      { id: "middle", title: "Open in the middle", description: "Begins with the third card.", code: `<Shelf defaultOpen={2} label="What we do" items={services} />` },
+      { id: "low", title: "Low and square", description: "For a narrow strip on a page.", code: `<Shelf height={300} radius={12} gap={4} label="What we do" items={services} />` },
+      { id: "dark", title: "Dark", description: "The same row in dark tones.", code: `<Shelf label="What we do" items={dark} />` },
+    ],
+    howItWorks: [
+      { title: "One number", body: "The whole row follows a single number, such as 1.4: four tenths of the way from the second card to the third." },
+      { title: "The titles", body: "Each is one line of text that turns, moves and grows by how far its card is open." },
+      { title: "Letting go", body: "A spring takes over at the speed your hand had, and goes to the nearest card, or the next one after a flick." },
+    ],
+    internals:
+      "The widths of all cards always add up to the same, so nothing jumps. The words in a card are laid out at its full width from the start and are only uncovered, which is why lines never break again while it opens.",
+    accessibility: [
+      "A labelled region: arrow keys, Home and End change the card.",
+      "The title and number of the open card are read out.",
+      "What is in a closed card cannot be reached.",
+      "With reduced motion cards change at once.",
+    ],
+    faq: [
+      { q: "Can it turn by itself?", a: "No. Moving content makes reading harder, so it waits for the reader." },
+      { q: "Can I put pictures in it?", a: "Yes, in back, with object-fit: cover. Use ink to keep the words readable." },
+    ],
+  },
+  {
+    slug: "questions",
+    title: "Questions",
+    category: "Interface",
+    summary: "A form that asks one question at a time.",
+    description:
+      "One question fills the space, and nothing else asks for attention. Give an answer and it flies up into a line of its own, while the next question comes in below. By the end those lines are the summary. Press any of them to change it, without going through the rest again.",
+    file: "registry/questions/questions.tsx",
+    importFrom: "@/components/questions",
+    demo: "/demos/questions/",
+    added: "2026-12-24",
+    tags: ["form", "steps", "onboarding"],
+    usage: `import { Questions } from "@/components/questions";
+
+const questions = [
+  { id: "what", name: "Project", ask: "What can we make for you?", options: [{ id: "site", label: "A website" }, { id: "else", label: "Something else" }] },
+  { id: "idea", name: "Idea", ask: "Tell us in a few words", when: (a) => a.what === "else" },
+  { id: "mail", name: "Email", ask: "Where can we reach you?", type: "email" },
+];
+
+export function Contact() {
+  return (
+    <Questions questions={questions} onDone={(answers) => console.log(answers)}>
+      Thank you. We will write today.
+    </Questions>
+  );
+}`,
+    notes: [
+      "onDone runs again when someone changes an answer afterwards. Send the form there only if that is all right, or put a Send button in children.",
+      "For choices the answer is the id of the option, for text it is what was typed.",
+      "when hides a question until it applies, and drops its answer when it no longer does.",
+      "Check everything on your server as well.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "questions", type: "Question[]", default: "-", description: "id, name and ask, and optionally hint, options, placeholder, type, autoComplete, optional, check and when." },
+      { name: "onDone", type: "(answers) => void", default: "-", description: "Runs when every question has an answer." },
+      { name: "children", type: "ReactNode", default: "-", description: "Shown under the summary at the end." },
+      { name: "nextText, skipText, changeText", type: "string", default: "\"Next\", \"Skip\", \"Change\"", description: "Texts of the buttons." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "Buttons, progress and focus rings." },
+      { name: "accentInk", type: "string", default: "\"#ffffff\"", description: "Words on that colour." },
+      { name: "wrong", type: "string", default: "\"#d92d20\"", description: "Colour of a remark." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A project", description: "With a question that depends on another.", code: `<Questions questions={project} onDone={send}>Thank you.</Questions>` },
+      { id: "skip", title: "May be skipped", description: "An optional question.", code: `<Questions questions={visit} onDone={send}>See you soon.</Questions>` },
+      { id: "lime", title: "Another colour", description: "Dark words on lime.", code: `<Questions accent="#c9f24b" accentInk="#111113" ink="#f4f4f5" paper="#1b3a2f" questions={project} onDone={send} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Questions ink="#f4f4f5" paper="#09090b" accent="#8ea0ff" accentInk="#111113" questions={project} onDone={send} />` },
+    ],
+    howItWorks: [
+      { title: "The flight", body: "The place of the pressed option or the field is measured, and the answer in the new line starts there." },
+      { title: "What comes next", body: "Always the first question that applies and has no answer yet. That is why changing one brings you straight back." },
+      { title: "Remarks", body: "check returns what is wrong as a sentence, or nothing. The field shakes and keeps what was typed." },
+    ],
+    internals:
+      "Questions, answers and the place you are at are three separate things. The list on screen is worked out from them each time, so branches, changes and skipped questions need no special cases.",
+    accessibility: [
+      "Each question is a heading with a group, and focus moves to it, or to its field.",
+      "Remarks are read out as an alert and belong to the field.",
+      "How many are answered is part of the progress bar.",
+      "With reduced motion questions change at once.",
+    ],
+    faq: [
+      { q: "Can people choose more than one option?", a: "No, a choice goes on at the first press." },
+      { q: "Are answers kept on a reload?", a: "No. Store them yourself in onDone if you need that." },
+    ],
+  },
+  {
+    slug: "hue",
+    title: "Hue",
+    category: "Interface",
+    summary: "A colour picker with a line for readable text.",
+    description:
+      "A line runs through the colour field. On one side of it text can be read, on the other it gets lost, and it moves when you change the hue. Below, the colour is shown with real words on it and its contrast. When it is too weak, one press glides the colour to the nearest place where it works.",
+    file: "registry/hue/hue.tsx",
+    importFrom: "@/components/hue",
+    demo: "/demos/hue/",
+    added: "2026-12-24",
+    tags: ["color", "input", "contrast"],
+    usage: `import { Hue } from "@/components/hue";
+
+export function Brand() {
+  return (
+    <Hue
+      defaultValue="#ff5b2e"
+      swatches={["#1d3bff", "#ff5b2e", "#c9f24b"]}
+      onChange={(hex) => console.log(hex)}
+    />
+  );
+}`,
+    notes: [
+      "Set light and dark to the text colours you really use, and the line belongs to your design.",
+      "need is 4.5 for ordinary text and 3 for large text, the levels of WCAG AA.",
+      "onChange runs while you pull, so do not save on every call. A glide reports once, at its end.",
+      "It has no transparency.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "defaultValue", type: "string", default: "\"#1d3bff\"", description: "The colour to begin with, as a hex code." },
+      { name: "onChange", type: "(hex: string) => void", default: "-", description: "Runs with every new colour." },
+      { name: "swatches", type: "string[]", default: "[]", description: "Colours to begin from." },
+      { name: "light, dark", type: "string", default: "\"#ffffff\", \"#111113\"", description: "The two text colours." },
+      { name: "need", type: "number", default: "4.5", description: "The contrast that is needed." },
+      { name: "label", type: "string", default: "\"Colour\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Brand colour", description: "With five swatches.", code: `<Hue defaultValue="#ff5b2e" swatches={colours} />` },
+      { id: "large", title: "For headings", description: "Large text needs less contrast.", code: `<Hue need={3} defaultValue="#8a7bff" />` },
+      { id: "strict", title: "Strict", description: "The highest level, 7 to 1.", code: `<Hue need={7} defaultValue="#0f6b4a" />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Hue ink="#f4f4f5" paper="#09090b" defaultValue="#c9f24b" />` },
+    ],
+    howItWorks: [
+      { title: "The line", body: "For 33 strengths of the colour it searches the brightness at which the contrast is exactly enough, and joins those points." },
+      { title: "Fix it", body: "It looks along the line for the point nearest to where you are, and goes a little past it." },
+      { title: "The drop", body: "While you press, a drop above your finger shows the colour that the finger covers." },
+    ],
+    internals:
+      "Inside, a colour is a hue, a strength and a brightness and not a hex code. So the hue is not forgotten when you pull a colour to grey or black and back.",
+    accessibility: [
+      "The field and the hue are sliders with arrow keys. Shift takes larger steps.",
+      "The contrast is read out.",
+      "Contrast is worked out as WCAG describes it.",
+      "With reduced motion colours change at once.",
+    ],
+    faq: [
+      { q: "Why does the line go away at the top?", a: "Then every brightness of that colour can be read with this text." },
+      { q: "Can I hide the part with the contrast?", a: "Remove the last block in the file. The field works without it." },
+    ],
+  },
+  {
+    slug: "tree",
+    title: "Tree",
+    category: "Interface",
+    summary: "A file tree in which things can be moved.",
+    description:
+      "Pick up a file and a tint glides from folder to folder, always around exactly what you are about to drop into. Wait above a closed folder and it opens. Let go above it and it swallows the file with a small hop. Everything below moves up or makes room.",
+    file: "registry/tree/tree.tsx",
+    importFrom: "@/components/tree",
+    demo: "/demos/tree/",
+    added: "2026-12-24",
+    tags: ["files", "drag and drop", "list"],
+    usage: `import { Tree } from "@/components/tree";
+
+const nodes = [
+  { id: "brand", name: "Brand", children: [{ id: "logo", name: "Logo.svg" }] },
+  { id: "archive", name: "Archive", children: [] },
+  { id: "notes", name: "Notes.txt" },
+];
+
+export function Files() {
+  return <Tree label="All files" nodes={nodes} onMove={(id, folder) => console.log(id, folder)} />;
+}`,
+    notes: [
+      "Something with children is a folder, also when the list is empty.",
+      "It keeps its own order: folders first, then by name. You choose the folder, not the place in it.",
+      "Define nodes outside the component or keep them in state. A new list replaces what was moved.",
+      "onMove also gives the whole new tree, ready to store.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "nodes", type: "TreeNode[]", default: "-", description: "id and name, and children for a folder." },
+      { name: "label", type: "string", default: "-", description: "Name of the tree, for screen readers." },
+      { name: "defaultOpen", type: "string[]", default: "[]", description: "Ids of folders that are open to begin with." },
+      { name: "onMove", type: "(id, folder, nodes) => void", default: "-", description: "Runs when something has moved. folder is null for the top level." },
+      { name: "onSelect", type: "(node) => void", default: "-", description: "Runs when a file is chosen." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "Folders, the tint and the focus ring." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Files", description: "One folder is open.", code: `<Tree label="All files" defaultOpen={["brand"]} nodes={files} />` },
+      { id: "deep", title: "Folders in folders", description: "A project with three levels.", code: `<Tree label="Project" defaultOpen={["src", "components"]} nodes={project} />` },
+      { id: "orange", title: "Another colour", description: "Orange folders.", code: `<Tree accent="#ff5b2e" label="All files" nodes={files} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Tree ink="#f4f4f5" paper="#09090b" accent="#8ea0ff" label="All files" nodes={files} />` },
+    ],
+    howItWorks: [
+      { title: "Picking up", body: "A mouse lifts by moving, a finger by holding for a quarter of a second, so a swipe still scrolls." },
+      { title: "Where it lands", body: "Above a folder it is that folder, above a file the folder the file is in. A folder cannot go into itself." },
+      { title: "Opening", body: "Files come out from behind their folder, and go back there when it closes." },
+    ],
+    internals:
+      "The tree is drawn as one flat list of rows of the same height. That makes the tint a single box with a top and a height, and moving, opening and closing the same thing: rows that go from one place to another.",
+    accessibility: [
+      "A real tree: arrow keys go through it, open and close.",
+      "Space picks up, the arrow keys choose, Space puts down and Escape puts back. It is all read out.",
+      "Only one row is in the tab order.",
+      "With reduced motion rows change at once.",
+    ],
+    faq: [
+      { q: "Can I drop files from my computer on it?", a: "No, it moves only what is in it." },
+      { q: "How do I add a file?", a: "Pass in new nodes. Start from the tree that onMove gave you." },
+    ],
+  },
+  {
+    slug: "pricerange",
+    title: "PriceRange",
+    category: "Interface",
+    summary: "A from and to slider, on top of your own prices.",
+    description:
+      "The bars show how many things there are at every price, so nobody sets a range with nothing in it by accident. They rise around the handle you pull. Pull the bars and the whole range moves along. When the two amounts come close they join into one, and split again when there is room.",
+    file: "registry/pricerange/pricerange.tsx",
+    importFrom: "@/components/pricerange",
+    demo: "/demos/pricerange/",
+    added: "2026-12-24",
+    tags: ["filter", "slider", "shop"],
+    usage: `import { PriceRange } from "@/components/pricerange";
+
+export function Filter({ lamps }: { lamps: { price: number }[] }) {
+  return (
+    <PriceRange
+      prices={lamps.map((lamp) => lamp.price)}
+      format={(n) => "€" + n}
+      words={["lamp", "lamps"]}
+      onChange={([from, to], count) => console.log(from, to, count)}
+    />
+  );
+}`,
+    notes: [
+      "Give it the price of every item, in any order. The ends of the scale come from them.",
+      "A few very high prices squeeze all the others together. Cut those off first.",
+      "It works for anything with a number: size, year, distance.",
+      "onChange runs while you pull. Wait a moment before asking a server.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "prices", type: "number[]", default: "-", description: "The price of every item. At least one." },
+      { name: "defaultValue", type: "[number, number]", default: "everything", description: "From and to, to begin with." },
+      { name: "onChange", type: "(range, count) => void", default: "-", description: "Runs with the new range and how many items are in it." },
+      { name: "step", type: "number", default: "1", description: "Smallest step of a handle." },
+      { name: "bars", type: "number", default: "36", description: "Number of bars." },
+      { name: "format", type: "(n: number) => string", default: "-", description: "How an amount is written." },
+      { name: "words", type: "[string, string]", default: "[\"result\", \"results\"]", description: "What one and many are called." },
+      { name: "label", type: "string", default: "\"Price\"", description: "Name for screen readers." },
+      { name: "height", type: "number", default: "110", description: "Height of the bars." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "What is in the range." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Lamps", description: "From 60 to 180 euros.", code: `<PriceRange prices={prices} defaultValue={[60, 180]} step={2} format={euro} />` },
+      { id: "years", title: "Years", description: "The same for something else.", code: `<PriceRange label="Year" prices={years} words={["film", "films"]} />` },
+      { id: "tall", title: "Tall and coarse", description: "Fewer bars, larger steps.", code: `<PriceRange bars={14} height={180} step={10} accent="#ff5b2e" prices={prices} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<PriceRange ink="#f4f4f5" paper="#09090b" accent="#c9f24b" prices={prices} />` },
+    ],
+    howItWorks: [
+      { title: "The bars", body: "Prices are counted into equal steps. A bar with nothing in it stays as a thin line, so the scale is still clear." },
+      { title: "Two into one", body: "The width of both amounts is measured. When they would touch, a third one with both takes over." },
+      { title: "Pushing", body: "A handle that meets the other one takes it along." },
+    ],
+    internals:
+      "A bar that an end of the range runs through is coloured only up to that point. So the colour follows the handle exactly, and does not jump from bar to bar.",
+    accessibility: [
+      "Two sliders named From and To, which read out the amount as you write it.",
+      "Arrow keys take one step, Page Up and Page Down a tenth, Home and End go to the ends.",
+      "The number of items is read out.",
+      "With reduced motion the bars stay still.",
+    ],
+    faq: [
+      { q: "Why can I not pull the bars on a small range?", a: "Close to a handle, a finger takes the handle. Press a little higher." },
+      { q: "Can I set the ends of the scale myself?", a: "Not as it is. They are the lowest and the highest price, rounded to a step." },
+    ],
+  },
+  {
+    slug: "password",
+    title: "Password",
+    category: "Interface",
+    summary: "A password field whose rules fold away when they are met.",
+    description:
+      "The rules stand below the field as short words. Meet one and it folds up into a green tick, so what you can still read is what you still have to do. Look at the password and the dots turn into letters one after another. Or have a strong one made, which rolls into the field.",
+    file: "registry/password/password.tsx",
+    importFrom: "@/components/password",
+    demo: "/demos/password/",
+    added: "2026-12-24",
+    tags: ["form", "input", "login"],
+    usage: `import { Password } from "@/components/password";
+
+export function SignUp() {
+  return (
+    <form>
+      <Password name="password" onChange={(value, ok) => console.log(ok)} />
+    </form>
+  );
+}`,
+    notes: [
+      "Give it a name and it is sent with your form like any other field.",
+      "A rule is a text and a test. Write your own, or use the four it comes with.",
+      "Length matters most. Ask for more characters before you ask for more signs.",
+      "The rules help people while they type. Check them on your server as well.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "label", type: "string", default: "\"New password\"", description: "Name of the field." },
+      { name: "rules", type: "PasswordRule[]", default: "four rules", description: "text and test, for each rule." },
+      { name: "onChange", type: "(value, ok) => void", default: "-", description: "Runs with every change. ok is true when all rules are met." },
+      { name: "name", type: "string", default: "-", description: "Name of the field in a form." },
+      { name: "doneText", type: "string", default: "\"That is a strong one\"", description: "Said when all rules are met." },
+      { name: "makeText", type: "string | false", default: "\"Make one for me\"", description: "Text of the button that makes one, or false to leave it out." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "The button and the focus ring." },
+      { name: "right", type: "string", default: "\"#12a150\"", description: "Colour of a rule that is met." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "New password", description: "Four rules.", code: `<Password />` },
+      { id: "own", title: "Your own rules", description: "Length and nothing obvious.", code: `<Password rules={[{ text: "16 characters", test: (v) => v.length >= 16 }]} />` },
+      { id: "plain", title: "Without making one", description: "Only the field.", code: `<Password makeText={false} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Password ink="#f4f4f5" paper="#09090b" accent="#8ea0ff" />` },
+    ],
+    howItWorks: [
+      { title: "Folding", body: "The words of a rule sit in a grid column that goes from its full width to nothing, and the ones after it move up." },
+      { title: "Looking", body: "For a moment a row of dots and letters lies where the text is. Each dot shrinks while its letter grows, starting on the side of the eye." },
+      { title: "Making one", body: "Sixteen characters from the browser's own secure source, without letters that look alike." },
+    ],
+    internals:
+      "The field is always a real password field, or a text field while you look. The row of dots is only a picture for half a second, so password managers, pasting and undo keep working.",
+    accessibility: [
+      "Each rule says whether it is done or still needed.",
+      "Being finished is read out, and so is Caps Lock.",
+      "The eye is a button that says whether it is on.",
+      "With reduced motion nothing rolls or folds slowly.",
+    ],
+    faq: [
+      { q: "Does it send the password anywhere?", a: "No. It is made and checked in the browser, and only you get it, through onChange or your form." },
+      { q: "Can I use it to log in?", a: "It is meant for new passwords. For logging in, pass empty rules and makeText={false}, and set autoComplete to current-password in the file." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
