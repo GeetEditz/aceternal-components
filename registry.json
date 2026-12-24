@@ -842,6 +842,90 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "board",
+      "type": "registry:component",
+      "title": "Board",
+      "description": "A task board: the card hangs from your hand, and the columns make room before you let go.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/board/board.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:component",
+      "title": "Chat",
+      "description": "A conversation where your words fly from the field into their bubble, and the typing dots open into the reply.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/chat/chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "crop",
+      "type": "registry:component",
+      "title": "Crop",
+      "description": "A picture cropper with a ruler to straighten it, and a picture that never leaves the frame empty.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/crop/crop.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:component",
+      "title": "Tour",
+      "description": "A tour of your product: a window in the dark that stretches from one thing to the next.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tour/tour.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:component",
+      "title": "Marker",
+      "description": "A highlighter for your articles: select words, and the ink runs over them line by line.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/marker/marker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "signature",
+      "type": "registry:component",
+      "title": "Signature",
+      "description": "A signature field with ink that follows your speed, and an undo that pulls the line back.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/signature/signature.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

@@ -4024,6 +4024,406 @@ export function Members() {
       { q: "How do I say who is online to screen readers?", a: "The green dot is only visual. Add the word to note." },
     ],
   },
+  {
+    slug: "board",
+    title: "Board",
+    category: "Interface",
+    summary: "A board with columns and cards that you move by hand.",
+    description:
+      "Pick up a card and it hangs from the point where you took it, tilting with the speed of your hand. The column under it opens a gap of exactly the right size, and when you let go the card settles into it. On a phone you hold a card for a moment first, so a swipe still scrolls.",
+    file: "registry/board/board.tsx",
+    importFrom: "@/components/board",
+    demo: "/demos/board/",
+    added: "2026-12-24",
+    tags: ["drag and drop", "kanban", "list"],
+    usage: `import { Board } from "@/components/board";
+
+const columns = [
+  { id: "todo", title: "To do", cards: [{ id: "1", label: "Rewrite the pricing page" }] },
+  { id: "doing", title: "Doing", color: "#1d3bff", cards: [{ id: "2", label: "Faster search" }] },
+  { id: "done", title: "Done", color: "#17a35b", cards: [] },
+];
+
+export function Tasks() {
+  return <Board columns={columns} onChange={(ids) => console.log(ids)} />;
+}`,
+    notes: [
+      "onChange gives the card ids of every column, in order. Save that.",
+      "The board keeps the order itself. When the ids in columns change, it takes over the new arrangement.",
+      "label is always needed: it is what screen readers hear. content is what people see.",
+      "When the columns do not fit, the board scrolls sideways, also while you carry a card to its edge.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "columns", type: "BoardColumn[]", default: "-", description: "id, title and cards, and optionally color. A card has id and label, and optionally content." },
+      { name: "onChange", type: "(columns) => void", default: "-", description: "Runs when a card has landed, with the card ids of every column." },
+      { name: "empty", type: "string", default: "\"Nothing here\"", description: "Shown in a column without cards." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background of a card." },
+      { name: "tray", type: "string", default: "\"#ececef\"", description: "Background of a column." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Tasks", description: "Four columns, cards with a label and a name.", code: `<Board columns={columns} onChange={save} />` },
+      { id: "text", title: "Only words", description: "Three columns, one line per card.", code: `<Board columns={reading} empty="Drop a book here" />` },
+      { id: "tinted", title: "Tinted", description: "Columns in a light colour.", code: `<Board tray="#dfe5ff" columns={columns} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Board ink="#f4f4f5" paper="#2a2a30" tray="#18181b" columns={columns} />` },
+    ],
+    howItWorks: [
+      { title: "Picking up", body: "A mouse lifts a card by moving it, a finger by holding it for a fifth of a second." },
+      { title: "Carrying", body: "The card follows your hand a little late, and the distance it still has to go sets the tilt." },
+      { title: "Making room", body: "The card is already in its new place in the list while you hold it. The others glide from where they were." },
+    ],
+    internals:
+      "The order changes while you drag, not after. Before each change the position of every card is measured, and afterwards each one is animated from its old place to its new one with a transform. The gap is the real card, emptied, and what you carry is a copy on top.",
+    accessibility: [
+      "Every card can be focused, and the arrow keys move it up, down and between columns.",
+      "A hidden status says where a card went.",
+      "Links and buttons inside a card keep working.",
+      "With reduced motion cards do not tilt or glide.",
+    ],
+    faq: [
+      { q: "How do I add a card?", a: "Add it to the columns you pass in. Pass the arrangement from onChange along with it, or the other cards go back to where columns says they are." },
+      { q: "Can a card open something?", a: "Yes, put a link or a button in content. Pressing it does not pick up the card." },
+    ],
+  },
+  {
+    slug: "chat",
+    title: "Chat",
+    category: "Interface",
+    summary: "A conversation where sent words fly into their bubble.",
+    description:
+      "Send a message and the words you typed leave the field and become the bubble, at the same size, with the colour coming up on the way. While the other side is writing there are three dots, and when the answer arrives that same small bubble opens to fit it. The rest of the conversation moves up by exactly the room it needs.",
+    file: "registry/chat/chat.tsx",
+    importFrom: "@/components/chat",
+    demo: "/demos/chat/",
+    added: "2026-12-24",
+    tags: ["chat", "form", "message"],
+    usage: `import { useState } from "react";
+
+import { Chat, type ChatMessage } from "@/components/chat";
+
+export function Support() {
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    { id: "1", from: "them", text: "Hello! How can I help?" },
+  ]);
+
+  return (
+    <Chat
+      messages={messages}
+      onSend={(text) => setMessages((all) => [...all, { id: crypto.randomUUID(), from: "me", text }])}
+    />
+  );
+}`,
+    notes: [
+      "Add the message to messages in onSend, right away. Waiting for the server first breaks the flight.",
+      "Set typing to true while an answer is on its way, and to false in the same update that adds it.",
+      "text can be any element, so links and pictures work.",
+      "It only shows the conversation. Sending and storing is up to you.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "messages", type: "ChatMessage[]", default: "-", description: "id, from (\"me\" or \"them\") and text." },
+      { name: "onSend", type: "(text) => void", default: "-", description: "Runs on Enter or the button, with the trimmed text." },
+      { name: "typing", type: "boolean", default: "false", description: "Shows the three dots." },
+      { name: "placeholder", type: "string", default: "\"Message\"", description: "Shown in the empty field, and its name for screen readers." },
+      { name: "label", type: "string", default: "\"Conversation\"", description: "Name of the conversation for screen readers." },
+      { name: "color, colorInk", type: "string", default: "\"#1d3bff\", \"#ffffff\"", description: "Your own bubbles and the words in them." },
+      { name: "bubble", type: "string", default: "\"#ececef\"", description: "Bubbles of the other side, and the field." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Support", description: "A shop that answers.", code: `<Chat messages={messages} typing={typing} onSend={send} />` },
+      { id: "green", title: "Another colour", description: "Dark words on lime.", code: `<Chat color="#c9f24b" colorInk="#111113" messages={messages} onSend={send} />` },
+      { id: "fresh", title: "A new conversation", description: "One message to begin with.", code: `<Chat placeholder="Ask anything" messages={[hello]} onSend={send} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Chat ink="#f4f4f5" paper="#18181b" bubble="#2a2a30" messages={messages} onSend={send} />` },
+    ],
+    howItWorks: [
+      { title: "Sending", body: "The place of the field is measured when you press Enter, and the new bubble starts there." },
+      { title: "The dots", body: "Their size is remembered, so the answer can open from it. The words appear when there is room for them." },
+      { title: "Corners", body: "Messages of the same person in a row share smaller corners, and round off again when the next one comes." },
+    ],
+    internals:
+      "Everything runs in a layout effect after messages or typing changes. It compares with the last state, works out how much room the last row takes, and moves the rows above it by that amount. Only the last fourteen rows are animated, so long conversations stay quick.",
+    accessibility: [
+      "The conversation is a log, so new messages are read out.",
+      "Enter sends, Shift and Enter starts a new line, and typing with an input method is not cut short.",
+      "The field keeps focus after sending.",
+      "With reduced motion messages simply appear.",
+    ],
+    faq: [
+      { q: "It does not scroll down on a new message.", a: "That is on purpose when someone has scrolled up to read. It follows only near the end, or when you send something yourself." },
+      { q: "Can I use it with streaming answers?", a: "Yes, change text of the last message as it comes in. The opening animation is for a message that arrives in one piece." },
+    ],
+  },
+  {
+    slug: "crop",
+    title: "Crop",
+    category: "Interface",
+    summary: "A cropper that zooms, straightens and always fills the frame.",
+    description:
+      "Pull the picture, pinch or scroll to zoom, and turn it on a ruler with a mark for every degree. While it turns it grows just enough to keep every corner of the frame covered, so there is never an empty edge in the result. Save gives you a finished picture file.",
+    file: "registry/crop/crop.tsx",
+    importFrom: "@/components/crop",
+    demo: "/demos/crop/",
+    added: "2026-12-24",
+    tags: ["image", "upload", "form"],
+    usage: `import { Crop } from "@/components/crop";
+
+export function ProfilePicture({ file }: { file: string }) {
+  return (
+    <Crop
+      src={file}
+      alt="Your new profile picture"
+      round
+      output={400}
+      onSave={(picture) => console.log(picture.size)}
+    />
+  );
+}`,
+    notes: [
+      "For a file that someone picked, use URL.createObjectURL(file) as src.",
+      "onSave gives a PNG as a Blob, ready to upload.",
+      "A picture from another domain must allow it with a CORS header, or the browser does not load it here.",
+      "round only changes the frame. The file is always a rectangle, so round it off where you show it.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "src", type: "string", default: "-", description: "The picture." },
+      { name: "alt", type: "string", default: "\"\"", description: "What the picture shows." },
+      { name: "aspect", type: "number", default: "1", description: "Width divided by height." },
+      { name: "round", type: "boolean", default: "false", description: "Shows the frame as a circle." },
+      { name: "output", type: "number", default: "800", description: "Width of the finished picture in pixels." },
+      { name: "onSave", type: "(picture: Blob) => void", default: "-", description: "Runs with the finished picture." },
+      { name: "saveLabel", type: "string", default: "\"Save\"", description: "Text of the button." },
+      { name: "height", type: "number", default: "400", description: "Height of the area around the frame." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour behind it, for the soft tints and the words on Save." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "The needle of the ruler." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Profile picture", description: "A round frame.", code: `<Crop src={photo} round output={400} onSave={upload} />` },
+      { id: "cover", title: "Cover", description: "Wide, for the top of a page.", code: `<Crop src={photo} aspect={2.6} output={1600} onSave={upload} />` },
+      { id: "portrait", title: "Portrait", description: "Four by five.", code: `<Crop src={photo} aspect={4 / 5} accent="#ff5b2e" onSave={upload} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Crop ink="#f4f4f5" paper="#09090b" accent="#8ea0ff" src={photo} onSave={upload} />` },
+    ],
+    howItWorks: [
+      { title: "Covering", body: "For every angle it works out the smallest size at which the turned picture still covers the frame. Zoom is counted from there." },
+      { title: "The edges", body: "Pull past the end and the picture gives a little, then goes back when you let go." },
+      { title: "The ruler", body: "Seven pixels for each degree, up to 45 both ways, and it settles on zero when you come close." },
+    ],
+    internals:
+      "Position is kept in the pixels of the picture itself, not of the screen, so it stays right when you turn, zoom or resize. Save draws the same rotation, scale and position on a canvas at the size you asked for.",
+    accessibility: [
+      "The arrow keys move the picture, plus and minus zoom.",
+      "The ruler and the zoom are sliders with values that are read out.",
+      "Two fingers zoom on a touch screen, and everything also works with one.",
+    ],
+    faq: [
+      { q: "The picture stays empty.", a: "It comes from another domain that does not allow it. Send an Access-Control-Allow-Origin header, or serve it from your own." },
+      { q: "Can I get a JPEG?", a: "Change image/png in the save function of the file to image/jpeg." },
+    ],
+  },
+  {
+    slug: "tour",
+    title: "Tour",
+    category: "Interface",
+    summary: "A tour with a spotlight that stretches from one thing to the next.",
+    description:
+      "The page goes dark except for one window around the thing you are explaining. On to the next step, the window does not jump: the edges in front run ahead, the ones behind follow, and for a moment it holds both places. The card with the words comes along and finds its own spot above, below or beside.",
+    file: "registry/tour/tour.tsx",
+    importFrom: "@/components/tour",
+    demo: "/demos/tour/",
+    added: "2026-12-24",
+    tags: ["onboarding", "dialog", "spotlight"],
+    usage: `import { useState } from "react";
+
+import { Tour } from "@/components/tour";
+
+const steps = [
+  { target: "#new", title: "Start here", text: "Every project begins with this button." },
+  { target: "#chart", title: "Your week", text: "What came in, day by day." },
+];
+
+export function Welcome() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button onClick={() => setOpen(true)}>Show me around</button>
+      <Tour steps={steps} open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}`,
+    notes: [
+      "target is any CSS selector, so nothing on the page has to change.",
+      "Define steps outside the component. A new list on every render starts the tour over.",
+      "onClose tells you whether someone reached the end, so you can remember not to show it again.",
+      "Something that is out of view is scrolled to first.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "steps", type: "TourStep[]", default: "-", description: "target, title and text." },
+      { name: "open", type: "boolean", default: "-", description: "Whether it is showing." },
+      { name: "onClose", type: "(done: boolean) => void", default: "-", description: "Runs when it ends. done is true after the last step." },
+      { name: "space", type: "number", default: "8", description: "Room between the thing and the edge of the window." },
+      { name: "radius", type: "number", default: "16", description: "Roundness of the window." },
+      { name: "nextLabel, doneLabel, skipLabel", type: "string", default: "\"Next\", \"Got it\", \"Skip\"", description: "Texts of the buttons." },
+      { name: "shade", type: "string", default: "\"rgb(10 10 14 / .66)\"", description: "Colour over the rest of the page." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background of the card." },
+      { name: "accent, accentInk", type: "string", default: "\"#111113\", \"#ffffff\"", description: "The main button and the current dot." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A dashboard", description: "Four steps, in blue.", code: `<Tour accent="#1d3bff" steps={steps} open={open} onClose={close} />` },
+      { id: "light", title: "Light", description: "A lighter shade, so the page stays readable.", code: `<Tour shade="rgb(10 10 14 / .34)" steps={steps} open={open} onClose={close} />` },
+      { id: "tight", title: "Tight", description: "Close around each thing, with small corners.", code: `<Tour space={3} radius={8} steps={steps} open={open} onClose={close} />` },
+      { id: "dark", title: "Dark card", description: "Light words on a dark card.", code: `<Tour ink="#f4f4f5" paper="#18181b" accent="#c9f24b" accentInk="#111113" steps={steps} open={open} onClose={close} />` },
+    ],
+    howItWorks: [
+      { title: "The window", body: "One box with an enormous shadow. The shadow is the dark, the box is the hole." },
+      { title: "Stretching", body: "Each of the four edges has its own spring. An edge that moves outwards has a stiff one, an edge that moves inwards a slow one." },
+      { title: "The card", body: "It takes the first place with enough room: below, above, beside, or the bottom of the screen." },
+    ],
+    internals:
+      "The target is measured on every frame while the tour is open, so the window stays on it when the page scrolls or changes size. The whole thing is a modal dialog, which keeps focus in and puts it above everything else on the page.",
+    accessibility: [
+      "It is a real dialog with a title, and focus goes back where it was.",
+      "The left and right arrow keys go through the steps, and Escape ends it.",
+      "The dots say which step this is.",
+      "With reduced motion the window goes straight to the next place.",
+    ],
+    faq: [
+      { q: "Can people click the thing itself?", a: "No, the page rests while the tour is open. Ask them to do it after the last step." },
+      { q: "What if something is not on the page?", a: "The window closes in the middle of the screen and the card is still shown. Leave out steps that do not apply." },
+    ],
+  },
+  {
+    slug: "marker",
+    title: "Marker",
+    category: "Interface",
+    summary: "Lets readers highlight text and write notes in it.",
+    description:
+      "Select a few words and a small bar appears with four colours. Pick one and the ink runs over the words at one steady speed, line after line, the way a pen would. Readers can add a note, change the colour or take the mark away, and everything they marked is listed under the text.",
+    file: "registry/marker/marker.tsx",
+    importFrom: "@/components/marker",
+    demo: "/demos/marker/",
+    added: "2026-12-24",
+    tags: ["text", "notes", "reading"],
+    usage: `import { Marker } from "@/components/marker";
+
+export function Article() {
+  return (
+    <Marker onChange={(marks) => console.log(marks)}>
+      <p>Every house has one place where people end up without deciding to.</p>
+      <p>When we design a room we start by looking for that place.</p>
+    </Marker>
+  );
+}`,
+    notes: [
+      "Save what onChange gives you and pass it back as defaultMarks to show the marks again.",
+      "A mark is a start and an end, counted in characters. If the text changes, marks can end up in the wrong place.",
+      "The ink lies behind the text, so give the text no background of its own.",
+      "New ink takes the place of what it covers, so marks never overlap.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The text, with any headings, bold words and links." },
+      { name: "defaultMarks", type: "Mark[]", default: "[]", description: "Marks to begin with: id, start, end, color, and optionally note." },
+      { name: "onChange", type: "(marks: Mark[]) => void", default: "-", description: "Runs after every change, with all marks in order." },
+      { name: "colors", type: "{ name, value }[]", default: "yellow, green, blue, pink", description: "The colours in the bar." },
+      { name: "list", type: "boolean", default: "true", description: "Shows the marks under the text." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and the bar." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the page, for the words in the bar and the thin lines." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "An article", description: "One mark with a note.", code: `<Marker defaultMarks={marks}>{article}</Marker>` },
+      { id: "colours", title: "Two colours", description: "Named for what they mean.", code: `<Marker colors={[{ name: "Agree", value: "#b8f0a0" }, { name: "Doubt", value: "#ffc9b8" }]}>{article}</Marker>` },
+      { id: "bare", title: "Without the list", description: "Only the text.", code: `<Marker list={false}>{article}</Marker>` },
+      { id: "dark", title: "Dark", description: "Deep colours under light words.", code: `<Marker ink="#f4f4f5" paper="#09090b" colors={deep}>{article}</Marker>` },
+    ],
+    howItWorks: [
+      { title: "Selecting", body: "It waits until you let go of the mouse, or until the selection on a phone rests, and drops spaces at the ends." },
+      { title: "The ink", body: "The browser says where each piece of the text is. Pieces on one line are joined, and each line starts when the one above is done." },
+      { title: "Changing", body: "Press a mark, or its line in the list, and the same bar comes back for it." },
+    ],
+    internals:
+      "The text itself is never touched. The marks are coloured boxes in a layer behind it, measured again when the width changes or a font has loaded. That is why bold words, links and headings in the middle of a mark are no problem.",
+    accessibility: [
+      "The bar is a toolbar with named colours, and Escape closes it.",
+      "The list makes every mark reachable with the keyboard.",
+      "Selecting works with whatever way your device has for it.",
+      "With reduced motion the ink is there at once.",
+    ],
+    faq: [
+      { q: "Can I keep the marks?", a: "Yes, they are plain objects. Store them as JSON and pass them back as defaultMarks." },
+      { q: "Does it work on a phone?", a: "Yes. The menu of the phone itself can appear next to the bar, a website cannot turn that off." },
+    ],
+  },
+  {
+    slug: "signature",
+    title: "Signature",
+    category: "Interface",
+    summary: "A field to sign in, by hand or by typing a name.",
+    description:
+      "The line is thin where you go fast and full where you slow down, so it looks written and not drawn with a mouse. Undo does not just remove the last stroke, it runs the ink back the way it came. Anyone who would rather not draw can type their name.",
+    file: "registry/signature/signature.tsx",
+    importFrom: "@/components/signature",
+    demo: "/demos/signature/",
+    added: "2026-12-24",
+    tags: ["form", "drawing", "canvas"],
+    usage: `import { Signature } from "@/components/signature";
+
+export function Agree() {
+  return <Signature label="Your signature" onChange={(png) => console.log(png)} />;
+}`,
+    notes: [
+      "onChange gives a PNG as a data URL with a transparent background, or null when the field is empty.",
+      "A typed name comes out as a picture too, in the same font.",
+      "Whether a drawn or typed signature is legally enough depends on your country and contract.",
+      "Give font your own script font to look the same on every computer.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "onChange", type: "(png: string | null) => void", default: "-", description: "Runs after every stroke and every letter." },
+      { name: "label", type: "string", default: "\"Signature\"", description: "Name for screen readers." },
+      { name: "hint", type: "string", default: "\"Sign here\"", description: "Shown while it is empty." },
+      { name: "typed", type: "boolean", default: "true", description: "Lets people type their name instead." },
+      { name: "font", type: "string", default: "script fonts of the system", description: "Font for a typed name." },
+      { name: "weight", type: "number", default: "4.2", description: "Thickness of the pen in pixels." },
+      { name: "height", type: "number", default: "240", description: "Height of the field." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Signature", description: "Draw or type.", code: `<Signature onChange={save} />` },
+      { id: "blue", title: "Blue ink", description: "A thicker pen.", code: `<Signature ink="#1d3bff" weight={6} />` },
+      { id: "drawn", title: "Only by hand", description: "No typing, and a lower field.", code: `<Signature typed={false} height={170} hint="Initials" />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Signature ink="#f4f4f5" paper="#18181b" />` },
+    ],
+    howItWorks: [
+      { title: "The pen", body: "Distance over time gives the speed, and the speed gives the thickness. It changes gradually, so there are no steps. A real pen also counts pressure." },
+      { title: "Undo", body: "The last stroke is drawn again and again, each time a little shorter." },
+      { title: "Resizing", body: "Points are kept as a part of the width, so a signature keeps its shape when the page changes size." },
+    ],
+    internals:
+      "It uses every point the browser has recorded between two frames, not only the last one, so quick strokes stay round. The line is made of short curves through the middle of every two points, each with its own thickness.",
+    accessibility: [
+      "Typing a name is there for everyone who cannot draw one.",
+      "Undo, Clear and the switch are ordinary buttons.",
+      "The drawing says whether it is empty.",
+      "With reduced motion Undo and Clear work at once.",
+    ],
+    faq: [
+      { q: "How do I make it required?", a: "Keep what onChange gives you, and leave your button off while it is null." },
+      { q: "Can I get it as a file?", a: "Yes: await (await fetch(png)).blob() turns it into one." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

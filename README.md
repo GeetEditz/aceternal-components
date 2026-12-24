@@ -73,6 +73,12 @@ Free and open source under MIT. Published one at a time.
 | [**Lightbox**](https://components.aceternal.in/components/lightbox/) | A photo viewer in which every picture opens from its own place, can be swiped and pulled down, and flies back. | `npx shadcn@latest add https://components.aceternal.in/r/lightbox.json` |
 | [**OpenHours**](https://components.aceternal.in/components/openhours/) | A week of opening hours that you draw: pull, join, remove, and copy a day to the whole week. | `npx shadcn@latest add https://components.aceternal.in/r/openhours.json` |
 | [**People**](https://components.aceternal.in/components/people/) | A row of faces that opens into the member list, with every face travelling to its own line. | `npx shadcn@latest add https://components.aceternal.in/r/people.json` |
+| [**Board**](https://components.aceternal.in/components/board/) | A task board: the card hangs from your hand, and the columns make room before you let go. | `npx shadcn@latest add https://components.aceternal.in/r/board.json` |
+| [**Chat**](https://components.aceternal.in/components/chat/) | A conversation where your words fly from the field into their bubble, and the typing dots open into the reply. | `npx shadcn@latest add https://components.aceternal.in/r/chat.json` |
+| [**Crop**](https://components.aceternal.in/components/crop/) | A picture cropper with a ruler to straighten it, and a picture that never leaves the frame empty. | `npx shadcn@latest add https://components.aceternal.in/r/crop.json` |
+| [**Tour**](https://components.aceternal.in/components/tour/) | A tour of your product: a window in the dark that stretches from one thing to the next. | `npx shadcn@latest add https://components.aceternal.in/r/tour.json` |
+| [**Marker**](https://components.aceternal.in/components/marker/) | A highlighter for your articles: select words, and the ink runs over them line by line. | `npx shadcn@latest add https://components.aceternal.in/r/marker.json` |
+| [**Signature**](https://components.aceternal.in/components/signature/) | A signature field with ink that follows your speed, and an undo that pulls the line back. | `npx shadcn@latest add https://components.aceternal.in/r/signature.json` |
 
 ## Using a component
 
