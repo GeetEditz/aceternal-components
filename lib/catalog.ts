@@ -4424,6 +4424,428 @@ export function Agree() {
       { q: "Can I get it as a file?", a: "Yes: await (await fetch(png)).blob() turns it into one." },
     ],
   },
+  {
+    slug: "passcode",
+    title: "Passcode",
+    category: "Interface",
+    summary: "A code field that answers with its own boxes.",
+    description:
+      "Type the code or paste it, and the digits roll into their boxes one after another. While it is being checked a small wave runs through them. A wrong code drops out and leaves the field ready for another try. A right one slides together into a single green box with a tick.",
+    file: "registry/passcode/passcode.tsx",
+    importFrom: "@/components/passcode",
+    demo: "/demos/passcode/",
+    added: "2026-12-24",
+    tags: ["form", "login", "input"],
+    usage: `import { Passcode } from "@/components/passcode";
+
+export function Login() {
+  return (
+    <Passcode
+      onComplete={async (code) => {
+        const answer = await fetch("/api/code", { method: "POST", body: code });
+        return answer.ok;
+      }}
+      onResend={() => fetch("/api/code/new", { method: "POST" })}
+    />
+  );
+}`,
+    notes: [
+      "onComplete runs by itself after the last digit. Return true or false, or a promise of one.",
+      "An error in onComplete counts as a wrong code.",
+      "Codes are digits only. Spaces and dashes in a pasted code are left out.",
+      "Limit the number of tries on your server. The field does not.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "length", type: "number", default: "6", description: "Number of digits. Six or more in an even number are shown in two halves." },
+      { name: "onComplete", type: "(code) => boolean | Promise<boolean>", default: "-", description: "Checks the code." },
+      { name: "onResend", type: "() => void", default: "-", description: "Shows a button for a new code." },
+      { name: "wait", type: "number", default: "30", description: "Seconds before a new code can be asked for." },
+      { name: "label", type: "string", default: "\"Code\"", description: "Name for screen readers." },
+      { name: "rightText, wrongText, resendText", type: "string", default: "in English", description: "What it says below the boxes." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "The ring around the box that is next." },
+      { name: "right, wrong", type: "string", default: "\"#12a150\", \"#d92d20\"", description: "Colours of the answer." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Six digits", description: "Two halves of three.", code: `<Passcode onComplete={check} />` },
+      { id: "four", title: "Four digits", description: "For a short code.", code: `<Passcode length={4} onComplete={check} />` },
+      { id: "resend", title: "New code", description: "A button that waits a while.", code: `<Passcode onComplete={check} onResend={send} wait={20} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Passcode ink="#f4f4f5" paper="#09090b" accent="#8ea0ff" onComplete={check} />` },
+    ],
+    howItWorks: [
+      { title: "One input", body: "The boxes are only a picture. A single invisible input lies over them, so pasting and codes from a message work as usual." },
+      { title: "Correcting", body: "The digit in the ring is selected, so a new one takes its place. Press a box or use the arrow keys to get there." },
+      { title: "The tick", body: "Each box moves to the middle, the outer ones first, and the tick is drawn when they have met." },
+    ],
+    internals:
+      "The field compares the new code with the old one and only rolls in the digits that are new, each a little after the one before. That is why typing feels immediate and pasting runs from left to right.",
+    accessibility: [
+      "It is one labelled input, with the number of digits in its name.",
+      "Phones show the number keys and offer the code from a message.",
+      "The result is said out loud through a status.",
+      "With reduced motion the boxes stay in place and change colour.",
+    ],
+    faq: [
+      { q: "Can it take letters?", a: "Not as it is. Change the pattern in the put function, and inputMode, to allow them." },
+      { q: "How do I go on after a right code?", a: "Do it in onComplete, after a short wait if you want people to see the tick." },
+    ],
+  },
+  {
+    slug: "voicenote",
+    title: "VoiceNote",
+    category: "Interface",
+    summary: "A voice note with bars you can pull along.",
+    description:
+      "The bars show how loud the recording really is. Pull along them and they swell around your finger, with the time riding above it, and when you let go it plays from there. While it plays, the bars at that point move with the voice.",
+    file: "registry/voicenote/voicenote.tsx",
+    importFrom: "@/components/voicenote",
+    demo: "/demos/voicenote/",
+    added: "2026-12-24",
+    tags: ["audio", "player", "chat"],
+    usage: `import { VoiceNote } from "@/components/voicenote";
+
+export function Message() {
+  return <VoiceNote src="/amara.mp3" title="Amara, 9:41" label="Voice note from Amara" />;
+}`,
+    notes: [
+      "It reads the file to draw the bars. For long recordings, work out peaks once and pass them in.",
+      "A file from another domain needs a CORS header for the bars. Without it, it still plays, with even bars.",
+      "Starting one voice note pauses the others on the page.",
+      "Any format the browser can play works.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "src", type: "string", default: "-", description: "The recording." },
+      { name: "title", type: "ReactNode", default: "-", description: "Shown above the bars." },
+      { name: "label", type: "string", default: "\"Voice note\"", description: "Name for screen readers." },
+      { name: "peaks", type: "number[]", default: "-", description: "Loudness from start to end. Without it, the file is read." },
+      { name: "speeds", type: "number[]", default: "[1, 1.5, 2]", description: "Speeds of the button. With one, there is no button." },
+      { name: "color, colorInk", type: "string", default: "\"#1d3bff\", \"#ffffff\"", description: "The button and the part that was played." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Voice note", description: "With a name and a speed button.", code: `<VoiceNote src={file} title="Amara, 9:41" />` },
+      { id: "lime", title: "Another colour", description: "Lime on near-black.", code: `<VoiceNote color="#c9f24b" colorInk="#111113" ink="#f4f4f5" paper="#17171a" src={file} />` },
+      { id: "simple", title: "Simple", description: "Without speeds.", code: `<VoiceNote speeds={[1]} color="#ff5b2e" colorInk="#111113" src={file} />` },
+      { id: "dark", title: "Two in a row", description: "A question and an answer. Only one plays.", code: `<VoiceNote ink="#f4f4f5" paper="#18181b" src={question} />` },
+    ],
+    howItWorks: [
+      { title: "The bars", body: "The file is cut into 240 pieces and the loudness of each is measured. The width decides how many bars there is room for." },
+      { title: "Searching", body: "Each bar near your finger grows, the loud ones the most. The sound waits until you let go." },
+      { title: "Playing", body: "The bars around the current moment move, by as much as they are loud." },
+    ],
+    internals:
+      "The bars are drawn on one canvas, and each one eases to its height on every frame. When nothing moves the drawing stops completely, so a long conversation full of voice notes costs nothing.",
+    accessibility: [
+      "The bars are a slider: arrow keys go five seconds, Home and End to the ends.",
+      "Space plays and pauses from there too.",
+      "The time is read out as minutes and seconds.",
+      "With reduced motion the bars stand still.",
+    ],
+    faq: [
+      { q: "Can I use it for music?", a: "Yes, but pass in peaks. Reading a long file takes memory and time." },
+      { q: "Does it record?", a: "No, it only plays. A recording from MediaRecorder can be passed in with URL.createObjectURL." },
+    ],
+  },
+  {
+    slug: "filters",
+    title: "Filters",
+    category: "Interface",
+    summary: "Filters that open in place, with results that rearrange.",
+    description:
+      "Press a filter and its button grows to hold the options, while the ones beside it move over. Every option says how many results it would leave, so nobody ends up with nothing. Choose one and what no longer fits shrinks away while the rest slides into the gaps.",
+    file: "registry/filters/filters.tsx",
+    importFrom: "@/components/filters",
+    demo: "/demos/filters/",
+    added: "2026-12-24",
+    tags: ["filter", "grid", "navigation"],
+    usage: `import { Filters } from "@/components/filters";
+
+const groups = [
+  { id: "team", title: "Team", options: [{ id: "design", label: "Design" }, { id: "sales", label: "Sales" }] },
+  { id: "city", title: "Place", options: [{ id: "oslo", label: "Oslo" }, { id: "home", label: "From home" }] },
+];
+
+const jobs = [
+  { id: "1", title: "Type designer", is: { team: "design", city: ["oslo", "home"] } },
+  { id: "2", title: "Account manager", is: { team: "sales", city: "oslo" } },
+];
+
+export function Jobs() {
+  return (
+    <Filters groups={groups} items={jobs} words={["job", "jobs"]}>
+      {(job) => <a href={"/jobs/" + job.id}>{job.title}</a>}
+    </Filters>
+  );
+}`,
+    notes: [
+      "Two options in one filter mean either. Two filters mean both.",
+      "children is a function, so use it from a client component.",
+      "It filters what you give it, in the browser. For thousands of results, filter on the server.",
+      "onChange gives what is chosen, for example to put it in the address.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "groups", type: "FilterGroup[]", default: "-", description: "id, title and options, each with an id and a label." },
+      { name: "items", type: "FilterItem[]", default: "-", description: "id, and is: for every group the option or options that apply. Add anything else you need." },
+      { name: "children", type: "(item) => ReactNode", default: "-", description: "Draws one result." },
+      { name: "defaultPicked", type: "Record<string, string[]>", default: "{}", description: "Options that are chosen to begin with." },
+      { name: "onChange", type: "(picked, items) => void", default: "-", description: "Runs after every choice." },
+      { name: "words", type: "[string, string]", default: "[\"result\", \"results\"]", description: "What one and many are called." },
+      { name: "min", type: "number", default: "240", description: "Smallest width of a result." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "Main colour, also of the focus ring." },
+      { name: "accentInk", type: "string", default: "\"#ffffff\"", description: "Words on that colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Jobs", description: "Three filters and twelve jobs.", code: `<Filters groups={groups} items={jobs}>{card}</Filters>` },
+      { id: "chosen", title: "Already chosen", description: "Begins with one option on.", code: `<Filters defaultPicked={{ city: ["home"] }} groups={groups} items={jobs}>{card}</Filters>` },
+      { id: "list", title: "As a list", description: "One result per line.", code: `<Filters min={1200} groups={groups} items={jobs}>{line}</Filters>` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Filters ink="#f4f4f5" paper="#09090b" accent="#c9f24b" accentInk="#111113" groups={groups} items={jobs}>{card}</Filters>` },
+    ],
+    howItWorks: [
+      { title: "Opening", body: "The background of the button grows from its old size to the new one while the options come in from the left." },
+      { title: "Counting", body: "For each option it looks at what is left by the other filters. Options that would leave nothing are switched off." },
+      { title: "Closing ranks", body: "Every result is measured before and after, and slides from one place to the other." },
+    ],
+    internals:
+      "The layout itself changes at once and only the picture of it is animated, so nothing is pushed around while it moves. Results that leave are copied into a layer on top, shrink there, and are removed.",
+    accessibility: [
+      "Filters say whether they are open, options whether they are chosen.",
+      "Escape closes the open filter and returns to its button.",
+      "The new number of results is read out.",
+      "With reduced motion results change places at once.",
+    ],
+    faq: [
+      { q: "Can several filters be open?", a: "No, opening one closes the other, so the bar stays short." },
+      { q: "Can an option have a picture?", a: "label is text. Change the button in the file to add a colour or an icon." },
+    ],
+  },
+  {
+    slug: "ledger",
+    title: "Ledger",
+    category: "Interface",
+    summary: "A table that adds up the rows you choose.",
+    description:
+      "Press one box and pull down, and every row you pass is chosen. Rows next to each other join into one block. The line at the bottom turns dark, offers what you can do with them, and its amount runs to the sum of exactly those rows. Sort a column and each row travels to its new place, so you can follow one with your eyes.",
+    file: "registry/ledger/ledger.tsx",
+    importFrom: "@/components/ledger",
+    demo: "/demos/ledger/",
+    added: "2026-12-24",
+    tags: ["table", "selection", "data"],
+    usage: `import { Ledger } from "@/components/ledger";
+
+const invoices = [
+  { id: "2041", customer: "Harbour Cinema", amount: 1240 },
+  { id: "2042", customer: "Olsen & Daughters", amount: 386.5 },
+];
+
+export function Invoices() {
+  return (
+    <Ledger
+      rows={invoices}
+      name={(r) => "Invoice " + r.id}
+      amount={(r) => r.amount}
+      columns={[
+        { id: "id", title: "Number", value: (r) => r.id, minor: true },
+        { id: "customer", title: "Customer", value: (r) => r.customer },
+        { id: "amount", title: "Amount", value: (r) => r.amount, end: true },
+      ]}
+      actions={(rows, clear) => <button onClick={clear}>Download {rows.length}</button>}
+    />
+  );
+}`,
+    notes: [
+      "value is what a column sorts by. Add show to draw it differently.",
+      "Columns with minor are left out when the table is narrower than 600 pixels.",
+      "With nothing chosen, the total is that of all rows.",
+      "It takes functions, so use it from a client component.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "rows", type: "T[]", default: "-", description: "Your data. Every row needs an id." },
+      { name: "columns", type: "LedgerColumn<T>[]", default: "-", description: "id, title and value, and optionally show, end and minor." },
+      { name: "name", type: "(row) => string", default: "-", description: "Name of a row for screen readers." },
+      { name: "amount", type: "(row) => number", default: "-", description: "The number that is added up." },
+      { name: "format", type: "(n) => string", default: "two decimals", description: "How the total is written." },
+      { name: "actions", type: "(rows, clear) => ReactNode", default: "-", description: "Buttons for the chosen rows." },
+      { name: "onChoose", type: "(ids) => void", default: "-", description: "Runs when the choice changes." },
+      { name: "caption", type: "string", default: "-", description: "Name of the table for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "The boxes and the tint of chosen rows." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Invoices", description: "With two actions.", code: `<Ledger rows={invoices} columns={columns} actions={actions} />` },
+      { id: "plain", title: "Only adding up", description: "Without actions.", code: `<Ledger rows={invoices} columns={columns} />` },
+      { id: "green", title: "Another colour", description: "In green.", code: `<Ledger accent="#0f7a4d" rows={invoices} columns={columns} actions={actions} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Ledger ink="#f4f4f5" paper="#09090b" accent="#8ea0ff" rows={invoices} columns={columns} actions={actions} />` },
+    ],
+    howItWorks: [
+      { title: "Pulling", body: "The first box decides: choose, or let go. Every row between there and your finger follows, and turns back when you go back." },
+      { title: "The block", body: "A chosen row looks at the ones above and below it, and rounds its corners only where the block ends." },
+      { title: "Sorting", body: "Rows are measured before and after, and glide to their place, each a moment after the one above." },
+    ],
+    internals:
+      "It is an ordinary table, so columns size themselves and it can be copied into a spreadsheet. The choice is a list of ids and not of positions, which is why it survives sorting.",
+    accessibility: [
+      "A real table with headings that say how it is sorted.",
+      "Every box is a checkbox with the name of its row, and works with the space bar.",
+      "The number of chosen rows and the total are read out.",
+      "With reduced motion rows and amounts change at once.",
+    ],
+    faq: [
+      { q: "Can it handle thousands of rows?", a: "It draws all of them, so show a page of up to a few hundred at a time." },
+      { q: "How do I sort to begin with?", a: "Pass the rows in the order you want. The columns take over when someone presses a heading." },
+    ],
+  },
+  {
+    slug: "tags",
+    title: "Tags",
+    category: "Interface",
+    summary: "A field for several answers, with suggestions.",
+    description:
+      "Type a word and press Enter, and the colour spreads out around it right where it is. Suggestions wait below and fly up into the field when you press them. Paste a whole list and it comes in one by one. Backspace turns the last tag back into words, so a typing mistake is quickly fixed.",
+    file: "registry/tags/tags.tsx",
+    importFrom: "@/components/tags",
+    demo: "/demos/tags/",
+    added: "2026-12-24",
+    tags: ["form", "input", "tags"],
+    usage: `import { Tags } from "@/components/tags";
+
+export function Skills() {
+  return (
+    <Tags
+      label="Skills"
+      defaultValue={["Typography"]}
+      suggestions={["Illustration", "Motion", "Research"]}
+      onChange={(tags) => console.log(tags)}
+    />
+  );
+}`,
+    notes: [
+      "A comma, a semicolon and Enter all finish a tag. So does Tab when a word is being completed.",
+      "The same tag cannot be added twice, whatever the capitals. The one that is there hops.",
+      "With check, wrong tags stay and are underlined, so people can see and fix them.",
+      "A word that has not been finished is not part of onChange.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "label", type: "string", default: "-", description: "Name of the field." },
+      { name: "defaultValue", type: "string[]", default: "[]", description: "Tags to begin with." },
+      { name: "onChange", type: "(tags) => void", default: "-", description: "Runs after every change." },
+      { name: "suggestions", type: "string[]", default: "[]", description: "Words to choose from. Six are shown at a time." },
+      { name: "placeholder", type: "string", default: "\"Type and press Enter\"", description: "Shown in the empty field." },
+      { name: "check", type: "(tag) => boolean", default: "-", description: "Says whether a tag is all right." },
+      { name: "checkText", type: "string", default: "\"One of these is not right\"", description: "Shown when one is not." },
+      { name: "max", type: "number", default: "-", description: "Most tags. Shows how many there are." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1d3bff\"", description: "The tags and the ring." },
+      { name: "accentInk", type: "string", default: "\"#ffffff\"", description: "Words on the tags." },
+      { name: "wrong", type: "string", default: "\"#d92d20\"", description: "Colour of a wrong tag." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Skills", description: "With suggestions.", code: `<Tags label="Skills" suggestions={skills} />` },
+      { id: "people", title: "Invite people", description: "Checks for email addresses.", code: `<Tags label="Invite" check={(t) => t.includes("@")} checkText="That is not an email address" />` },
+      { id: "limit", title: "At most three", description: "Counts along.", code: `<Tags label="Topics" max={3} suggestions={topics} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Tags ink="#f4f4f5" paper="#09090b" accent="#c9f24b" accentInk="#111113" label="Skills" suggestions={skills} />` },
+    ],
+    howItWorks: [
+      { title: "Becoming a tag", body: "The new tag starts at the place of the typed word, without colour, and moves the last few pixels while the colour opens." },
+      { title: "Completing", body: "When a suggestion begins with what you typed, the rest of it is shown in grey behind it." },
+      { title: "Making room", body: "Tags and suggestions glide to their new places, and the field grows to a new line." },
+    ],
+    internals:
+      "Before each change the places of all tags, suggestions and the typed word are measured. Afterwards every tag looks up where it came from: its own old place, a suggestion, or the word, and starts there.",
+    accessibility: [
+      "A labelled text field with a list of tags, each with its own remove button.",
+      "What was added, removed or refused is read out.",
+      "Everything works with the keyboard, and typing with an input method is not cut short.",
+      "With reduced motion tags simply appear.",
+    ],
+    faq: [
+      { q: "How do I send it with a form?", a: "Keep the tags from onChange, or add a hidden input with them joined by commas." },
+      { q: "Can I allow only the suggestions?", a: "Use check with your list. Other words are then shown as wrong." },
+    ],
+  },
+  {
+    slug: "poll",
+    title: "Poll",
+    category: "Interface",
+    summary: "A poll whose answers turn into the result.",
+    description:
+      "There is no separate result to look at. Press an answer and colour floods it from the point you touched, then drains back to the share it really has, while the other answers fill up to theirs. Press another one and your vote moves over, press the same one and it is taken back.",
+    file: "registry/poll/poll.tsx",
+    importFrom: "@/components/poll",
+    demo: "/demos/poll/",
+    added: "2026-12-24",
+    tags: ["poll", "chart", "form"],
+    usage: `import { Poll } from "@/components/poll";
+
+export function Meeting() {
+  return (
+    <Poll
+      question="Where should we go for the summer meeting?"
+      options={[
+        { id: "lisbon", label: "Lisbon", votes: 41 },
+        { id: "naples", label: "Naples", votes: 38 },
+      ]}
+      onVote={(id) => console.log(id)}
+    />
+  );
+}`,
+    notes: [
+      "votes are those of everybody else. The vote of the person looking is added to them.",
+      "onVote gives null when a vote is taken back.",
+      "Pass defaultChoice when someone has voted before, and the result is there at once.",
+      "Make sure on your server that everyone votes once.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "question", type: "ReactNode", default: "-", description: "The question." },
+      { name: "options", type: "PollOption[]", default: "-", description: "id, label and votes." },
+      { name: "defaultChoice", type: "string", default: "-", description: "The answer that was given before." },
+      { name: "onVote", type: "(id: string | null) => void", default: "-", description: "Runs when a vote is given, moved or taken back." },
+      { name: "note", type: "string", default: "-", description: "Shown after the number of votes." },
+      { name: "color, colorInk", type: "string", default: "\"#1d3bff\", \"#ffffff\"", description: "The chosen answer and the words on it." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A question", description: "Four answers.", code: `<Poll question="Where should we go?" options={places} note="Open until Friday" />` },
+      { id: "voted", title: "Already voted", description: "Shows the result at once.", code: `<Poll defaultChoice="naples" question="Where should we go?" options={places} />` },
+      { id: "lime", title: "Another colour", description: "Two answers in lime.", code: `<Poll color="#c9f24b" colorInk="#111113" question="Shall we move the meeting?" options={yesNo} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Poll ink="#f4f4f5" paper="#18181b" question="Where should we go?" options={places} />` },
+    ],
+    howItWorks: [
+      { title: "The flood", body: "A circle grows from the point you pressed until the whole answer is covered." },
+      { title: "The share", body: "Then the bar pulls back to its percentage, while the numbers count up." },
+      { title: "The words", body: "They are there twice, dark below and light on the bar, and the bar shows its own. So they stay readable exactly at its edge." },
+    ],
+    internals:
+      "Percentages are rounded so that they always add up to 100: everything is rounded down, and what is left goes to the answers that lost the most.",
+    accessibility: [
+      "Answers are buttons that say whether they are chosen, and their percentage once there is one.",
+      "The number of votes is read out when it changes.",
+      "Without a pointer the flood starts at the words.",
+      "With reduced motion the bars are there at once.",
+    ],
+    faq: [
+      { q: "Can people choose more than one?", a: "No, it is one vote per person." },
+      { q: "Can I hide the result until the end?", a: "Not as it is. Voting shows the result." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

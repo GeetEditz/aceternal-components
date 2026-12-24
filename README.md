@@ -79,6 +79,12 @@ Free and open source under MIT. Published one at a time.
 | [**Tour**](https://components.aceternal.in/components/tour/) | A tour of your product: a window in the dark that stretches from one thing to the next. | `npx shadcn@latest add https://components.aceternal.in/r/tour.json` |
 | [**Marker**](https://components.aceternal.in/components/marker/) | A highlighter for your articles: select words, and the ink runs over them line by line. | `npx shadcn@latest add https://components.aceternal.in/r/marker.json` |
 | [**Signature**](https://components.aceternal.in/components/signature/) | A signature field with ink that follows your speed, and an undo that pulls the line back. | `npx shadcn@latest add https://components.aceternal.in/r/signature.json` |
+| [**Passcode**](https://components.aceternal.in/components/passcode/) | A field for login codes: a wrong code falls out of its boxes, and a right one closes up into a tick. | `npx shadcn@latest add https://components.aceternal.in/r/passcode.json` |
+| [**VoiceNote**](https://components.aceternal.in/components/voicenote/) | A player for voice notes: the bars are the real sound, and swell under your finger while you search. | `npx shadcn@latest add https://components.aceternal.in/r/voicenote.json` |
+| [**Filters**](https://components.aceternal.in/components/filters/) | A filter bar without menus: each filter opens inside its own button, and the results close ranks. | `npx shadcn@latest add https://components.aceternal.in/r/filters.json` |
+| [**Ledger**](https://components.aceternal.in/components/ledger/) | A table for invoices and orders: pull down the boxes to choose rows, and the total adds up exactly those. | `npx shadcn@latest add https://components.aceternal.in/r/ledger.json` |
+| [**Tags**](https://components.aceternal.in/components/tags/) | A field for labels, skills or people: your words become the tag where they stand, and suggestions fly in. | `npx shadcn@latest add https://components.aceternal.in/r/tags.json` |
+| [**Poll**](https://components.aceternal.in/components/poll/) | A poll in which the answers are the chart: your choice floods with colour, then drains to its share. | `npx shadcn@latest add https://components.aceternal.in/r/poll.json` |
 
 ## Using a component
 

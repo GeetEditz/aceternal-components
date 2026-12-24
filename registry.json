@@ -926,6 +926,90 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "passcode",
+      "type": "registry:component",
+      "title": "Passcode",
+      "description": "A field for login codes: a wrong code falls out of its boxes, and a right one closes up into a tick.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/passcode/passcode.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "voicenote",
+      "type": "registry:component",
+      "title": "VoiceNote",
+      "description": "A player for voice notes: the bars are the real sound, and swell under your finger while you search.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/voicenote/voicenote.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "filters",
+      "type": "registry:component",
+      "title": "Filters",
+      "description": "A filter bar without menus: each filter opens inside its own button, and the results close ranks.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/filters/filters.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ledger",
+      "type": "registry:component",
+      "title": "Ledger",
+      "description": "A table for invoices and orders: pull down the boxes to choose rows, and the total adds up exactly those.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ledger/ledger.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "type": "registry:component",
+      "title": "Tags",
+      "description": "A field for labels, skills or people: your words become the tag where they stand, and suggestions fly in.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tags/tags.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "poll",
+      "type": "registry:component",
+      "title": "Poll",
+      "description": "A poll in which the answers are the chart: your choice floods with colour, then drains to its share.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/poll/poll.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
