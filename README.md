@@ -93,6 +93,7 @@ Free and open source under MIT. Published one at a time.
 | [**Password**](https://components.aceternal.in/components/password/) | A field for a new password: every rule folds into a tick once it is met, so you read only what is left. | `npx shadcn@latest add https://components.aceternal.in/r/password.json` |
 | [**Rebuild**](https://components.aceternal.in/components/rebuild/) | A page transition that takes the old page apart into bars and boxes and builds the next page from them. | `npx shadcn@latest add https://components.aceternal.in/r/rebuild.json` |
 | [**Crossing**](https://components.aceternal.in/components/crossing/) | A story told by a crossword made from your own words: scrolling travels along them, turning at every shared letter. | `npx shadcn@latest add https://components.aceternal.in/r/crossing.json` |
+| [**Sentence**](https://components.aceternal.in/components/sentence/) | A form that is one large sentence: pull a coloured word up or down and it rolls to the next choice. | `npx shadcn@latest add https://components.aceternal.in/r/sentence.json` |
 
 ## Using a component
 

@@ -5368,6 +5368,72 @@ export function HowWeWork() {
       { q: "Can it have spaces or accents?", a: "Spaces are taken out. Accented letters work, and cross only the same accented letter." },
     ],
   },
+  {
+    slug: "sentence",
+    title: "Sentence",
+    category: "Interface",
+    summary: "A form written as one sentence, with words you can roll.",
+    description:
+      "Instead of labels and fields there is one sentence, and the coloured words in it are the choices. Pull a word and it rolls like a drum while the sentence closes around its new width. Press it and the block grows into a list. When a word no longer fits on its line, it glides to the next.",
+    file: "registry/sentence/sentence.tsx",
+    importFrom: "@/components/sentence",
+    demo: "/demos/sentence/",
+    added: "2026-12-24",
+    tags: ["form", "select", "typography"],
+    usage: `import { Sentence } from "@/components/sentence";
+
+const parts = [
+  "A table for ",
+  { id: "who", name: "How many", options: [{ id: "2", label: "two" }, { id: "3", label: "three" }, { id: "4", label: "four" }] },
+  " on ",
+  { id: "day", name: "Day", options: [{ id: "fri", label: "Friday" }, { id: "sat", label: "Saturday" }] },
+  ".",
+];
+
+export function Booking() {
+  return <Sentence label="Book a table" parts={parts} onChange={(value) => console.log(value)} />;
+}`,
+    notes: [
+      "onChange gives the id of every choice, such as { who: \"2\", day: \"fri\" }.",
+      "Without defaultValue each word begins with its first option.",
+      "Write every option so that the sentence stays correct with it.",
+      "Two to eight short options work best. For long lists use a real select.",
+      "Pulling a word does not scroll the page, so leave some plain text or room around it on a phone.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "parts", type: "(string | SentenceSlot)[]", default: "-", description: "Text and choices in reading order. A choice has id, name and options, and optionally color and ink." },
+      { name: "value, defaultValue", type: "Record<string, string>", default: "-", description: "The chosen option of each word, by id." },
+      { name: "onChange", type: "(value) => void", default: "-", description: "Runs with all choices when one of them changes." },
+      { name: "label", type: "string", default: "-", description: "Name of the form for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A booking", description: "Five choices in one sentence.", code: `<Sentence label="Book" parts={booking} defaultValue={start} />` },
+      { id: "price", title: "With an answer", description: "The price under it follows.", code: `<Sentence label="Your plan" parts={plan} value={value} onChange={setValue} />` },
+      { id: "small", title: "One colour", description: "Smaller, with all words in lime.", code: `<Sentence label="Search" parts={search} style={{ fontSize: 44 }} />` },
+      { id: "dark", title: "Dark", description: "The same colours on near-black.", code: `<Sentence ink="#f4f4f5" paper="#09090b" label="Book" parts={booking} />` },
+    ],
+    howItWorks: [
+      { title: "The roll", body: "The place in the list is one number, such as 1.4. The width of the word is worked out from the two options it is between, so the sentence moves with your hand." },
+      { title: "The list", body: "It is the same block. It grows up and down around the word as far as there are options and room on the screen." },
+      { title: "New lines", body: "After every change of width the place of each word is compared with before. Words that went to another line are animated from where they were." },
+    ],
+    internals:
+      "Every option is measured once. While a word rolls, only its width and one transform change, driven by a spring that never overshoots. The sentence itself is normal text that the browser breaks into lines.",
+    accessibility: [
+      "Every word is a spin button with a name: arrow keys, Home and End change it, Enter opens and closes the list, Escape closes it.",
+      "The chosen option is read out when it changes.",
+      "The rest of the sentence is only dimmed while a list is open.",
+      "With reduced motion words change at once and nothing glides.",
+    ],
+    faq: [
+      { q: "Can someone type their own answer?", a: "No, only choose. Put a normal field under the sentence for that." },
+      { q: "How do I send it with a form?", a: "Keep the value in state and send it with your own button, or write it into hidden fields." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

@@ -1122,6 +1122,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "sentence",
+      "type": "registry:component",
+      "title": "Sentence",
+      "description": "A form that is one large sentence: pull a coloured word up or down and it rolls to the next choice.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sentence/sentence.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
