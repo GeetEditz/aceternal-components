@@ -94,6 +94,7 @@ Free and open source under MIT. Published one at a time.
 | [**Rebuild**](https://components.aceternal.in/components/rebuild/) | A page transition that takes the old page apart into bars and boxes and builds the next page from them. | `npx shadcn@latest add https://components.aceternal.in/r/rebuild.json` |
 | [**Crossing**](https://components.aceternal.in/components/crossing/) | A story told by a crossword made from your own words: scrolling travels along them, turning at every shared letter. | `npx shadcn@latest add https://components.aceternal.in/r/crossing.json` |
 | [**Sentence**](https://components.aceternal.in/components/sentence/) | A form that is one large sentence: pull a coloured word up or down and it rolls to the next choice. | `npx shadcn@latest add https://components.aceternal.in/r/sentence.json` |
+| [**Dock**](https://components.aceternal.in/components/dock/) | Icons stand around a picture, and scrolling drops them one after another into a dock at the bottom of the screen. | `npx shadcn@latest add https://components.aceternal.in/r/dock.json` |
 
 ## Using a component
 
@@ -132,6 +133,8 @@ pnpm check            # typecheck, lint and build
 
 Installation uses the [shadcn CLI](https://ui.shadcn.com/docs/cli) and its [registry format](https://ui.shadcn.com/docs/registry),
 from [shadcn/ui](https://ui.shadcn.com) (MIT). This project is independent and not affiliated with shadcn/ui.
+
+The idea for Dock comes from the opening of [adityajaiswal.com](https://www.adityajaiswal.com/).
 
 ## License
 

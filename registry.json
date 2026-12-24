@@ -1136,6 +1136,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:component",
+      "title": "Dock",
+      "description": "Icons stand around a picture, and scrolling drops them one after another into a dock at the bottom of the screen.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dock/dock.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

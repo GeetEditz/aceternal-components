@@ -5434,6 +5434,91 @@ export function Booking() {
       { q: "How do I send it with a form?", a: "Keep the value in state and send it with your own button, or write it into hidden fields." },
     ],
   },
+  {
+    slug: "dock",
+    title: "Dock",
+    category: "Scroll & navigation",
+    summary: "Icons around a picture that drop into a dock as you scroll.",
+    description:
+      "Your icons pop up in an arc around a portrait or a logo and float there. As the page scrolls they fall one after another into a dock, which opens a place for each. From then on it is your navigation: icons grow under the mouse, show their name and mark the section you are in. Scroll back up and they fly home. The idea comes from the opening of adityajaiswal.com.",
+    file: "registry/dock/dock.tsx",
+    importFrom: "@/components/dock",
+    demo: "/demos/dock/",
+    added: "2026-12-24",
+    tags: ["dock", "navigation", "scroll", "hero"],
+    usage: `import { Dock } from "@/components/dock";
+
+const apps = [
+  { id: "folio", label: "Folio", href: "#folio", icon: <img src="/folio.png" alt="" /> },
+  { id: "tempo", label: "Tempo", href: "#tempo", icon: <img src="/tempo.png" alt="" /> },
+  { id: "relay", label: "Relay", href: "#relay", icon: <img src="/relay.png" alt="" /> },
+];
+
+const links = [{ id: "mail", label: "Mail", href: "mailto:hello@example.com", icon: <img src="/mail.png" alt="" /> }];
+
+export function Hero() {
+  return (
+    <Dock items={apps} pinned={links}>
+      <img src="/me.jpg" alt="Mara Lind" width={104} height={104} style={{ borderRadius: "50%" }} />
+    </Dock>
+  );
+}`,
+    notes: [
+      "Put it at the top of the page, with your heading under it. The page needs about 360 pixels of scrolling for all icons to land.",
+      "Icons are square and fill the whole tile. The corners are rounded for you.",
+      "Three to seven icons around the picture look best.",
+      "Pinned icons that do not fit on a phone are left out, first ones first. Do not put anything there that people can find nowhere else.",
+      "The dock is fixed to the screen, so no parent may have a transform, a filter or will-change: transform.",
+      "The idea comes from the opening of adityajaiswal.com. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "DockItem[]", default: "-", description: "Icons that start around the picture. Each has id, label and icon, and href or onClick." },
+      { name: "pinned", type: "DockItem[]", default: "[]", description: "Icons that are in the dock from the beginning." },
+      { name: "children", type: "ReactNode", default: "-", description: "What the icons stand around." },
+      { name: "length", type: "number", default: "360", description: "Pixels of scrolling until the last icon has landed." },
+      { name: "size", type: "number", default: "50", description: "Size of an icon in the dock." },
+      { name: "bigSize", type: "number", default: "84", description: "Size of an icon around the picture. A third smaller on phones." },
+      { name: "active", type: "string", default: "-", description: "Id of the marked item. Leave out to follow the sections on the page." },
+      { name: "magnify", type: "boolean", default: "true", description: "Icons grow under the mouse." },
+      { name: "label", type: "string", default: "\"Dock\"", description: "Name of the dock for screen readers." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of names, dots and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the dock, slightly see-through." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A maker and their apps", description: "Five apps, two links and a button for dark mode.", code: `<Dock items={apps} pinned={links}>
+  <Portrait />
+</Dock>` },
+      { id: "dark", title: "Dark", description: "The same page on near-black.", code: `<Dock ink="#f4f4f5" paper="#26262a" items={apps} pinned={links}>
+  <Portrait />
+</Dock>` },
+      { id: "seven", title: "Seven around a logo", description: "A fuller arc, with nothing pinned.", code: `<Dock items={tools}>
+  <Logo />
+</Dock>` },
+      { id: "slow", title: "Slow and small", description: "Three icons, a longer way down and no growing.", code: `<Dock items={three} length={620} bigSize={68} size={44} magnify={false}>
+  <Portrait />
+</Dock>` },
+    ],
+    howItWorks: [
+      { title: "The arc", body: "Icons stand on half an ellipse around your picture. It becomes narrower on small screens, so nothing leaves the page." },
+      { title: "The fall", body: "Every icon starts a little after the one before. Its place in the dock is still moving while it falls, and it follows." },
+      { title: "The dock", body: "It is as wide as the places that are open, so it grows while icons arrive." },
+      { title: "The mouse", body: "Icons near it grow, and the others make room. The one under the mouse stays where it is." },
+    ],
+    internals:
+      "Each icon has one number for how far it is on its way, set by scrolling and followed by a spring, so a fast scroll turns into one smooth flight. All positions are transforms. Tiles are drawn at their largest size and only made smaller, so they stay sharp.",
+    accessibility: [
+      "It is a nav with real links and buttons, in the order you gave them, and works with the keyboard from the start.",
+      "The section you are in is marked with aria-current.",
+      "Names also show on keyboard focus.",
+      "With reduced motion nothing flies, floats or pops up: the icons are around the picture or in the dock.",
+    ],
+    faq: [
+      { q: "Can I use it as a normal dock?", a: "Yes. Leave items empty and put everything in pinned." },
+      { q: "Can I link to other pages?", a: "Yes, every href works. For client-side links in Next.js use onClick with your router." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
