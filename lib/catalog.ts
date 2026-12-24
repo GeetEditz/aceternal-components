@@ -5245,6 +5245,129 @@ export function SignUp() {
       { q: "Can I use it to log in?", a: "It is meant for new passwords. For logging in, pass empty rules and makeText={false}, and set autoComplete to current-password in the file." },
     ],
   },
+  {
+    slug: "rebuild",
+    title: "Rebuild",
+    category: "Scroll & navigation",
+    summary: "A page transition that builds the next page out of the one you leave.",
+    description:
+      "Every line of text turns into a bar. Bars and boxes slide into the layout of the next page, the new background comes up behind them, and there the bars turn into words again. It reads both pages by itself, so there is nothing to mark, name or match.",
+    file: "registry/rebuild/rebuild.tsx",
+    importFrom: "@/components/rebuild",
+    demo: "/demos/rebuild/",
+    added: "2026-12-24",
+    tags: ["transition", "navigation", "route"],
+    usage: `import { usePathname } from "next/navigation";
+import { Rebuild } from "@/components/rebuild";
+
+// In a client component that your layout puts around the page
+export function Pages({ children }: { children: React.ReactNode }) {
+  return <Rebuild view={usePathname()}>{children}</Rebuild>;
+}`,
+    notes: [
+      "view tells it that the page has changed. Change it together with children, as a path does.",
+      "Give each page one outer element with a background: that colour is the ground that slides up.",
+      "Pages that show a loading state first are rebuilt into that loading state. Prefetch your links, as Next.js does by itself for static pages.",
+      "It works with what is on screen: up to 110 lines of text and 60 boxes and pictures.",
+      "A picture from another site becomes a grey box while it moves, because browsers do not let its colour be read.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "view", type: "string", default: "-", description: "Changes when the page changes, such as the path." },
+      { name: "children", type: "ReactNode", default: "-", description: "The page." },
+      { name: "speed", type: "number", default: "1", description: "1 is about a second and a half, 2 is twice as fast." },
+      { name: "color", type: "string", default: "-", description: "One colour for all bars. By default each has the colour of its words." },
+      { name: "onDone", type: "() => void", default: "-", description: "Runs when the new page is there." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Three pages", description: "A start, a gallery and a price list.", code: `<Rebuild view={page}>{pages[page]}</Rebuild>` },
+      { id: "fast", title: "Fast", description: "For sites where people click a lot.", code: `<Rebuild speed={1.7} view={page}>{pages[page]}</Rebuild>` },
+      { id: "one", title: "One colour", description: "All bars in orange.", code: `<Rebuild color="#ff5b2e" view={page}>{pages[page]}</Rebuild>` },
+      { id: "dark", title: "Dark", description: "From near-black to deep green.", code: `<Rebuild view={page}>{pages[page]}</Rebuild>` },
+    ],
+    howItWorks: [
+      { title: "Reading", body: "Just before the old page goes, its lines of text, boxes, pictures and rules are measured. The new page is measured the same way." },
+      { title: "Moving", body: "Pieces go sideways first and then up or down. When one page has more than the other, pieces split or join." },
+      { title: "Writing", body: "The bars draw back from the words, from the top of the page to the bottom." },
+    ],
+    internals:
+      "React's getSnapshotBeforeUpdate gives one last look at the old page. A copy of it lies on top while the lines are painted over. After that, plain rectangles move in one fixed layer with the Web Animations API, and the real page is underneath the whole time.",
+    accessibility: [
+      "The new page is in the document at once, so screen readers do not wait for the movement.",
+      "Keyboard focus stays on the link you pressed if that link is on both pages.",
+      "The moving pieces are hidden from screen readers and cannot be pressed.",
+      "With reduced motion pages change at once.",
+    ],
+    faq: [
+      { q: "Does it need the View Transitions API?", a: "No. It works in every current browser." },
+      { q: "What if someone clicks again while it moves?", a: "It stops where it is and starts again from the page that was on its way." },
+      { q: "Can the menu stay still?", a: "Yes. Put it outside Rebuild." },
+    ],
+  },
+  {
+    slug: "crossing",
+    title: "Crossing",
+    category: "Scroll & navigation",
+    summary: "A crossword of your own words that you travel along by scrolling.",
+    description:
+      "Every word crosses the one before it at a letter they share. Scrolling moves the camera along a word, turns at the crossing and lets the next word grow out of it, letter by letter, with your text beside it. At the end it draws back and shows the whole puzzle.",
+    file: "registry/crossing/crossing.tsx",
+    importFrom: "@/components/crossing",
+    demo: "/demos/crossing/",
+    added: "2026-12-24",
+    tags: ["scroll", "typography", "storytelling"],
+    usage: `import { Crossing } from "@/components/crossing";
+
+const words = [
+  { word: "Listen", color: "#ffd24a", content: <p>First we say very little.</p> },
+  { word: "Sketch", color: "#ff5b2e", content: <p>Then a hundred bad ideas.</p> },
+  { word: "Choose", color: "#1d3bff", ink: "#ffffff", content: <p>One of them wins.</p> },
+];
+
+export function HowWeWork() {
+  return <Crossing words={words} end={<p>One way of working.</p>} />;
+}`,
+    notes: [
+      "Neighbouring words need a letter in common. Without one, the next word stands beside the end of the last one and does not cross it.",
+      "Use each word once, and words of four to eight letters: long ones become small on a phone.",
+      "Keep the text beside a word short. It has to fit next to the letters.",
+      "It is pinned while you scroll, so no parent may have overflow: hidden. Use overflow: clip.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "words", type: "CrossingWord[]", default: "-", description: "word and color, and optionally ink for the letters and content for the text beside it." },
+      { name: "overview", type: "boolean", default: "true", description: "Ends with a view of the whole puzzle." },
+      { name: "end", type: "ReactNode", default: "-", description: "Shown under the whole puzzle." },
+      { name: "length", type: "number", default: "1.5", description: "Scrolling for each word, in screen heights." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Main colour." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "rest", type: "string", default: "\"#ececef\"", description: "Colour of the words you have passed." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "How we work", description: "Five words and the whole puzzle at the end.", code: `<Crossing words={words} end={<p>Five words, one way of working.</p>} />` },
+      { id: "dark", title: "Dark", description: "Light letters on near-black.", code: `<Crossing ink="#f4f4f5" paper="#09090b" rest="#232327" words={dark} />` },
+      { id: "quick", title: "Quick", description: "Less scrolling for each word.", code: `<Crossing length={0.9} words={menu} end={<p>Open until eleven.</p>} />` },
+      { id: "single", title: "One colour", description: "Three words, without the view at the end.", code: `<Crossing overview={false} paper="#c9f24b" rest="#b3da3a" words={three} />` },
+    ],
+    howItWorks: [
+      { title: "The puzzle", body: "Words are laid across and down in turn. If one leads into a dead end, the layout goes back a step and tries another letter." },
+      { title: "The camera", body: "Between two words it moves and changes size at the same time, and draws back a little in the middle so you see where it goes." },
+      { title: "The letters", body: "They grow out of the crossing one after another, and shrink back when you scroll up." },
+    ],
+    internals:
+      "The scroll position is followed by a spring that never overshoots, worked out from real time, so it feels the same at 60 and 120 frames a second. The puzzle is one layer that is moved and scaled by the graphics card, drawn large and only made smaller to stay crisp. Only styles that change are written.",
+    accessibility: [
+      "Each word is a heading with its text, in order. The letters themselves are hidden from screen readers.",
+      "It moves only with your scrolling and never takes the scroll over.",
+      "With reduced motion it goes from word to word without the journey.",
+    ],
+    faq: [
+      { q: "How do I find words that cross?", a: "Any two with a common letter will do. Write your steps first, then swap one for a synonym if it does not cross." },
+      { q: "Can it have spaces or accents?", a: "Spaces are taken out. Accented letters work, and cross only the same accented letter." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

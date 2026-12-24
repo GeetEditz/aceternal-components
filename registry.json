@@ -1094,6 +1094,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "rebuild",
+      "type": "registry:component",
+      "title": "Rebuild",
+      "description": "A page transition that takes the old page apart into bars and boxes and builds the next page from them.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/rebuild/rebuild.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "crossing",
+      "type": "registry:component",
+      "title": "Crossing",
+      "description": "A story told by a crossword made from your own words: scrolling travels along them, turning at every shared letter.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/crossing/crossing.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
