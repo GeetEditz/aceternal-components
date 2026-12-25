@@ -10395,6 +10395,707 @@ export function Example() {
       { q: "Why does it change by itself?", a: "Once, to show what it does, until somebody presses something." },
     ],
   },
+  {
+    slug: "wheel",
+    title: "Wheel",
+    category: "Interface",
+    summary: "A time picker with wheels that spin and click.",
+    description:
+      "Picks a time, or anything else, on wheels that spin, slow down and click into place. The idea comes from the timer in the iPhone clock.",
+    file: "registry/wheel/wheel.tsx",
+    importFrom: "@/components/wheel",
+    demo: "/demos/wheel/",
+    added: "2026-12-25",
+    tags: ["input","time","picker","touch"],
+    usage: `import { useState } from "react";
+import { Wheel } from "@/components/wheel";
+
+const count = (n: number) => Array.from({ length: n }, (_, i) => String(i));
+
+export function Example() {
+  const [time, setTime] = useState([1, 25]);
+  return (
+    <Wheel
+      columns={[
+        { id: "h", label: "hours", values: count(24) },
+        { id: "m", label: "min", values: count(60) },
+      ]}
+      value={time}
+      onChange={setTime}
+    />
+  );
+}`,
+    notes: [
+      "Values are words, so it can hold months, sizes or names as well.",
+      "The mouse wheel turns a column while the pointer is on it.",
+      "The idea comes from the timer in the iPhone clock. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "columns", type: "WheelColumn[]", default: "-", description: "The wheels, from left to right. Each has id, label, values." },
+      { name: "value", type: "number[]", default: "-", description: "Index of the chosen value in every column." },
+      { name: "onChange", type: "(v: number[]) => void", default: "-", description: "Called with the new value." },
+      { name: "label", type: "string", default: "\"Time\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Wheel columns={columns} value={value} onChange={setValue} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Wheel columns={columns} value={value} onChange={setValue} ink="#f4f4f5" paper="#121214" />` },
+      { id: "time", title: "A time of day", description: "Two columns, with 05 instead of 5.", code: `<Wheel columns={columns} value={value} onChange={setValue} label="Wake me at" />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Wheel columns={columns} value={value} onChange={setValue} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The drum", body: "Every value sits on the side of a cylinder, so the ones above and below really turn away." },
+      { title: "Letting go", body: "The speed of your hand decides where it will stop. It aims for a whole value from the start, so there is no jump at the end." },
+      { title: "Few elements", body: "Only about nine values of a column are in the page at once, however long the list is." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it go round and round?", a: "No. A list has a first and a last value, and pulling past them gets heavy." },
+      { q: "Can I set it from outside?", a: "Yes. Change value and the wheels roll there." },
+    ],
+  },
+  {
+    slug: "departures",
+    title: "Departures",
+    category: "Interface",
+    summary: "A split-flap board for times, places or scores.",
+    description:
+      "A station board whose letters turn over until they are right. Change the words and only what differs moves. The idea comes from the split-flap boards in old stations and airports, made by Solari.",
+    file: "registry/departures/departures.tsx",
+    importFrom: "@/components/departures",
+    demo: "/demos/departures/",
+    added: "2026-12-25",
+    tags: ["board","text","travel","animation"],
+    usage: `import { Departures } from "@/components/departures";
+
+export function Example() {
+  return (
+    <Departures
+      columns={[
+        { label: "Time", size: 5 },
+        { label: "To", size: 9 },
+        { label: "Status", size: 7, color: "#ffd34d", minor: true },
+      ]}
+      rows={[
+        ["10:04", "Tallinn", "Now"],
+        ["10:12", "Riga", "On time"],
+        ["10:25", "Helsinki", "On time"],
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "It knows A to Z, 0 to 9 and : . - /. Other letters appear without turning through the rest.",
+      "Columns marked minor are left out where there is little room.",
+      "It has no sound.",
+      "The idea comes from the split-flap boards in old stations and airports, made by Solari. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "columns", type: "BoardColumn[]", default: "-", description: "What stands in each column. Each has label, size, color (optional), minor (optional)." },
+      { name: "rows", type: "string[][]", default: "-", description: "One list of words for every row, in the order of the columns. Change it and only what differs turns." },
+      { name: "label", type: "string", default: "\"Departures\"", description: "Name for screen readers." },
+      { name: "turn", type: "number", default: "0.075", description: "Seconds for one letter to turn." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the words above the columns." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Behind the board, and the line across every letter." },
+      { name: "accent", type: "string", default: "\"#17171a\"", description: "Colour of the tiles." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Departures columns={columns} rows={rows} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Departures columns={columns} rows={rows} ink="#ffffff" paper="#0b0b0d" accent="#26262b" />` },
+      { id: "slow", title: "Slower", description: "You can follow every letter.", code: `<Departures columns={columns} rows={rows} turn={0.18} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Departures columns={columns} rows={rows} ink="#1d1a14" paper="#f4ecdc" accent="#7a2c12" />` },
+    ],
+    howItWorks: [
+      { title: "One letter", body: "Each tile has a still top and bottom half and two moving ones: the old top falls, then the new bottom lands." },
+      { title: "The way there", body: "A tile turns through a few letters before the right one, never the whole alphabet, so a board is done in about two seconds." },
+      { title: "Size", body: "Tiles are measured from the width of the board and the number of letters." },
+    ],
+    internals:
+      "It measures its own width and lays itself out for it. Movement is CSS transitions and transforms.",
+    accessibility: [
+      "Screen readers get a table with the final words, not the turning letters.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it show live data?", a: "Yes. Pass new rows whenever you have them." },
+      { q: "What do screen readers get?", a: "A normal table with the final words." },
+    ],
+  },
+  {
+    slug: "swiperow",
+    title: "SwipeRow",
+    category: "Interface",
+    summary: "List rows with actions behind them.",
+    description:
+      "A list whose rows slide open to show what you can do with them. Pull all the way and it is done. The idea comes from the inbox of Mail on the iPhone.",
+    file: "registry/swiperow/swiperow.tsx",
+    importFrom: "@/components/swiperow",
+    demo: "/demos/swiperow/",
+    added: "2026-12-25",
+    tags: ["list","swipe","touch","inbox"],
+    usage: `import { useState } from "react";
+import { SwipeRow } from "@/components/swiperow";
+
+export function Example() {
+  const [mail, setMail] = useState(["Lunch on Friday?", "Your order is on its way", "Two books are due"]);
+  return (
+    <SwipeRow
+      items={mail.map((text) => ({ id: text, name: text, content: <p style={{ padding: 18 }}>{text}</p> }))}
+      lead={{ id: "read", label: "Read", color: "#1f3bff" }}
+      actions={[
+        { id: "flag", label: "Flag", color: "#b36200" },
+        { id: "delete", label: "Delete", color: "#d3261a", removes: true },
+      ]}
+      onAction={(id, action) => {
+        if (action === "delete") setMail((all) => all.filter((m) => m !== id));
+      }}
+    />
+  );
+}`,
+    notes: [
+      "You keep the list. Take the row out in onAction.",
+      "The last action is the one that happens when a row is pulled all the way.",
+      "Offer the same actions in a second place, such as the opened message: not everybody finds a swipe.",
+      "The idea comes from the inbox of Mail on the iPhone. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "SwipeItem[]", default: "-", description: "The rows. Each has id, content, name." },
+      { name: "actions", type: "SwipeAction[]", default: "-", description: "Behind the right edge. The last one also happens when the row is pulled all the way. Each has id, label, color, icon (optional), removes (optional)." },
+      { name: "lead", type: "SwipeAction", default: "-", description: "Behind the left edge. Each has id, label, color, icon (optional), removes (optional)." },
+      { name: "onAction", type: "(item: string, action: string) => void", default: "-", description: "Called with the id of the row and of the action." },
+      { name: "label", type: "string", default: "\"Messages\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<SwipeRow items={items} lead={read} actions={[flag, remove]} onAction={onAction} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<SwipeRow items={items} lead={read} actions={[flag, remove]} onAction={onAction} ink="#f4f4f5" paper="#121214" />` },
+      { id: "one", title: "Only delete", description: "One action, and nothing on the left.", code: `<SwipeRow items={items} actions={[remove]} onAction={onAction} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<SwipeRow items={items} lead={read} actions={[flag, remove]} onAction={onAction} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Sideways only", body: "The page still scrolls when a finger moves up or down on a row." },
+      { title: "All the way", body: "Past about two thirds the last action takes the whole space, so you see what will happen before you let go." },
+      { title: "Leaving", body: "An action with removes slides the row out and closes the gap, then calls you." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Rows can be focused: left opens the actions, right closes them, Delete does the last one.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can people undo a delete?", a: "Not in here. Put the row back when they ask, for example with Undo from this site." },
+      { q: "Does it work with a mouse?", a: "Yes, by dragging. With the keyboard: left opens a row, right closes it or does the lead action, Delete does the last action." },
+    ],
+  },
+  {
+    slug: "slideconfirm",
+    title: "SlideConfirm",
+    category: "Interface",
+    summary: "Slide to pay, send or delete.",
+    description:
+      "A button you cannot press by accident. Slide it over, it thinks, and it says it is done. The idea comes from slide to unlock on the first iPhones.",
+    file: "registry/slideconfirm/slideconfirm.tsx",
+    importFrom: "@/components/slideconfirm",
+    demo: "/demos/slideconfirm/",
+    added: "2026-12-25",
+    tags: ["button","payment","confirm","touch"],
+    usage: `import { SlideConfirm } from "@/components/slideconfirm";
+
+export function Example() {
+  return (
+    <SlideConfirm
+      text="Slide to pay 48 €"
+      doneText="Paid"
+      failText="Card was declined"
+      onConfirm={async () => {
+        const answer = await fetch("/api/pay", { method: "POST" });
+        if (!answer.ok) throw new Error("declined");
+      }}
+    />
+  );
+}`,
+    notes: [
+      "It only calls your function. The payment itself is up to you, and your server has to check it.",
+      "Throw an error, or return a promise that fails, and it slides back.",
+      "The idea comes from slide to unlock on the first iPhones. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "text", type: "string", default: "\"Slide to pay\"", description: "Words on the track." },
+      { name: "doneText", type: "string", default: "\"Paid\"", description: "Shown when it worked." },
+      { name: "failText", type: "string", default: "\"That did not work\"", description: "Shown when it did not work." },
+      { name: "onConfirm", type: "() => void | Promise<unknown>", default: "-", description: "What happens at the end. Return a promise and it waits; if that fails, it slides back." },
+      { name: "onReset", type: "() => void", default: "-", description: "Called when it may be used again after it was done. Leave it out and it stays done." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour behind the knob." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<SlideConfirm text="Slide to pay 48 €" onConfirm={pay} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<SlideConfirm text="Slide to pay 48 €" onConfirm={pay} ink="#f4f4f5" paper="#121214" accent="#5b74ff" />` },
+      { id: "fails", title: "When it fails", description: "It slides back and says why.", code: `<SlideConfirm text="Slide to pay 48 €" failText="Card was declined" onConfirm={() => Promise.reject()} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<SlideConfirm text="Slide to pay 48 €" onConfirm={pay} ink="#1d1a14" paper="#f4ecdc" accent="#0b6b55" />` },
+    ],
+    howItWorks: [
+      { title: "Sliding", body: "The colour follows the knob and covers the words. Let go before the end and it springs back." },
+      { title: "Waiting", body: "The track shrinks to a circle that turns, for at least 0.7 seconds, so it never just flashes." },
+      { title: "Done", body: "It opens again with a tick that is drawn, or shakes its head and says what went wrong." },
+    ],
+    internals:
+      "It measures its own width and lays itself out for it. Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How does it work without a mouse?", a: "Focus the knob and press the right arrow until the end, or End." },
+      { q: "Can it be used twice?", a: "Pass onReset and a press on the finished button brings it back." },
+    ],
+  },
+  {
+    slug: "reactions",
+    title: "Reactions",
+    category: "Interface",
+    summary: "A like button with more to say.",
+    description:
+      "Hold the button and a row of reactions comes up. They grow under your finger, and the one you let go of jumps into the button. The idea comes from the reactions on Facebook and LinkedIn.",
+    file: "registry/reactions/reactions.tsx",
+    importFrom: "@/components/reactions",
+    demo: "/demos/reactions/",
+    added: "2026-12-25",
+    tags: ["social","button","touch","feedback"],
+    usage: `import { useState } from "react";
+import { Reactions } from "@/components/reactions";
+
+const heart = <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15.5 2 12.3 2 8.3a5.3 5.3 0 0 1 10-2.5 5.3 5.3 0 0 1 10 2.5c0 4-3 7.2-10 12.7z" /></svg>;
+const bolt = <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 1 3.5 13.6H11L9.5 23l11-13.2H13z" /></svg>;
+
+export function Example() {
+  const [mine, setMine] = useState<string | null>(null);
+  return (
+    <Reactions
+      reactions={[
+        { id: "love", label: "Love it", color: "#e0245e", icon: heart },
+        { id: "fast", label: "That was quick", color: "#1f3bff", icon: bolt },
+      ]}
+      counts={{ love: 18, fast: 4 }}
+      value={mine}
+      onChange={setMine}
+    />
+  );
+}`,
+    notes: [
+      "You keep the counts. counts is without the reaction of the person who looks.",
+      "The icons are yours: any white SVG on a colour.",
+      "The row opens upwards, so leave about 120 pixels of room.",
+      "The idea comes from the reactions on Facebook and LinkedIn. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "reactions", type: "Reaction[]", default: "-", description: "What can be chosen. Each has id, label, color, icon." },
+      { name: "counts", type: "Record<string, number>", default: "{}", description: "How many there are of each, without yours." },
+      { name: "value", type: "string | null", default: "-", description: "Id of your reaction, or null." },
+      { name: "onChange", type: "(id: string | null) => void", default: "-", description: "Called with the new id, or null when it is taken back." },
+      { name: "text", type: "string", default: "\"React\"", description: "Word on the button while nothing is chosen." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Reactions reactions={reactions} counts={counts} value={mine} onChange={setMine} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Reactions reactions={reactions} counts={counts} value={mine} onChange={setMine} ink="#f4f4f5" paper="#121214" />` },
+      { id: "three", title: "Three, and nobody yet", description: "Your own word on the button.", code: `<Reactions reactions={reactions.slice(0, 3)} text="Say something" value={mine} onChange={setMine} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Reactions reactions={reactions} counts={counts} value={mine} onChange={setMine} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "One movement", body: "On a phone you hold, slide and let go, without lifting the finger in between." },
+      { title: "Growing", body: "The icon under the pointer grows and its neighbours make room." },
+      { title: "The jump", body: "The chosen icon starts where it stood in the row and lands in the button." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "What does a short press do?", a: "It gives the first reaction, or takes yours back." },
+      { q: "And with the keyboard?", a: "The up arrow opens the row, Tab moves along it and Enter chooses." },
+    ],
+  },
+  {
+    slug: "stories",
+    title: "Stories",
+    category: "Interface",
+    summary: "Stories that play themselves, on a turning cube.",
+    description:
+      "Full pictures one after another, from one person to the next on the sides of a turning cube. Hold to stop time. The idea comes from the stories on Instagram.",
+    file: "registry/stories/stories.tsx",
+    importFrom: "@/components/stories",
+    demo: "/demos/stories/",
+    added: "2026-12-25",
+    tags: ["gallery","social","autoplay","touch"],
+    usage: `import { Stories } from "@/components/stories";
+
+const full = { width: "100%", height: "100%", padding: "120px 24px", fontSize: 40, fontWeight: 700 };
+
+export function Example() {
+  return (
+    <Stories
+      stories={[
+        {
+          id: "ina",
+          name: "Ina",
+          avatar: <span style={{ width: 36, height: 36, background: "#e8431a" }} />,
+          slides: [
+            { id: "1", alt: "Out by the water", content: <div style={{ ...full, background: "#17324d" }}>Out by the water</div> },
+            { id: "2", alt: "Soup after", seconds: 3, content: <div style={{ ...full, background: "#e8431a" }}>Soup after</div> },
+          ],
+        },
+        {
+          id: "otto",
+          name: "Otto",
+          avatar: <span style={{ width: 36, height: 36, background: "#0b7a50" }} />,
+          slides: [{ id: "1", alt: "Open Saturday", content: <div style={{ ...full, background: "#0b7a50" }}>Open Saturday</div> }],
+        },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "A slide is any React content that fills its space: a picture, a video or words on a colour.",
+      "Keep words out of the top 80 pixels, where the name is.",
+      "The idea comes from the stories on Instagram. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "stories", type: "Story[]", default: "-", description: "Everyone, in order. Each has id, name, avatar, slides." },
+      { name: "start", type: "number", default: "0", description: "Index of the person it begins with." },
+      { name: "onEnd", type: "() => void", default: "-", description: "Called after the last picture." },
+      { name: "label", type: "string", default: "\"Stories\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the focus ring." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Behind the pictures." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Stories stories={stories} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Stories stories={stories} ink="#f4f4f5" paper="#121214" />` },
+      { id: "second", title: "Start with somebody else", description: "Opens at the second person.", code: `<Stories stories={stories} start={1} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Stories stories={stories} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The cube", body: "Two neighbours stand at a right angle. Dragging turns them around the middle of the cube." },
+      { title: "Time", body: "Each bar is a CSS animation, and the next picture comes when it ends. Holding pauses exactly that." },
+      { title: "Off screen", body: "Time stands still while it is not in view." },
+    ],
+    internals:
+      "It measures its own width and lays itself out for it. One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "Arrow keys move, space or the button stops time.",
+      "With reduced motion nothing plays by itself.",
+    ],
+    faq: [
+      { q: "Does it play with reduced motion?", a: "No. Then it waits for a press or an arrow key." },
+      { q: "What happens after the last one?", a: "It stops there and calls onEnd." },
+    ],
+  },
+  {
+    slug: "controls",
+    title: "Controls",
+    category: "Interface",
+    summary: "Switches and sliders like a control panel.",
+    description:
+      "Switches and tall sliders you push with a thumb. Push past the end and they stretch. The idea comes from Control Center on the iPhone.",
+    file: "registry/controls/controls.tsx",
+    importFrom: "@/components/controls",
+    demo: "/demos/controls/",
+    added: "2026-12-25",
+    tags: ["slider","settings","switch","touch"],
+    usage: `import { useState } from "react";
+import { Controls } from "@/components/controls";
+
+export function Example() {
+  const [value, setValue] = useState<Record<string, boolean | number>>({ wifi: true, light: 0.6, sound: 0.3 });
+  return (
+    <Controls
+      value={value}
+      onChange={setValue}
+      switches={[
+        { id: "wifi", label: "Wi-Fi", color: "#1f3bff", icon: "W" },
+        { id: "quiet", label: "Quiet", color: "#6b4fd8", icon: "Q" },
+      ]}
+      sliders={[
+        { id: "light", label: "Brightness", icon: "light" },
+        { id: "sound", label: "Volume", icon: "sound" },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "It shows and reports values. Turning the light or the sound up is up to you.",
+      "All values are in one object, by id.",
+      "The idea comes from Control Center on the iPhone. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "switches", type: "ControlSwitch[]", default: "-", description: "The round buttons. Each has id, label, icon, color." },
+      { name: "sliders", type: "ControlSlider[]", default: "-", description: "The tall sliders. Each has id, label, icon." },
+      { name: "value", type: "Record<string, boolean | number>", default: "-", description: "What is on: true or false for a switch, 0 to 1 for a slider." },
+      { name: "onChange", type: "(v: Record<string, boolean | number>) => void", default: "-", description: "Called with everything that is on." },
+      { name: "label", type: "string", default: "\"Controls\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Controls switches={switches} sliders={sliders} value={value} onChange={setValue} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Controls switches={switches} sliders={sliders} value={value} onChange={setValue} ink="#f4f4f5" paper="#121214" />` },
+      { id: "own", title: "Your own icon", description: "A number instead of a picture.", code: `<Controls switches={switches} sliders={[{ id: "heat", label: "Heating", icon: (v) => <b>{Math.round(12 + v * 14)}°</b> }]} value={value} onChange={setValue} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Controls switches={switches} sliders={sliders} value={value} onChange={setValue} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Stretching", body: "Past the end the slider gets longer and thinner, less and less, and springs back when you let go. Its icon keeps its shape." },
+      { title: "Two colours", body: "The icon is drawn twice, and the white layer is cut off at the value, so it is always readable." },
+      { title: "Living icons", body: "The sun gets longer rays and the speaker more waves." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I draw my own icon?", a: "Yes. Pass a function that gets the value from 0 to 1." },
+      { q: "Does a slider jump to my finger?", a: "No. It moves by as much as your finger moves, so a touch changes nothing." },
+    ],
+  },
+  {
+    slug: "nowplaying",
+    title: "NowPlaying",
+    category: "Interface",
+    summary: "A music player that grows out of a small bar.",
+    description:
+      "A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. The idea comes from the player in Apple Music.",
+    file: "registry/nowplaying/nowplaying.tsx",
+    importFrom: "@/components/nowplaying",
+    demo: "/demos/nowplaying/",
+    added: "2026-12-25",
+    tags: ["music","player","sheet","touch"],
+    usage: `import { NowPlaying } from "@/components/nowplaying";
+
+const art = (color: string) => <div style={{ background: color }} />;
+
+export function Example() {
+  return (
+    <NowPlaying
+      tracks={[
+        { id: "1", title: "Low Tide", artist: "Harbour Four", art: art("#f6b73c"), color: "#7a2c12", seconds: 214, src: "/music/low-tide.mp3" },
+        { id: "2", title: "Late Bus", artist: "The Lamps", art: art("#6b4fd8"), color: "#33285f", seconds: 187, src: "/music/late-bus.mp3" },
+      ]}
+    >
+      <h1>Your page</h1>
+    </NowPlaying>
+  );
+}`,
+    notes: [
+      "Give a track a src and it plays that file. Without one only the clock runs, as in this demo.",
+      "seconds has to be the length of the song.",
+      "Choose a dark color for each track, because the words are white.",
+      "The idea comes from the player in Apple Music. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "tracks", type: "Track[]", default: "-", description: "The songs, in order. Each has id, title, artist, art, color, seconds, src (optional)." },
+      { name: "children", type: "ReactNode", default: "-", description: "The page behind the player." },
+      { name: "height", type: "number", default: "640", description: "Height in pixels." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Starts with the big player open." },
+      { name: "onTrack", type: "(id: string) => void", default: "-", description: "Called with the id when the song changes." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the words on the page behind." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the page behind." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<NowPlaying tracks={tracks}>{page}</NowPlaying>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<NowPlaying tracks={tracks} ink="#f4f4f5" paper="#121214">{page}</NowPlaying>` },
+      { id: "open", title: "Opened", description: "Starts with the big player.", code: `<NowPlaying tracks={tracks} defaultOpen>{page}</NowPlaying>` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<NowPlaying tracks={tracks} ink="#1d1a14" paper="#f4ecdc">{page}</NowPlaying>` },
+    ],
+    howItWorks: [
+      { title: "One number", body: "Everything hangs on one value from 0 to 1: the size of the sheet, the place of the cover, the page behind. A finger can hold it anywhere." },
+      { title: "The cover", body: "It is one element all the time, so it travels from the bar to the middle instead of fading." },
+      { title: "Paused", body: "The cover gets a little smaller while nothing plays." },
+    ],
+    internals:
+      "It measures its own width and lays itself out for it. One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it follow the page?", a: "No, it sits in its own box. Make that box as tall as the window for a whole app." },
+      { q: "What does the back button do?", a: "After three seconds it starts the song again, before that it goes to the one before." },
+    ],
+  },
+  {
+    slug: "coverflow",
+    title: "CoverFlow",
+    category: "Interface",
+    summary: "Covers to flick through, with a reflection.",
+    description:
+      "Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. The idea comes from Cover Flow in iTunes.",
+    file: "registry/coverflow/coverflow.tsx",
+    importFrom: "@/components/coverflow",
+    demo: "/demos/coverflow/",
+    added: "2026-12-25",
+    tags: ["gallery","3d","carousel","touch"],
+    usage: `import { useState } from "react";
+import { CoverFlow } from "@/components/coverflow";
+
+const COLORS = ["#f6b73c", "#1f3bff", "#0b7a50", "#e8431a", "#6b4fd8"];
+
+export function Example() {
+  const [at, setAt] = useState(2);
+  return (
+    <CoverFlow
+      items={COLORS.map((c, i) => ({ id: c, title: \`Record \${i + 1}\`, cover: <div style={{ background: c }} /> }))}
+      value={at}
+      onChange={setAt}
+    />
+  );
+}`,
+    notes: [
+      "A cover is any React content that fills a square. It is drawn twice, the second time as its reflection.",
+      "Up to fifteen covers are in the page at once, however many you have.",
+      "The idea comes from Cover Flow in iTunes. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "Cover[]", default: "-", description: "The covers, from left to right. Each has id, title, note (optional), cover." },
+      { name: "value", type: "number", default: "-", description: "Index of the one in front." },
+      { name: "onChange", type: "(i: number) => void", default: "-", description: "Called with the new value." },
+      { name: "onOpen", type: "(id: string) => void", default: "-", description: "Called when the one in front is pressed." },
+      { name: "label", type: "string", default: "\"Covers\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<CoverFlow items={items} value={at} onChange={setAt} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<CoverFlow items={items} value={at} onChange={setAt} ink="#f4f4f5" paper="#121214" />` },
+      { id: "few", title: "Only three", description: "It also works with a short row.", code: `<CoverFlow items={items.slice(0, 3)} value={at} onChange={setAt} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<CoverFlow items={items} value={at} onChange={setAt} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "One position", body: "A single number says where you are. Every cover works out its own angle and depth from its distance to it." },
+      { title: "Flicking", body: "The speed of your hand decides which cover it will stop at, so it always ends facing one." },
+      { title: "Reflection", body: "A mirrored copy that fades out with a mask." },
+    ],
+    internals:
+      "It measures its own width and lays itself out for it. One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it stop the page from scrolling?", a: "No. It only listens to sideways scrolling and dragging." },
+      { q: "Can I open the one in front?", a: "Yes. Press it, or Enter, and onOpen gets its id." },
+    ],
+  },
+  {
+    slug: "ride",
+    title: "Ride",
+    category: "Interface",
+    summary: "A small map that follows a car to your door.",
+    description:
+      "The way of a car or a parcel to you, on a small map that follows it, with the minutes that are left. The idea comes from the live trip in Uber.",
+    file: "registry/ride/ride.tsx",
+    importFrom: "@/components/ride",
+    demo: "/demos/ride/",
+    added: "2026-12-25",
+    tags: ["map","delivery","progress","travel"],
+    usage: `import { Ride } from "@/components/ride";
+
+export function Example() {
+  return (
+    <Ride
+      route={[[70, 350], [70, 270], [190, 270], [190, 170], [330, 170], [330, 90]]}
+      streets={["M-100 270H700", "M-100 170H700", "M70-100V520", "M190-100V520", "M330-100V520"]}
+      areas={[{ path: "M200 180h120v80H200z", color: "#cfe6c4" }]}
+      progress={0.4}
+      minutes={12}
+      stops={[
+        { at: 0, text: "Mila has your parcel" },
+        { at: 0.6, text: "Mila is on your street soon" },
+      ]}
+      driver={{ name: "Mila", note: "White van", plate: "284 TKR" }}
+    />
+  );
+}`,
+    notes: [
+      "The map is a drawing: streets are SVG paths on a field of 600 by 420. It does not load real maps.",
+      "You say how far it is. Every new progress is driven to smoothly.",
+      "The idea comes from the live trip in Uber. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "route", type: "[number, number][]", default: "-", description: "Corners of the way, on a map of 600 by 420." },
+      { name: "streets", type: "string[]", default: "-", description: "Streets, as SVG paths." },
+      { name: "areas", type: "{ path: string; color: string }[]", default: "[]", description: "Parks, water and houses." },
+      { name: "progress", type: "number", default: "-", description: "How far it is, from 0 to 1. It drives there smoothly." },
+      { name: "minutes", type: "number", default: "-", description: "Minutes for the whole way." },
+      { name: "stops", type: "RideStop[]", default: "-", description: "What is said from each point on. Each has at, text." },
+      { name: "doneText", type: "string", default: "\"It is here\"", description: "Said at the end." },
+      { name: "driver", type: "{ name: string; note: string; plate?: string; photo?: ReactNode }", default: "-", description: "Who brings it, with name, note, and optionally plate and photo." },
+      { name: "actions", type: "ReactNode", default: "-", description: "Buttons beside the driver." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the way that is left and of the bar." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Ride {...trip} progress={progress} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Ride {...trip} progress={progress} ink="#f4f4f5" paper="#121214" accent="#5b74ff" />` },
+      { id: "near", title: "Almost there", description: "The map has come closer.", code: `<Ride {...trip} progress={0.72} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Ride {...trip} progress={progress} ink="#1d1a14" paper="#f4ecdc" accent="#c2350c" />` },
+    ],
+    howItWorks: [
+      { title: "Driving", body: "The car looks a little ahead and a little behind on the way, which makes it cut and turn at corners." },
+      { title: "The camera", body: "It follows the car, leans towards the end and comes closer on the way." },
+      { title: "Minutes", body: "They are worked out from progress and the minutes for the whole way." },
+    ],
+    internals:
+      "It measures its own width and lays itself out for it. One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I use real coordinates?", a: "Yes, if you turn them into places on the 600 by 420 field first." },
+      { q: "How often should I send progress?", a: "Every second or few seconds is enough." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

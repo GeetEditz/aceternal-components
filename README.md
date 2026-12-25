@@ -159,6 +159,16 @@ Free and open source under MIT. Published one at a time.
 | [**TokenNet**](https://components.aceternal.in/components/tokennet/) | Several people or agents who wait for each other. A step starts only when everything it needs is there, and some wait for you. | `npx shadcn@latest add https://components.aceternal.in/r/tokennet.json` |
 | [**CoCursors**](https://components.aceternal.in/components/cocursors/) | Several assistants writing in one text, each with its own pointer. What they change stays a suggestion until you keep it. | `npx shadcn@latest add https://components.aceternal.in/r/cocursors.json` |
 | [**Rerank**](https://components.aceternal.in/components/rerank/) | What a search found, and the same list after a closer look. Rows change places and a line shows what is used. | `npx shadcn@latest add https://components.aceternal.in/r/rerank.json` |
+| [**Wheel**](https://components.aceternal.in/components/wheel/) | Picks a time, or anything else, on wheels that spin, slow down and click into place. | `npx shadcn@latest add https://components.aceternal.in/r/wheel.json` |
+| [**Departures**](https://components.aceternal.in/components/departures/) | A station board whose letters turn over until they are right. Change the words and only what differs moves. | `npx shadcn@latest add https://components.aceternal.in/r/departures.json` |
+| [**SwipeRow**](https://components.aceternal.in/components/swiperow/) | A list whose rows slide open to show what you can do with them. Pull all the way and it is done. | `npx shadcn@latest add https://components.aceternal.in/r/swiperow.json` |
+| [**SlideConfirm**](https://components.aceternal.in/components/slideconfirm/) | A button you cannot press by accident. Slide it over, it thinks, and it says it is done. | `npx shadcn@latest add https://components.aceternal.in/r/slideconfirm.json` |
+| [**Reactions**](https://components.aceternal.in/components/reactions/) | Hold the button and a row of reactions comes up. They grow under your finger, and the one you let go of jumps into the button. | `npx shadcn@latest add https://components.aceternal.in/r/reactions.json` |
+| [**Stories**](https://components.aceternal.in/components/stories/) | Full pictures one after another, from one person to the next on the sides of a turning cube. Hold to stop time. | `npx shadcn@latest add https://components.aceternal.in/r/stories.json` |
+| [**Controls**](https://components.aceternal.in/components/controls/) | Switches and tall sliders you push with a thumb. Push past the end and they stretch. | `npx shadcn@latest add https://components.aceternal.in/r/controls.json` |
+| [**NowPlaying**](https://components.aceternal.in/components/nowplaying/) | A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. | `npx shadcn@latest add https://components.aceternal.in/r/nowplaying.json` |
+| [**CoverFlow**](https://components.aceternal.in/components/coverflow/) | Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. | `npx shadcn@latest add https://components.aceternal.in/r/coverflow.json` |
+| [**Ride**](https://components.aceternal.in/components/ride/) | The way of a car or a parcel to you, on a small map that follows it, with the minutes that are left. | `npx shadcn@latest add https://components.aceternal.in/r/ride.json` |
 
 ## Using a component
 
@@ -213,6 +223,10 @@ makers is connected to this project.
 ZipFile follows a design by [Matteo](https://x.com/matteodotsui). The components from Metro to Rerank in the table follow ideas from
 [affectUI](https://www.affectui.com). They are independent versions: the code, the look and the examples are our own, and nothing was taken
 from its source.
+
+Wheel, Controls, SwipeRow, SlideConfirm, NowPlaying and CoverFlow follow ideas from Apple, Stories from Instagram, Ride from Uber, Reactions
+from Facebook and LinkedIn, and Departures from the Solari boards in old stations. None of these makers is connected to this project, and the
+code, icons and pictures are our own.
 
 ## License
 

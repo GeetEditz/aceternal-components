@@ -2046,6 +2046,146 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "wheel",
+      "type": "registry:component",
+      "title": "Wheel",
+      "description": "Picks a time, or anything else, on wheels that spin, slow down and click into place.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/wheel/wheel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "departures",
+      "type": "registry:component",
+      "title": "Departures",
+      "description": "A station board whose letters turn over until they are right. Change the words and only what differs moves.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/departures/departures.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "swiperow",
+      "type": "registry:component",
+      "title": "SwipeRow",
+      "description": "A list whose rows slide open to show what you can do with them. Pull all the way and it is done.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/swiperow/swiperow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slideconfirm",
+      "type": "registry:component",
+      "title": "SlideConfirm",
+      "description": "A button you cannot press by accident. Slide it over, it thinks, and it says it is done.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/slideconfirm/slideconfirm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "registry:component",
+      "title": "Reactions",
+      "description": "Hold the button and a row of reactions comes up. They grow under your finger, and the one you let go of jumps into the button.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/reactions/reactions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stories",
+      "type": "registry:component",
+      "title": "Stories",
+      "description": "Full pictures one after another, from one person to the next on the sides of a turning cube. Hold to stop time.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/stories/stories.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "controls",
+      "type": "registry:component",
+      "title": "Controls",
+      "description": "Switches and tall sliders you push with a thumb. Push past the end and they stretch.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/controls/controls.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "nowplaying",
+      "type": "registry:component",
+      "title": "NowPlaying",
+      "description": "A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/nowplaying/nowplaying.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "coverflow",
+      "type": "registry:component",
+      "title": "CoverFlow",
+      "description": "Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/coverflow/coverflow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ride",
+      "type": "registry:component",
+      "title": "Ride",
+      "description": "The way of a car or a parcel to you, on a small map that follows it, with the minutes that are left.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ride/ride.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
