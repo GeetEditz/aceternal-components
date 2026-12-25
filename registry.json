@@ -1150,6 +1150,104 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "searchbar",
+      "type": "registry:component",
+      "title": "Searchbar",
+      "description": "A search with several questions in one bar. One shape slides from field to field, and one panel changes to what each field needs.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/searchbar/searchbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "closer",
+      "type": "registry:component",
+      "title": "Closer",
+      "description": "A product picture with labels beside it. Press one and the camera glides to that part while the label opens into its text.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/closer/closer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "highlights",
+      "type": "registry:component",
+      "title": "Highlights",
+      "description": "A gallery of big cards that plays itself. The dots are the timer, and the current one is a bar that fills up.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/highlights/highlights.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricechart",
+      "type": "registry:component",
+      "title": "PriceChart",
+      "description": "A price and its line. Move along it to read any moment, or press and drag to measure between two.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/pricechart/pricechart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scrubber",
+      "type": "registry:component",
+      "title": "Scrubber",
+      "description": "A video timeline with chapters that swell, a preview picture and a curve of what people replay. Pull up for exact seeking.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/scrubber/scrubber.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lyrics",
+      "type": "registry:component",
+      "title": "Lyrics",
+      "description": "Words that follow a recording. The current line fills word by word, and the lines move up one after another.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lyrics/lyrics.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "previewrow",
+      "type": "registry:component",
+      "title": "PreviewRow",
+      "description": "A row of pictures. Rest on one and it grows over its neighbours, comes to life and shows its details.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/previewrow/previewrow.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

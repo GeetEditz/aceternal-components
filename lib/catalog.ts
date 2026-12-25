@@ -5519,6 +5519,527 @@ export function Hero() {
       { q: "Can I link to other pages?", a: "Yes, every href works. For client-side links in Next.js use onClick with your router." },
     ],
   },
+  {
+    slug: "searchbar",
+    title: "Searchbar",
+    category: "Interface",
+    summary: "One search bar for where, when and who.",
+    description:
+      "A search that asks more than one thing. Press a field and a raised shape slides to it, while a single panel under the bar moves and resizes to show a list, a calendar or whatever that field needs. An answer moves you on to the next field. On narrow screens the fields open in place. The idea comes from the search on airbnb.com.",
+    file: "registry/searchbar/searchbar.tsx",
+    importFrom: "@/components/searchbar",
+    demo: "/demos/searchbar/",
+    added: "2026-12-25",
+    tags: ["search", "form", "booking", "input"],
+    usage: `import { useState } from "react";
+import { Searchbar } from "@/components/searchbar";
+
+const cities = ["Lisbon", "Kyoto", "Oslo"];
+
+export function Search() {
+  const [city, setCity] = useState("");
+  return (
+    <Searchbar
+      onSearch={() => console.log(city)}
+      fields={[
+        {
+          id: "where",
+          label: "Where",
+          placeholder: "Any city",
+          value: city,
+          onClear: () => setCity(""),
+          panel: ({ next }) => cities.map((c) => (
+            <button key={c} type="button" onClick={() => { setCity(c); next(); }}>{c}</button>
+          )),
+        },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "You keep the answers and draw the panels, so any list, calendar or counter works.",
+      "Call next when a field is answered, and close when you are done.",
+      "Leave room for the panel under the bar: a parent with overflow: hidden cuts it off.",
+      "The idea comes from the search on airbnb.com. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "fields", type: "SearchField[]", default: "-", description: "Each has id, label, placeholder and panel, and optionally value, onClear, width (of the panel) and grow (share of the bar)." },
+      { name: "onSearch", type: "() => void", default: "-", description: "Called by the button." },
+      { name: "searchText", type: "string", default: "\"Search\"", description: "Words on the button." },
+      { name: "label", type: "string", default: "\"Search\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of text and controls." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the button." },
+      { name: "accentInk", type: "string", default: "\"#ffffff\"", description: "Colour on the button." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A house for a week", description: "Cities, a calendar and guests.", code: `<Searchbar fields={[where, when, who]} onSearch={search} />` },
+      { id: "dark", title: "Dark", description: "Light on near-black.", code: `<Searchbar ink="#f4f4f5" paper="#232327" fields={[where, when, who]} />` },
+      { id: "two", title: "Two questions", description: "A shorter bar in another colour.", code: `<Searchbar accent="#ff5a2e" accentInk="#111111" searchText="Find a table" fields={[where, who]} />` },
+      { id: "narrow", title: "In a narrow column", description: "The fields open in place, as they do on a phone.", code: `<div style={{ width: 420 }}>
+  <Searchbar fields={[where, when, who]} />
+</div>` },
+    ],
+    howItWorks: [
+      { title: "One shape", body: "The raised shape behind the field you are in is a single element that slides and stretches to the next one." },
+      { title: "One panel", body: "All fields share a panel. It takes the place and the size of the new content while the content changes." },
+      { title: "Moving on", body: "When a field calls next, the following field opens. After the last one the panel closes." },
+      { title: "Narrow", body: "The bar looks at its own width, not the screen. Under 640 pixels every field becomes a row that unfolds." },
+    ],
+    internals:
+      "The size of each panel is measured from its real content, so nothing has to be given in advance. Position is limited to the width of the bar.",
+    accessibility: [
+      "It is a search landmark, and every field is a button with aria-expanded.",
+      "Enter on a field goes into its panel. Escape closes it and returns the focus.",
+      "Pressing outside closes the panel.",
+      "With reduced motion the shape and the panel change at once.",
+    ],
+    faq: [
+      { q: "Does it come with a calendar?", a: "No, the panel is yours. The example has a small one to start from." },
+      { q: "Can I use one field only?", a: "Yes, but a plain search box is simpler for that." },
+    ],
+  },
+  {
+    slug: "closer",
+    title: "Closer",
+    category: "Tactile & product",
+    summary: "Look at a product part by part.",
+    description:
+      "A picture of your product with a list of its parts. Press a part and the picture glides and zooms to it, while the button itself opens into a short text. Next and previous walk through all of them. The picture can answer too, because it is told which part is open. The idea comes from Take a closer look on Apple's product pages.",
+    file: "registry/closer/closer.tsx",
+    importFrom: "@/components/closer",
+    demo: "/demos/closer/",
+    added: "2026-12-25",
+    tags: ["product", "zoom", "features", "gallery"],
+    usage: `import { Closer } from "@/components/closer";
+
+const parts = [
+  { id: "dial", title: "The dial", text: "It clicks once for every station.", view: { x: 0.76, y: 0.49, zoom: 2.7 } },
+  { id: "handle", title: "The handle", text: "It is also the stand.", view: { x: 0.5, y: 0.2, zoom: 1.7 } },
+];
+
+export function Radio() {
+  return (
+    <Closer parts={parts} aspect={4 / 3} label="The radio, part by part">
+      <img src="/radio.png" alt="A small white radio" />
+    </Closer>
+  );
+}`,
+    notes: [
+      "x and y are the point to look at, from 0 to 1 across and down the picture. zoom is how close to go.",
+      "Use a picture that is large enough for the closest view, or an svg, which is always sharp.",
+      "A picture on the same colour as paper looks best, because its edge disappears.",
+      "The idea comes from Take a closer look on Apple's product pages. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "parts", type: "CloserPart[]", default: "-", description: "Each has id, title, text and view with x, y and zoom." },
+      { name: "children", type: "ReactNode | (active) => ReactNode", default: "-", description: "The picture. As a function it gets the id of the open part, or null." },
+      { name: "aspect", type: "number", default: "4 / 3", description: "Width of the picture divided by its height." },
+      { name: "value", type: "string | null", default: "-", description: "The open part, if you control it." },
+      { name: "defaultValue", type: "string | null", default: "null", description: "The part that is open at the start." },
+      { name: "onChange", type: "(id: string | null) => void", default: "-", description: "Called when a part opens or closes." },
+      { name: "height", type: "string", default: "\"min(760px, 100svh)\"", description: "Height of the stage, any CSS length." },
+      { name: "label", type: "string", default: "\"A closer look\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of text and controls." },
+      { name: "paper", type: "string", default: "\"#ececee\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A radio", description: "Five parts, and a drawing that moves with them.", code: `<Closer parts={parts}>
+  {(active) => <Radio on={active} />}
+</Closer>` },
+      { id: "dark", title: "Dark", description: "The same radio on near-black.", code: `<Closer ink="#f4f4f5" paper="#1c1c1f" parts={parts}>
+  {(active) => <Radio on={active} />}
+</Closer>` },
+      { id: "open", title: "Open from the start", description: "It begins at the dial.", code: `<Closer defaultValue="dial" parts={parts}>
+  {(active) => <Radio on={active} />}
+</Closer>` },
+      { id: "yellow", title: "Two parts on yellow", description: "A shorter list in another colour.", code: `<Closer paper="#ffd23f" parts={parts.slice(0, 2)}>
+  {(active) => <Radio on={active} />}
+</Closer>` },
+    ],
+    howItWorks: [
+      { title: "The labels", body: "Every label is a button. When it opens it grows to the size of its text, and the others stay in the list." },
+      { title: "The camera", body: "The picture is moved and scaled as one layer, so that the chosen point comes to rest in the free part of the stage." },
+      { title: "The veil", body: "While a part is open the side with the words becomes calm, so they can always be read." },
+    ],
+    internals:
+      "The place of the picture follows a spring in real time, so pressing the next part halfway bends the movement and does not restart it.",
+    accessibility: [
+      "Every part is a real button, and the arrow keys walk through the parts.",
+      "Closing returns the focus to the label.",
+      "With reduced motion the picture is simply at the new place.",
+    ],
+    faq: [
+      { q: "Can I use a photo?", a: "Yes, any picture works. Give its proportions with aspect." },
+      { q: "Can the picture change with the part?", a: "Yes. Pass a function as children; it gets the id of the open part." },
+    ],
+  },
+  {
+    slug: "highlights",
+    title: "Highlights",
+    category: "Interface",
+    summary: "A gallery that plays itself, with a timer in the dots.",
+    description:
+      "Wide cards for the best things about a product. Once the gallery is in view the controls unfold and it starts: the current dot is a bar that fills up, and then the next card glides in. Swipe, press a dot or pause whenever you like. Each card knows when it is current, so its picture can start to move. The idea comes from the highlights on Apple's product pages.",
+    file: "registry/highlights/highlights.tsx",
+    importFrom: "@/components/highlights",
+    demo: "/demos/highlights/",
+    added: "2026-12-25",
+    tags: ["gallery", "carousel", "product", "autoplay"],
+    usage: `import { Highlights } from "@/components/highlights";
+
+const items = [
+  { id: "battery", label: "Forty hours", content: <img src="/battery.jpg" alt="Forty hours of music" /> },
+  { id: "weight", label: "Light", content: (active: boolean) => <Scale moving={active} /> },
+];
+
+export function Best() {
+  return <Highlights items={items} seconds={6} />;
+}`,
+    notes: [
+      "Content fills the whole card. Give a picture width and height of 100% and object-fit: cover.",
+      "Pass a function as content to start a video or an animation when its card is current.",
+      "Three to six cards work best.",
+      "The idea comes from the highlights on Apple's product pages. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "Highlight[]", default: "-", description: "Each has id, label and content, and optionally seconds." },
+      { name: "autoPlay", type: "boolean", default: "true", description: "Starts by itself once it is in view." },
+      { name: "seconds", type: "number", default: "5", description: "Time for each card that has none of its own." },
+      { name: "height", type: "string", default: "\"min(680px, 78svh)\"", description: "Height of the cards." },
+      { name: "cardWidth", type: "number", default: "1190", description: "Widest a card gets." },
+      { name: "gap", type: "number", default: "20", description: "Space between cards." },
+      { name: "radius", type: "number", default: "28", description: "Roundness of the corners." },
+      { name: "label", type: "string", default: "\"Highlights\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of text and controls." },
+      { name: "paper", type: "string", default: "\"#ededf0\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Five reasons", description: "Every card starts to move when it arrives.", code: `<Highlights items={items} />` },
+      { id: "dark", title: "Dark", description: "For a page on near-black.", code: `<Highlights ink="#f4f4f5" paper="#232327" items={items} />` },
+      { id: "small", title: "Small cards", description: "Several next to each other.", code: `<Highlights cardWidth={560} height="380px" gap={12} radius={18} items={items} />` },
+      { id: "still", title: "It waits for you", description: "Nothing plays until somebody presses play.", code: `<Highlights autoPlay={false} items={items} />` },
+    ],
+    howItWorks: [
+      { title: "The timer", body: "Only the current dot is wide. It fills while the card is shown, and it waits while a finger holds the row or the gallery is out of view." },
+      { title: "The glide", body: "Dots and the timer move the row with one long, even movement. A swipe is ordinary scrolling." },
+      { title: "The end", body: "After the last card it stops, and the button offers to play it again." },
+    ],
+    internals:
+      "The row is a normal scrolling list with snap points, which are switched off only while it glides by itself. The timer counts real time and is painted with a transform.",
+    accessibility: [
+      "Autoplay can be paused at any time, and does not start with reduced motion.",
+      "The arrow keys move the row, and every dot is a button with the name of its card.",
+      "The current card is marked with aria-current.",
+    ],
+    faq: [
+      { q: "Can I put a video in a card?", a: "Yes. Use content as a function and play the video when it gets true." },
+      { q: "Does it go round?", a: "No. It stops at the last card, so people know they have seen everything." },
+    ],
+  },
+  {
+    slug: "pricechart",
+    title: "PriceChart",
+    category: "Interface",
+    summary: "A price chart you can read and measure by hand.",
+    description:
+      "A big figure and one clean line. Move along the line and the digits roll to the price of that moment; press and drag, or use two fingers, and it tells you what happened in between. The colour turns with the result. Choose another period and the line you see bends into the new one. The idea comes from the stock pages of Robinhood.",
+    file: "registry/pricechart/pricechart.tsx",
+    importFrom: "@/components/pricechart",
+    demo: "/demos/pricechart/",
+    added: "2026-12-25",
+    tags: ["chart", "price", "data", "finance"],
+    usage: `import { PriceChart } from "@/components/pricechart";
+
+const ranges = [
+  { id: "w", label: "1W", name: "past week", points: [
+    { label: "Monday", value: 171.4 },
+    { label: "Tuesday", value: 173.9 },
+    { label: "Wednesday", value: 172.2 },
+    { label: "Thursday", value: 178.6 },
+  ] },
+];
+
+const euro = (value: number) => "€" + value.toFixed(2);
+
+export function Stock() {
+  return <PriceChart title="Halden Rail" ranges={ranges} format={euro} />;
+}`,
+    notes: [
+      "Points stand at equal distances. Leave out nights and weekends, or fill them in, before you pass them.",
+      "label is what people read above the line, so write the date the way you want it shown.",
+      "It works for anything with one number over time: visitors, weight, energy.",
+      "The idea comes from the chart on Robinhood's stock pages. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "ranges", type: "ChartRange[]", default: "-", description: "Each has id, label (on the button), name (in full) and points with label and value. At least two points." },
+      { name: "defaultRange", type: "string", default: "first range", description: "The period at the start." },
+      { name: "onRangeChange", type: "(id: string) => void", default: "-", description: "Called when somebody chooses a period." },
+      { name: "title", type: "ReactNode", default: "-", description: "What the figure is about." },
+      { name: "format", type: "(value: number) => string", default: "two decimals", description: "Writes a value." },
+      { name: "height", type: "number", default: "260", description: "Height of the line in pixels." },
+      { name: "up", type: "string", default: "\"#00875a\"", description: "Colour when it went up." },
+      { name: "down", type: "string", default: "\"#e0361f\"", description: "Colour when it went down." },
+      { name: "label", type: "string", default: "\"Price chart\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of text and controls." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A share", description: "Five periods, from a day to five years.", code: `<PriceChart title="Halden Rail" ranges={ranges} format={euro} />` },
+      { id: "dark", title: "Dark", description: "With lighter colours for up and down.", code: `<PriceChart ink="#f4f4f5" paper="#0c0c0e" up="#35d07f" down="#ff6a55" title="Halden Rail" ranges={ranges} format={euro} />` },
+      { id: "visitors", title: "Not a price", description: "Visitors per day, in blue and orange.", code: `<PriceChart title="Visitors a day" up="#1f3bff" down="#d9480f" ranges={visits} format={whole} />` },
+      { id: "small", title: "Small", description: "A low line for a dashboard.", code: `<PriceChart height={120} title="Halden Rail" ranges={ranges.slice(0, 3)} format={euro} />` },
+    ],
+    howItWorks: [
+      { title: "The figure", body: "Every digit is a reel from 0 to 9 that turns to its number. Digits are counted from the right, so the cents stay the cents." },
+      { title: "Reading", body: "The line after your hand fades, and the change is counted from the start of the period." },
+      { title: "Measuring", body: "With two moments the part between them is filled, and the change is counted from the first to the second." },
+      { title: "A new period", body: "The old line bends into the new one, from left to right." },
+    ],
+    internals:
+      "All lines are read as heights at 240 places while they change, so two periods with a different number of points still fit together. Once the change is over the real points are drawn.",
+    accessibility: [
+      "The line is a slider: the arrow keys move through the points, and with Shift they measure.",
+      "Screen readers hear the date, the value and the change in one sentence.",
+      "Up and down also show as a plus and a minus, not only as a colour.",
+      "With reduced motion the line and the digits change at once.",
+    ],
+    faq: [
+      { q: "Can it follow live prices?", a: "Yes. Pass new points, and the line bends to them." },
+      { q: "How many points can it draw?", a: "A few hundred in each period are comfortable. More than there are pixels adds nothing." },
+    ],
+  },
+  {
+    slug: "scrubber",
+    title: "Scrubber",
+    category: "Interface",
+    summary: "A video timeline that unrolls into a film strip.",
+    description:
+      "The bar under a video. Chapters swell under the pointer, a small picture shows what is there, and a curve shows which parts people watch again. While dragging, pull up: the picture unrolls into a film strip that moves slowly under a fixed line, so you find the exact moment. It works with any player. The idea comes from the player on YouTube.",
+    file: "registry/scrubber/scrubber.tsx",
+    importFrom: "@/components/scrubber",
+    demo: "/demos/scrubber/",
+    added: "2026-12-25",
+    tags: ["video", "player", "slider", "timeline"],
+    usage: `import { useRef, useState } from "react";
+import { Scrubber } from "@/components/scrubber";
+
+const chapters = [{ at: 0, title: "Intro" }, { at: 42, title: "The build" }, { at: 130, title: "Result" }];
+
+export function Player() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [time, setTime] = useState(0);
+  const [length, setLength] = useState(180);
+  return (
+    <div style={{ background: "#0c0c0e" }}>
+      <video ref={video} src="/film.mp4" onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)} onLoadedMetadata={(e) => setLength(e.currentTarget.duration)} />
+      <Scrubber
+        duration={length}
+        value={time}
+        chapters={chapters}
+        preview={(s) => <img src={"/frames/" + Math.floor(s / 5) + ".jpg"} alt="" />}
+        onChange={(s) => { setTime(s); video.current!.currentTime = s; }}
+      />
+    </div>
+  );
+}`,
+    notes: [
+      "It is only the bar. Put it under or over your own video and add your own play button.",
+      "preview gets a second and returns a picture. One small image for every five seconds is enough.",
+      "Without preview there is no film strip, and it is a bar with times.",
+      "Leave about 170 pixels above it for the picture: a parent with overflow: hidden may cut it off.",
+      "The idea comes from the player on YouTube. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "duration", type: "number", default: "-", description: "Length in seconds." },
+      { name: "value", type: "number", default: "-", description: "Where the video is, in seconds." },
+      { name: "onChange", type: "(seconds: number, final: boolean) => void", default: "-", description: "Called while dragging too. final is true on release." },
+      { name: "chapters", type: "Chapter[]", default: "[]", description: "Each has at (a second) and title. The first starts at 0." },
+      { name: "loaded", type: "number", default: "0", description: "How much is loaded, in seconds." },
+      { name: "replayed", type: "number[]", default: "-", description: "How often each part is watched again, from 0 to 1. Any amount of numbers." },
+      { name: "preview", type: "(seconds: number) => ReactNode", default: "-", description: "The picture at a moment." },
+      { name: "frame", type: "[number, number]", default: "[208, 117]", description: "Width and height of a preview." },
+      { name: "step", type: "number", default: "duration / 90", description: "Seconds from one picture to the next in the film strip." },
+      { name: "label", type: "string", default: "\"Seek\"", description: "Name for screen readers." },
+      { name: "accent", type: "string", default: "\"#ff3b1f\"", description: "Colour of the played part." },
+      { name: "ink", type: "string", default: "\"#ffffff\"", description: "Colour of the bar and the words." },
+      { name: "paper", type: "string", default: "\"#0c0c0e\"", description: "Behind the words above the bar." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A day at the house", description: "Chapters, previews and the curve.", code: `<Scrubber duration={96} value={time} chapters={chapters} replayed={curve} preview={frame} onChange={seek} />` },
+      { id: "blue", title: "Without the curve", description: "Another accent and a finer film strip.", code: `<Scrubber accent="#4d7dff" step={0.75} duration={96} value={time} chapters={chapters} preview={frame} onChange={seek} />` },
+      { id: "light", title: "For a podcast", description: "On white, with chapters and no pictures.", code: `<Scrubber ink="#0c0c0e" paper="#ffffff" accent="#0c0c0e" duration={2460} value={time} chapters={chapters} onChange={seek} />` },
+      { id: "plain", title: "Only a bar", description: "No chapters. A curve on a colour.", code: `<Scrubber accent="#111111" ink="#111111" paper="#ffd23f" duration={184} value={time} replayed={curve} onChange={seek} />` },
+    ],
+    howItWorks: [
+      { title: "Looking", body: "Moving over the bar shows the picture, the time and the chapter. The video stays where it is." },
+      { title: "Dragging", body: "The video follows. The start of a chapter holds on to your hand a little." },
+      { title: "Pulling up", body: "The picture opens to both sides into a film strip. Now moving by one picture is a second or two, not a whole chapter." },
+      { title: "Letting go", body: "The strip closes and the video stays at the exact moment." },
+    ],
+    internals:
+      "Previews are drawn only while they can be seen: one at rest, and as many as fit in the strip. The strip opens with a clip path, so no picture is ever stretched.",
+    accessibility: [
+      "It is a slider that says the time and the chapter.",
+      "The arrow keys move five seconds, with Shift one second. Page Up and Page Down go from chapter to chapter.",
+      "The touch area is 44 pixels high.",
+      "With reduced motion everything opens at once.",
+    ],
+    faq: [
+      { q: "Where do the previews come from?", a: "From you: make small images of the video with a tool such as ffmpeg, and return the right one for each second." },
+      { q: "Does it work for sound?", a: "Yes. Leave out preview." },
+    ],
+  },
+  {
+    slug: "lyrics",
+    title: "Lyrics",
+    category: "Light & sound",
+    summary: "Words that light up as they are sung.",
+    description:
+      "Big lines of text that follow a song, a talk or a podcast. The current line fills word by word, and when it ends the others move up one after another, each on its own spring. Press any line to go there, or scroll ahead: the words wait for you and come back by themselves. The idea comes from the lyrics in Apple Music.",
+    file: "registry/lyrics/lyrics.tsx",
+    importFrom: "@/components/lyrics",
+    demo: "/demos/lyrics/",
+    added: "2026-12-25",
+    tags: ["audio", "lyrics", "transcript", "text"],
+    usage: `import { Lyrics } from "@/components/lyrics";
+
+const lines = [
+  { at: 0, text: "" },
+  { at: 3, text: "The last train hums beneath the town" },
+  { at: 6, text: "and every window is a film" },
+  { at: 9, end: 12, text: "You said you would wait", side: "end" },
+];
+
+export function Song() {
+  return <Lyrics src="/song.mp3" lines={lines} />;
+}`,
+    notes: [
+      "at is the second a line starts. Most tools for subtitles give you this.",
+      "Without words, the time of a line is spread over its words by their length. For a perfect fit give the second of each word.",
+      "A line with an empty text is a pause: three dots that count down.",
+      "Use only words you have the right to show.",
+      "The idea comes from the lyrics in Apple Music. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "lines", type: "LyricLine[]", default: "-", description: "Each has at and text, and optionally end, words (a second for each word) and side for a second voice." },
+      { name: "src", type: "string", default: "-", description: "The recording. Without one it runs on its own clock." },
+      { name: "duration", type: "number", default: "end of the last line", description: "Length in seconds." },
+      { name: "onTime", type: "(seconds: number) => void", default: "-", description: "Called while it plays." },
+      { name: "height", type: "string", default: "\"min(640px, 82svh)\"", description: "Height of the whole component." },
+      { name: "size", type: "string", default: "\"clamp(28px, 4.6vw, 52px)\"", description: "Size of the words." },
+      { name: "blur", type: "boolean", default: "true", description: "Lines further away are a little out of focus." },
+      { name: "label", type: "string", default: "\"Lyrics\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#ffffff\"", description: "Colour of text and controls." },
+      { name: "paper", type: "string", default: "\"#1f3bff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A song", description: "Two voices, with sound.", code: `<Lyrics src={song} lines={lines} ink="#f1ffd2" paper="#0a4a36" />` },
+      { id: "red", title: "Large", description: "Bigger words on red.", code: `<Lyrics src={song} lines={lines} size="clamp(34px, 7vw, 84px)" ink="#ffffff" paper="#c92a14" />` },
+      { id: "talk", title: "A talk", description: "Smaller, on white, without blur or sound.", code: `<Lyrics lines={talk} blur={false} size="clamp(22px, 2.6vw, 32px)" ink="#0c0c0e" paper="#ffffff" />` },
+      { id: "night", title: "Night", description: "Yellow on near-black.", code: `<Lyrics src={song} lines={lines} ink="#ffd23f" paper="#0c0c0e" />` },
+    ],
+    howItWorks: [
+      { title: "The fill", body: "Every word has a start and an end. While it is sung, colour runs through it and it rises a little." },
+      { title: "The step up", body: "When a new line starts, the lines move one after another from the top, so the words flow and do not jump." },
+      { title: "Reading ahead", body: "As soon as you scroll, all lines become sharp and stay where you put them. Three seconds later they return to the song." },
+    ],
+    internals:
+      "The list really scrolls. On each new line it is set to its new place at once, every line is shifted back to where it was, and then a spring for each line takes the shift away. That way touch, keyboard and wheel keep working as usual.",
+    accessibility: [
+      "Every line is a button with its full text, and the current one is marked with aria-current.",
+      "Nothing plays before somebody presses play.",
+      "With reduced motion the lines change place at once, without blur.",
+    ],
+    faq: [
+      { q: "Can I use my own player?", a: "It brings its own play button and audio element. onTime tells you where it is." },
+      { q: "Does it work for podcasts?", a: "Yes. Any text with times works, and side shows who is speaking." },
+    ],
+  },
+  {
+    slug: "previewrow",
+    title: "PreviewRow",
+    category: "Interface",
+    summary: "A row of titles that open under your hand.",
+    description:
+      "A row for films, courses or projects. Rest on a picture and it grows over its neighbours, starts to move and unfolds its details, without pushing anything away. Go along the row and the next ones open at once. On a touch screen you tap. The idea comes from the rows of titles on Netflix.",
+    file: "registry/previewrow/previewrow.tsx",
+    importFrom: "@/components/previewrow",
+    demo: "/demos/previewrow/",
+    added: "2026-12-25",
+    tags: ["gallery", "row", "video", "hover"],
+    usage: `import { PreviewRow } from "@/components/previewrow";
+
+const items = [
+  {
+    id: "tide",
+    title: "Tide tables",
+    href: "/films/tide",
+    picture: (open: boolean) => open ? <video src="/tide.mp4" autoPlay muted loop playsInline /> : <img src="/tide.jpg" alt="" />,
+    details: <p style={{ padding: 18 }}>A harbour master writes down the sea.</p>,
+  },
+];
+
+export function Films() {
+  return <PreviewRow label="Short films" items={items} />;
+}`,
+    notes: [
+      "Give the picture as a function to start a video or an animation when it opens.",
+      "Leave room under the row for the details, and do not cut it off with overflow: hidden.",
+      "The title is read by screen readers. Show it in the picture or in the details as well.",
+      "The idea comes from the rows of titles on Netflix. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "PreviewItem[]", default: "-", description: "Each has id, title, picture (a node, or a function that gets open) and details, and optionally href." },
+      { name: "delay", type: "number", default: "320", description: "Milliseconds of rest before the first one opens." },
+      { name: "grow", type: "number", default: "1.42", description: "How much an open card grows." },
+      { name: "cardWidth", type: "number", default: "288", description: "Width of a card. At most 64% of the screen." },
+      { name: "ratio", type: "number", default: "16 / 9", description: "Width of a picture divided by its height." },
+      { name: "gap", type: "number", default: "10", description: "Space between cards." },
+      { name: "radius", type: "number", default: "10", description: "Roundness of the corners." },
+      { name: "side", type: "string", default: "\"24px\"", description: "Room to the sides of the row, any CSS length." },
+      { name: "label", type: "string", default: "\"Titles\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#ffffff\"", description: "Colour of text and controls." },
+      { name: "paper", type: "string", default: "\"#1b1b1f\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Short documentaries", description: "Eight posters that start to move.", code: `<PreviewRow label="Short documentaries" items={films} />` },
+      { id: "light", title: "Light", description: "On white.", code: `<PreviewRow ink="#111113" paper="#ffffff" items={films} />` },
+      { id: "large", title: "Large cards", description: "Bigger pictures that grow less.", code: `<PreviewRow cardWidth={400} grow={1.22} radius={18} gap={16} items={films} />` },
+      { id: "tight", title: "Close together", description: "Square corners, and it opens without waiting.", code: `<PreviewRow cardWidth={220} grow={1.7} gap={3} radius={0} delay={60} items={films} />` },
+    ],
+    howItWorks: [
+      { title: "Waiting", body: "Nothing opens while you only pass over the row. After a short rest the card grows from its middle, and at the ends of the row it stays on the screen." },
+      { title: "Growing", body: "The open card lies on top of the row, so the others do not move. Its details unfold from under the picture." },
+      { title: "Going on", body: "For a moment after one has closed, the next one opens without the wait." },
+    ],
+    internals:
+      "The open card is drawn at its full size and only made smaller to begin with, so pictures and words are always sharp. It is a layer over the row, because a scrolling row would cut it off.",
+    accessibility: [
+      "Every card is a button. Enter opens it and goes inside, Escape closes it and returns.",
+      "Focus alone does not open anything.",
+      "On touch screens one tap opens and a tap outside closes.",
+      "With reduced motion it opens at once.",
+    ],
+    faq: [
+      { q: "How do I play a trailer?", a: "Give picture as a function and return a muted video when open is true." },
+      { q: "Can I have several rows?", a: "Yes, put one under the other. An open card lies over the next row if its parent allows it." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

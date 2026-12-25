@@ -95,6 +95,13 @@ Free and open source under MIT. Published one at a time.
 | [**Crossing**](https://components.aceternal.in/components/crossing/) | A story told by a crossword made from your own words: scrolling travels along them, turning at every shared letter. | `npx shadcn@latest add https://components.aceternal.in/r/crossing.json` |
 | [**Sentence**](https://components.aceternal.in/components/sentence/) | A form that is one large sentence: pull a coloured word up or down and it rolls to the next choice. | `npx shadcn@latest add https://components.aceternal.in/r/sentence.json` |
 | [**Dock**](https://components.aceternal.in/components/dock/) | Icons stand around a picture, and scrolling drops them one after another into a dock at the bottom of the screen. | `npx shadcn@latest add https://components.aceternal.in/r/dock.json` |
+| [**Searchbar**](https://components.aceternal.in/components/searchbar/) | A search with several questions in one bar. One shape slides from field to field, and one panel changes to what each field needs. | `npx shadcn@latest add https://components.aceternal.in/r/searchbar.json` |
+| [**Closer**](https://components.aceternal.in/components/closer/) | A product picture with labels beside it. Press one and the camera glides to that part while the label opens into its text. | `npx shadcn@latest add https://components.aceternal.in/r/closer.json` |
+| [**Highlights**](https://components.aceternal.in/components/highlights/) | A gallery of big cards that plays itself. The dots are the timer, and the current one is a bar that fills up. | `npx shadcn@latest add https://components.aceternal.in/r/highlights.json` |
+| [**PriceChart**](https://components.aceternal.in/components/pricechart/) | A price and its line. Move along it to read any moment, or press and drag to measure between two. | `npx shadcn@latest add https://components.aceternal.in/r/pricechart.json` |
+| [**Scrubber**](https://components.aceternal.in/components/scrubber/) | A video timeline with chapters that swell, a preview picture and a curve of what people replay. Pull up for exact seeking. | `npx shadcn@latest add https://components.aceternal.in/r/scrubber.json` |
+| [**Lyrics**](https://components.aceternal.in/components/lyrics/) | Words that follow a recording. The current line fills word by word, and the lines move up one after another. | `npx shadcn@latest add https://components.aceternal.in/r/lyrics.json` |
+| [**PreviewRow**](https://components.aceternal.in/components/previewrow/) | A row of pictures. Rest on one and it grows over its neighbours, comes to life and shows its details. | `npx shadcn@latest add https://components.aceternal.in/r/previewrow.json` |
 
 ## Using a component
 
@@ -135,6 +142,11 @@ Installation uses the [shadcn CLI](https://ui.shadcn.com/docs/cli) and its [regi
 from [shadcn/ui](https://ui.shadcn.com) (MIT). This project is independent and not affiliated with shadcn/ui.
 
 The idea for Dock comes from the opening of [adityajaiswal.com](https://www.adityajaiswal.com/).
+
+Searchbar follows the search on [Airbnb](https://www.airbnb.com), Closer and Highlights follow Apple's product pages, PriceChart follows
+[Robinhood](https://robinhood.com), Scrubber follows the player on [YouTube](https://www.youtube.com), Lyrics follows Apple Music and
+PreviewRow follows [Netflix](https://www.netflix.com). All are independent versions with their own code and artwork, and none of these
+companies is connected to this project.
 
 ## License
 
