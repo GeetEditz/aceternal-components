@@ -1248,6 +1248,104 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "widgets",
+      "type": "registry:component",
+      "title": "Widgets",
+      "description": "Six small live tiles: clock, weather, calendar, batteries, activity rings and music. Each shows more when its box gets bigger.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/widgets/widgets.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "widgetboard",
+      "type": "registry:component",
+      "title": "WidgetBoard",
+      "description": "A home screen for your page. Hold a tile until all wiggle, carry it anywhere, or pull its corner to resize it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/widgetboard/widgetboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "smartstack",
+      "type": "registry:component",
+      "title": "SmartStack",
+      "description": "Several tiles in the place of one. Swipe and the next slides over while the last sinks back.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/smartstack/smartstack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "versions",
+      "type": "registry:component",
+      "title": "Versions",
+      "description": "The history of a document as windows that go back in depth. Step back and newer ones drop past you; bring one back.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/versions/versions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "photozoom",
+      "type": "registry:component",
+      "title": "PhotoZoom",
+      "description": "A photo library in one grid. Pinch or press, and it goes from a few big photos to years at a glance.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/photozoom/photozoom.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "insert",
+      "type": "registry:component",
+      "title": "Insert",
+      "description": "A list whose plus button can be carried. Drag it in and the lines make room for the new one, exactly where it belongs.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/insert/insert.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "keyboard",
+      "type": "registry:component",
+      "title": "Keyboard",
+      "description": "The shortcuts of your app on a keyboard that listens. Hold a modifier and every key that does something lights up.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/keyboard/keyboard.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

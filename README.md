@@ -102,6 +102,13 @@ Free and open source under MIT. Published one at a time.
 | [**Scrubber**](https://components.aceternal.in/components/scrubber/) | A video timeline with chapters that swell, a preview picture and a curve of what people replay. Pull up for exact seeking. | `npx shadcn@latest add https://components.aceternal.in/r/scrubber.json` |
 | [**Lyrics**](https://components.aceternal.in/components/lyrics/) | Words that follow a recording. The current line fills word by word, and the lines move up one after another. | `npx shadcn@latest add https://components.aceternal.in/r/lyrics.json` |
 | [**PreviewRow**](https://components.aceternal.in/components/previewrow/) | A row of pictures. Rest on one and it grows over its neighbours, comes to life and shows its details. | `npx shadcn@latest add https://components.aceternal.in/r/previewrow.json` |
+| [**Widgets**](https://components.aceternal.in/components/widgets/) | Six small live tiles: clock, weather, calendar, batteries, activity rings and music. Each shows more when its box gets bigger. | `npx shadcn@latest add https://components.aceternal.in/r/widgets.json` |
+| [**WidgetBoard**](https://components.aceternal.in/components/widgetboard/) | A home screen for your page. Hold a tile until all wiggle, carry it anywhere, or pull its corner to resize it. | `npx shadcn@latest add https://components.aceternal.in/r/widgetboard.json` |
+| [**SmartStack**](https://components.aceternal.in/components/smartstack/) | Several tiles in the place of one. Swipe and the next slides over while the last sinks back. | `npx shadcn@latest add https://components.aceternal.in/r/smartstack.json` |
+| [**Versions**](https://components.aceternal.in/components/versions/) | The history of a document as windows that go back in depth. Step back and newer ones drop past you; bring one back. | `npx shadcn@latest add https://components.aceternal.in/r/versions.json` |
+| [**PhotoZoom**](https://components.aceternal.in/components/photozoom/) | A photo library in one grid. Pinch or press, and it goes from a few big photos to years at a glance. | `npx shadcn@latest add https://components.aceternal.in/r/photozoom.json` |
+| [**Insert**](https://components.aceternal.in/components/insert/) | A list whose plus button can be carried. Drag it in and the lines make room for the new one, exactly where it belongs. | `npx shadcn@latest add https://components.aceternal.in/r/insert.json` |
+| [**Keyboard**](https://components.aceternal.in/components/keyboard/) | The shortcuts of your app on a keyboard that listens. Hold a modifier and every key that does something lights up. | `npx shadcn@latest add https://components.aceternal.in/r/keyboard.json` |
 
 ## Using a component
 
@@ -147,6 +154,11 @@ Searchbar follows the search on [Airbnb](https://www.airbnb.com), Closer and Hig
 [Robinhood](https://robinhood.com), Scrubber follows the player on [YouTube](https://www.youtube.com), Lyrics follows Apple Music and
 PreviewRow follows [Netflix](https://www.netflix.com). All are independent versions with their own code and artwork, and none of these
 companies is connected to this project.
+
+Widgets, WidgetBoard and SmartStack follow the iPhone's home screen, Versions follows Time Machine, PhotoZoom follows Apple Photos, Insert
+follows the Magic Plus button in [Things](https://culturedcode.com/things/), and Keyboard started with the one on
+[Raycast's website](https://www.raycast.com). These too are independent versions with their own code and artwork, and none of their
+makers is connected to this project.
 
 ## License
 

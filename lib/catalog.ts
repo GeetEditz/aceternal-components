@@ -6040,6 +6040,499 @@ export function Films() {
       { q: "Can I have several rows?", a: "Yes, put one under the other. An open card lies over the next row if its parent allows it." },
     ],
   },
+  {
+    slug: "widgets",
+    title: "Widgets",
+    category: "Interface",
+    summary: "A clock, weather, a calendar and three more live tiles.",
+    description:
+      "Six tiles for a dashboard or a home page, in one file: Clock, Weather, Calendar, Batteries, Rings and Music. Put one in a square and it is small; make the box wide or large and it shows hours, days, numbers or controls. The clock ticks, rings fill when they are first seen and the music card plays. You give them your own data. The idea comes from the widgets on iPhone and Mac.",
+    file: "registry/widgets/widgets.tsx",
+    importFrom: "@/components/widgets",
+    demo: "/demos/widgets/",
+    added: "2026-12-25",
+    tags: ["widgets", "dashboard", "clock", "weather"],
+    usage: `import { Clock, Rings, Weather } from "@/components/widgets";
+
+const box = { width: 170, height: 170, borderRadius: 30, overflow: "hidden" };
+
+export function Home() {
+  return (
+    <div style={{ display: "flex", gap: 22 }}>
+      <div style={box}><Clock city="Tokyo" timeZone="Asia/Tokyo" /></div>
+      <div style={box}><Weather city="Lisbon" text="Sunny spells" sky="sun" now={24} high={27} low={16} /></div>
+      <div style={box}><Rings rings={[{ label: "Move", value: 540, goal: 620, unit: "kcal", color: "#ff375f" }]} /></div>
+    </div>
+  );
+}`,
+    notes: [
+      "A widget fills its box and takes over its rounded corners. The box needs a width and a height.",
+      "Small is a square, wide is about two to one, large is a square from 230 pixels.",
+      "They do not fetch anything. Weather, batteries, activity and music are your own data.",
+      "Music shows and controls; connect it to your player with onToggle and onSkip.",
+      "The idea comes from the widgets on iPhone and Mac. The code and the drawings are made from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "Clock", type: "city, timeZone, accent", default: "-", description: "Without a time zone it shows the visitor's own time." },
+      { name: "Weather", type: "city, text, sky, now, high, low, hours, days", default: "-", description: "sky is sun, cloud, rain or night. hours and days show when there is room." },
+      { name: "Calendar", type: "date, events, accent", default: "today", description: "Each event has title, time and color." },
+      { name: "Batteries", type: "devices", default: "-", description: "Up to four, each with name, kind (phone, laptop, watch, headphones), level and charging." },
+      { name: "Rings", type: "rings", default: "-", description: "Up to three, each with label, value, goal, unit and color." },
+      { name: "Music", type: "title, artist, cover, length, position, defaultPlaying, onToggle, onSkip, accent", default: "-", description: "length and position are in seconds. cover is a picture or anything else." },
+      { name: "ink", type: "string", default: "by widget", description: "Colour of text and drawings." },
+      { name: "paper", type: "string", default: "by widget", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "All six, small", description: "A square for each.", code: `<Clock city="Lisbon" timeZone="Europe/Lisbon" />
+<Weather city="Lisbon" text="Sunny spells" sky="sun" now={24} high={27} low={16} />
+<Calendar events={events} />
+<Batteries devices={devices} />
+<Rings rings={rings} />
+<Music title="Last train" artist="The Halden Line" cover={<Cover />} length={214} />` },
+      { id: "wide", title: "Wide", description: "The same six with more room.", code: `<div style={{ width: 340, height: 160 }}>
+  <Weather city="Lisbon" text="Sunny spells" sky="sun" now={24} high={27} low={16} hours={hours} />
+</div>` },
+      { id: "large", title: "Large", description: "Weather with days, and the whole month.", code: `<div style={{ width: 360, height: 360 }}>
+  <Weather city="Lisbon" text="Sunny spells" sky="sun" now={24} high={27} low={16} hours={hours} days={days} />
+</div>` },
+      { id: "clocks", title: "World clocks", description: "Four cities, in your own colours.", code: `<Clock city="Tokyo" timeZone="Asia/Tokyo" />
+<Clock city="New York" timeZone="America/New_York" ink="#0c0c0e" paper="#ffd23f" accent="#1f3bff" />` },
+    ],
+    howItWorks: [
+      { title: "One box, three sizes", body: "Every widget looks at its own box with container queries, so it changes while the box is being resized." },
+      { title: "The clock", body: "It counts on the second and its hands never turn back at twelve." },
+      { title: "Weather", body: "Sun, cloud, rain and night are small moving drawings. The bars of the days share one scale, so warm days stand to the right." },
+      { title: "Rings", body: "They fill when they come into view, one after another." },
+    ],
+    internals:
+      "All lengths inside a widget are parts of its height, so a widget of any size has the same proportions. Times are written after the page has loaded, so server and browser never disagree.",
+    accessibility: [
+      "Each widget is a section whose name says what it shows, such as the temperature or the level of each device.",
+      "Buttons of the music card are at least 44 pixels.",
+      "A low battery is also written as a number in the wide size.",
+      "With reduced motion nothing drifts or spins, and rings are simply full.",
+    ],
+    faq: [
+      { q: "Can I install only one?", a: "They come in one file. Use the ones you need; unused ones are left out of your build." },
+      { q: "Where does the weather come from?", a: "From you. Fetch it from any weather service and pass the numbers." },
+    ],
+  },
+  {
+    slug: "widgetboard",
+    title: "WidgetBoard",
+    category: "Interface",
+    summary: "Tiles you can carry and resize, like a home screen.",
+    description:
+      "A board of tiles that people arrange themselves. Hold one and all of them wiggle: carry it and the others make room, pull its corner and it becomes small, wide or large while its content changes with it, or take it away. You get the new order and sizes to save. It fits as many columns as there is room for. The idea comes from the home screen of the iPhone.",
+    file: "registry/widgetboard/widgetboard.tsx",
+    importFrom: "@/components/widgetboard",
+    demo: "/demos/widgetboard/",
+    added: "2026-12-25",
+    tags: ["dashboard", "drag", "resize", "grid"],
+    usage: `import { useState } from "react";
+import { WidgetBoard, type Tile } from "@/components/widgetboard";
+
+const start: Tile[] = [
+  { id: "sales", label: "Sales", size: "wide", content: <div style={{ height: "100%", background: "#1f3bff" }} /> },
+  { id: "team", label: "Team", size: "small", content: <div style={{ height: "100%", background: "#ffd23f" }} /> },
+  { id: "news", label: "News", size: "large", content: <div style={{ height: "100%", background: "#ff5a2e" }} /> },
+];
+
+export function Dashboard() {
+  const [tiles, setTiles] = useState(start);
+  return <WidgetBoard tiles={tiles} onChange={setTiles} />;
+}`,
+    notes: [
+      "Content fills the tile, so give it a height of 100%. The corners are rounded for you.",
+      "Save id and size of each tile in onChange to remember the arrangement.",
+      "While editing, the content does not react to presses.",
+      "The tiles of the Widgets component are made for this board, but anything works.",
+      "The idea comes from the home screen of the iPhone. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "tiles", type: "Tile[]", default: "-", description: "Each has id, label, size (small, wide or large) and content, and optionally sizes, the ones it may have." },
+      { name: "onChange", type: "(tiles: Tile[]) => void", default: "-", description: "Called with the new order, sizes or tiles." },
+      { name: "removable", type: "boolean", default: "true", description: "Shows a button to take a tile away." },
+      { name: "cell", type: "number", default: "170", description: "Side of a small tile at most." },
+      { name: "gap", type: "number", default: "22", description: "Space between tiles." },
+      { name: "radius", type: "number", default: "30", description: "Roundness of the corners." },
+      { name: "label", type: "string", default: "\"Widgets\"", description: "Name for screen readers." },
+      { name: "editText", type: "string", default: "\"Edit\"", description: "Button that starts editing." },
+      { name: "doneText", type: "string", default: "\"Done\"", description: "Button that ends it." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour on the buttons." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of buttons and handles." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A home screen", description: "Live widgets on a wallpaper.", code: `<WidgetBoard tiles={tiles} onChange={setTiles} />` },
+      { id: "work", title: "A work dashboard", description: "Plain tiles with numbers.", code: `<WidgetBoard radius={18} gap={14} tiles={numbers} onChange={setNumbers} />` },
+      { id: "fixed", title: "Nothing to remove", description: "Tiles move, but keep their size.", code: `<WidgetBoard removable={false} tiles={tiles.map((t) => ({ ...t, sizes: [t.size] }))} onChange={setTiles} />` },
+      { id: "small", title: "Small tiles", description: "A tighter board on black.", code: `<WidgetBoard cell={120} gap={16} radius={24} ink="#ffffff" paper="#3a3a40" tiles={tiles} onChange={setTiles} />` },
+    ],
+    howItWorks: [
+      { title: "Holding", body: "A short press does nothing, so buttons in tiles keep working. After a moment the tile comes loose and editing begins." },
+      { title: "Carrying", body: "For every place in the order the board works out where the tile would land, and takes the one closest to your hand." },
+      { title: "Resizing", body: "The tile follows your hand exactly, and the board already makes room for the size it would snap to." },
+      { title: "Packing", body: "Tiles go into the first free place in reading order, so a small one fills a gap." },
+    ],
+    internals:
+      "Places come from a small packing routine and are set as transforms, so moving tiles is smooth. The carried tile is left alone by React until you let go.",
+    accessibility: [
+      "Everything works without holding: press Edit, then use the arrow keys to move a tile, plus and minus to resize and Delete to remove.",
+      "Changes are read out.",
+      "Escape, Done or a press outside ends editing.",
+      "With reduced motion nothing wiggles and tiles change place at once.",
+    ],
+    faq: [
+      { q: "How do I save it?", a: "Keep a list of id and size, for example in localStorage or your database, and build tiles from it." },
+      { q: "Can I add tiles?", a: "Yes. Add one to the list and it takes the next free place." },
+    ],
+  },
+  {
+    slug: "smartstack",
+    title: "SmartStack",
+    category: "Interface",
+    summary: "Several tiles in the place of one.",
+    description:
+      "One tile that holds many. Swipe up or down, use the arrow keys or press a dot: the next tile slides over and the one before sinks back under it. If you like, it turns by itself while nobody touches it. It fits any size and any content. The idea comes from Smart Stack on the iPhone.",
+    file: "registry/smartstack/smartstack.tsx",
+    importFrom: "@/components/smartstack",
+    demo: "/demos/smartstack/",
+    added: "2026-12-25",
+    tags: ["widgets", "stack", "swipe", "dashboard"],
+    usage: `import { SmartStack } from "@/components/smartstack";
+
+const tiles = [
+  { id: "sales", label: "Sales", content: <div style={{ height: "100%", background: "#1f3bff" }} /> },
+  { id: "visits", label: "Visits", content: <div style={{ height: "100%", background: "#ffd23f" }} /> },
+];
+
+export function Corner() {
+  return (
+    <div style={{ width: 170, height: 170 }}>
+      <SmartStack tiles={tiles} seconds={6} />
+    </div>
+  );
+}`,
+    notes: [
+      "It fills its box, so give the box a width and a height.",
+      "The dots stand to the right, outside the box. Leave about 28 pixels there.",
+      "On a touch screen a swipe up or down on the stack turns it and does not scroll the page. Keep it smaller than the screen.",
+      "The idea comes from Smart Stack on the iPhone. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "tiles", type: "StackTile[]", default: "-", description: "Each has id, label and content." },
+      { name: "seconds", type: "number", default: "0", description: "Time until it turns by itself. 0 turns only by hand." },
+      { name: "onChange", type: "(id: string) => void", default: "-", description: "Called when another tile is on top." },
+      { name: "radius", type: "number", default: "30", description: "Roundness of the corners." },
+      { name: "label", type: "string", default: "\"Stack\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of the dots." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Four small widgets", description: "It turns by itself every four seconds.", code: `<SmartStack seconds={4} tiles={tiles} />` },
+      { id: "wide", title: "Wide", description: "Music, weather, batteries and a calendar.", code: `<SmartStack tiles={tiles} />` },
+      { id: "dark", title: "On black", description: "With light dots.", code: `<SmartStack ink="#ffffff" tiles={tiles} />` },
+      { id: "words", title: "Words", description: "Quotes from customers in a large tile.", code: `<SmartStack seconds={6} radius={18} tiles={quotes} />` },
+    ],
+    howItWorks: [
+      { title: "The turn", body: "The later tile always lies on top. Going forward it slides in; going back it slides away and the earlier one rises." },
+      { title: "The hand", body: "The tile follows your finger, and a quick flick is enough. At both ends it gives a little and comes back." },
+      { title: "By itself", body: "It waits while a mouse is over it, while it has the focus and while it is off the screen." },
+    ],
+    internals:
+      "One number says how far the stack is turned. The hand sets it directly, and a spring takes over with the speed of your flick.",
+    accessibility: [
+      "The arrow keys turn it, and its name says which tile is on top.",
+      "Each dot is a button with the name of its tile.",
+      "Hidden tiles cannot be reached with Tab.",
+      "With reduced motion it never turns by itself, and changes at once.",
+    ],
+    faq: [
+      { q: "Can tiles have buttons?", a: "Yes. A press works as usual; only a swipe turns the stack." },
+      { q: "Can it go in a WidgetBoard?", a: "Yes, as the content of a tile. The dots are outside, so leave a wide gap." },
+    ],
+  },
+  {
+    slug: "versions",
+    title: "Versions",
+    category: "Interface",
+    summary: "Walk back through old versions, in depth.",
+    description:
+      "Every version of a page, a text or a drawing stands behind the one after it. Step back and the newer windows drop past you, until you find the one you want. Bring it back and you travel to the present with it in front. Lines at the side show all moments at once. The idea comes from Time Machine on the Mac.",
+    file: "registry/versions/versions.tsx",
+    importFrom: "@/components/versions",
+    demo: "/demos/versions/",
+    added: "2026-12-25",
+    tags: ["history", "versions", "undo", "document"],
+    usage: `import { useState } from "react";
+import { Versions, type Version } from "@/components/versions";
+
+const start: Version[] = [
+  { id: "3", label: "Today, 14:02", note: "Shorter title", content: <h1>Lamps that last</h1> },
+  { id: "2", label: "Today, 09:30", note: "First draft", content: <h1>Our lamps last a very long time</h1> },
+  { id: "1", label: "Yesterday", content: <h1>Untitled</h1> },
+];
+
+export function History() {
+  const [versions, setVersions] = useState(start);
+  return (
+    <Versions
+      versions={versions}
+      onRestore={(v) => setVersions([{ ...v, id: "back-" + versions.length, label: "Now", note: "From " + v.label }, ...versions])}
+    />
+  );
+}`,
+    notes: [
+      "The newest version comes first.",
+      "To bring one back, put a copy with a new id in front. The view travels to it by itself.",
+      "Content is the real page or text, not a picture. Give it a background colour.",
+      "Around twenty versions work well. For a long history show a day at a time.",
+      "The idea comes from Time Machine on the Mac. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "versions", type: "Version[]", default: "-", description: "Newest first. Each has id, label and content, and optionally note." },
+      { name: "onRestore", type: "(version: Version) => void", default: "-", description: "Shows the button that brings a version back." },
+      { name: "restoreText", type: "string", default: "\"Bring this back\"", description: "Words on that button." },
+      { name: "onChange", type: "(id: string) => void", default: "-", description: "Called when another version is in front." },
+      { name: "width", type: "number", default: "720", description: "Width of a window at most." },
+      { name: "ratio", type: "number", default: "1.5", description: "Width divided by height of a window." },
+      { name: "radius", type: "number", default: "12", description: "Roundness of the corners." },
+      { name: "label", type: "string", default: "\"Earlier versions\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#ffffff\"", description: "Colour of words and controls." },
+      { name: "paper", type: "string", default: "\"#2340e8\"", description: "Colour of the room. Windows far away sink into it." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A page being made", description: "Nine versions over two days.", code: `<Versions versions={versions} onRestore={restore} />` },
+      { id: "dark", title: "Dark", description: "The same history in a dark room.", code: `<Versions paper="#121214" versions={versions} onRestore={restore} />` },
+      { id: "text", title: "A text", description: "Narrow sheets of a letter, on green.", code: `<Versions paper="#0a4a36" width={460} ratio={0.95} radius={4} versions={drafts} onRestore={restore} />` },
+      { id: "look", title: "Only to look at", description: "Without the button, on yellow.", code: `<Versions ink="#17171a" paper="#ffd23f" versions={versions} />` },
+    ],
+    howItWorks: [
+      { title: "Depth", body: "Each window is a little smaller and higher than the one in front, and takes on the colour of the room." },
+      { title: "Going back", body: "The window in front comes closer and drops out of view. It stays solid, so words never mix." },
+      { title: "The lines", body: "One for every version. Press a line, or a window that looks out at the top, to go straight there." },
+      { title: "Bringing back", body: "The restored version stands in front of all others, and nothing is lost." },
+    ],
+    internals:
+      "One number says how far back you are, and a spring moves it. When a version is added in front that number shifts too, so what you see stays in place before the journey starts.",
+    accessibility: [
+      "The arrow keys go back and forward.",
+      "The moment and its note are read out when they change.",
+      "Only the version in front can be reached with Tab.",
+      "With reduced motion the windows change at once.",
+    ],
+    faq: [
+      { q: "Does it save versions?", a: "No. Keep them where you keep your documents, and pass them in." },
+      { q: "Can I show what changed?", a: "Yes, mark it in the content or write it in note." },
+    ],
+  },
+  {
+    slug: "photozoom",
+    title: "PhotoZoom",
+    category: "Interface",
+    summary: "One photo grid, from single days to whole years.",
+    description:
+      "All photos in one grid with four distances. Press a photo to come closer, choose Years to see everything, or pinch on a phone or trackpad. Every photo travels to its new place, and the one you look at stays under your hand. Months keep their names on the way. The idea comes from the library in Apple Photos.",
+    file: "registry/photozoom/photozoom.tsx",
+    importFrom: "@/components/photozoom",
+    demo: "/demos/photozoom/",
+    added: "2026-12-25",
+    tags: ["gallery", "photos", "zoom", "grid"],
+    usage: `import { PhotoZoom } from "@/components/photozoom";
+
+const groups = [
+  { label: "June 2027", photos: [
+    { id: "1", src: "/photos/1.jpg", alt: "A sail" },
+    { id: "2", src: "/photos/2.jpg", alt: "Oranges on a plate" },
+  ] },
+  { label: "May 2027", photos: [{ id: "3", src: "/photos/3.jpg", alt: "A leaf" }] },
+];
+
+export function Library() {
+  return <PhotoZoom groups={groups} onOpen={(photo) => console.log(photo.id)} />;
+}`,
+    notes: [
+      "Photos are cut to squares. Around 400 by 400 pixels is a good size for the files.",
+      "It has been tried with a few hundred photos. For thousands load a year at a time.",
+      "onOpen is called at the nearest level. Open your own viewer there.",
+      "The idea comes from the library in Apple Photos. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "groups", type: "PhotoGroup[]", default: "-", description: "Each has label and photos with id, src and alt." },
+      { name: "levels", type: "ZoomLevel[]", default: "4, 7, 12, 22 columns", description: "From near to far. Each has label, columns and optionally narrow, the columns on a phone." },
+      { name: "defaultLevel", type: "number", default: "1", description: "The level at the start." },
+      { name: "onOpen", type: "(photo: Photo) => void", default: "-", description: "A press on a photo at the nearest level." },
+      { name: "height", type: "string", default: "\"min(720px, 86svh)\"", description: "Height of the library." },
+      { name: "gap", type: "number", default: "4", description: "Space between photos when near." },
+      { name: "label", type: "string", default: "\"Photos\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of text and controls." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A year of photos", description: "Four levels, from days to years.", code: `<PhotoZoom groups={library} />` },
+      { id: "dark", title: "Dark", description: "On black, starting close.", code: `<PhotoZoom ink="#ffffff" paper="#0c0c0e" defaultLevel={0} groups={library} />` },
+      { id: "far", title: "From far away", description: "It opens on the whole year.", code: `<PhotoZoom defaultLevel={3} groups={library} />` },
+      { id: "two", title: "Two levels", description: "Large and small, without gaps.", code: `<PhotoZoom gap={0} defaultLevel={1} levels={[{ label: "Large", columns: 5, narrow: 3 }, { label: "Small", columns: 14, narrow: 8 }]} groups={library} />` },
+    ],
+    howItWorks: [
+      { title: "The way between", body: "Every level is a plan with a place for each photo. In between, a photo is on the straight way from one place to the other." },
+      { title: "Holding on", body: "The photo under your finger or mouse keeps its height on the screen, and the scrolling follows it." },
+      { title: "Letting go", body: "After a pinch the grid moves on to the nearest level." },
+    ],
+    internals:
+      "Only photos on the screen are drawn. Each is one image that is moved and scaled, so changing distance never asks the browser to lay out the page again.",
+    accessibility: [
+      "Tab goes to one photo, and from there the arrow keys move through the grid.",
+      "Plus and minus change the distance.",
+      "Every photo is a button with its alt text.",
+      "With reduced motion the grid changes at once, and pinching still follows your fingers.",
+    ],
+    faq: [
+      { q: "Does pinching zoom the page as well?", a: "No, not over the grid." },
+      { q: "Can I group by place?", a: "Yes. A group is a name and a list of photos, so it can be anything." },
+    ],
+  },
+  {
+    slug: "insert",
+    title: "Insert",
+    category: "Interface",
+    summary: "Drag the plus button to where the new line belongs.",
+    description:
+      "Press the plus and a new line comes at the end, as everywhere. Or pick it up and carry it into the list: the lines make room, and where you let go the button spreads out and becomes the new line, ready for typing. Enter writes the next one under it. Lines can be edited and ticked off. The idea comes from the Magic Plus button in Things.",
+    file: "registry/insert/insert.tsx",
+    importFrom: "@/components/insert",
+    demo: "/demos/insert/",
+    added: "2026-12-25",
+    tags: ["list", "todo", "drag", "input"],
+    usage: `import { useState } from "react";
+import { Insert } from "@/components/insert";
+
+export function Todo() {
+  const [items, setItems] = useState([
+    { id: "1", text: "Buy gas and matches" },
+    { id: "2", text: "Check the tyres", done: true },
+  ]);
+  return <Insert items={items} onChange={setItems} placeholder="Something to do" />;
+}`,
+    notes: [
+      "A new line is in items with an empty text while it is being written. It goes away again if it stays empty.",
+      "New lines get an id that starts with new-. Replace it when you save, if your database gives its own.",
+      "To change the order of lines that are already there, use the Sortable component.",
+      "The idea comes from the Magic Plus button in Things. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "InsertItem[]", default: "-", description: "Each has id, text and optionally done." },
+      { name: "onChange", type: "(items: InsertItem[]) => void", default: "-", description: "Called with the new list." },
+      { name: "placeholder", type: "string", default: "\"New item\"", description: "Shown in an empty line." },
+      { name: "label", type: "string", default: "\"List\"", description: "Name of the list for screen readers." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the button, the ticks and the new line." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of the words." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour, and the plus sign." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Before a trip", description: "Five lines on a white card.", code: `<Insert items={items} onChange={setItems} placeholder="Something to do" />` },
+      { id: "dark", title: "Dark", description: "On near-black, in orange.", code: `<Insert ink="#f4f4f5" paper="#1c1c1f" accent="#ff6a3d" items={items} onChange={setItems} />` },
+      { id: "empty", title: "An empty list", description: "It starts with nothing but the button.", code: `<Insert items={[]} onChange={setItems} placeholder="The first thing" />` },
+      { id: "yellow", title: "On yellow", description: "Black on a colour, for groceries.", code: `<Insert ink="#17171a" paper="#ffd23f" accent="#17171a" items={items} onChange={setItems} />` },
+    ],
+    howItWorks: [
+      { title: "Picking up", body: "A press becomes a drag after six pixels, so a plain press still adds at the end." },
+      { title: "Making room", body: "The lines from that place on move down by one, and a frame shows where the new one will be." },
+      { title: "Letting go", body: "The colour of the button spreads out over the new line and clears, and you can type." },
+      { title: "Outside", body: "Let go beside the list, or press Escape, and the button goes home." },
+    ],
+    internals:
+      "The places of the lines are measured once when the drag starts. While you carry the button they only move by transforms, and the real line is put in when you let go.",
+    accessibility: [
+      "With the button focused the arrow keys choose the place and Enter adds the line there. The place is read out.",
+      "Ticks are checkboxes with the text as their name.",
+      "All targets are at least 44 pixels.",
+      "With reduced motion nothing flies or slides.",
+    ],
+    faq: [
+      { q: "Can it save by itself?", a: "It gives you the whole list in onChange. Save it there." },
+      { q: "What if I leave a line empty?", a: "It is removed as soon as you go somewhere else." },
+    ],
+  },
+  {
+    slug: "keyboard",
+    title: "Keyboard",
+    category: "Interface",
+    summary: "A keyboard that shows your shortcuts as you hold a key.",
+    description:
+      "A drawn keyboard that follows the real one. Hold Ctrl or Command and all keys that do something with it light up and say what; add Shift and others take their place. The list below shows every shortcut, and a press on a line plays its keys. It draws a Mac or a Windows keyboard, whichever the visitor has. It started with the keyboard on Raycast's website; the keys that light up are our own idea.",
+    file: "registry/keyboard/keyboard.tsx",
+    importFrom: "@/components/keyboard",
+    demo: "/demos/keyboard/",
+    added: "2026-12-25",
+    tags: ["shortcuts", "keyboard", "help", "docs"],
+    usage: `import { Keyboard } from "@/components/keyboard";
+
+const shortcuts = [
+  { id: "find", keys: ["Mod", "KeyK"], label: "Find" },
+  { id: "save", keys: ["Mod", "KeyS"], label: "Save" },
+  { id: "redo", keys: ["Mod", "Shift", "KeyZ"], label: "Redo", color: "#ff5a2e" },
+];
+
+export function Help() {
+  return <Keyboard shortcuts={shortcuts} />;
+}`,
+    notes: [
+      "Keys are written as the browser names them: KeyK, Digit1, Enter, ArrowUp. Mod is Command on a Mac and Ctrl elsewhere.",
+      "Labels have to fit on a key, so one or two short words.",
+      "It draws a US keyboard. Letters are found by their place on it.",
+      "Some shortcuts, such as Ctrl W, belong to the browser and cannot be shown by pressing them.",
+      "It started with the keyboard on Raycast's website. The code here is written from scratch.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "shortcuts", type: "Shortcut[]", default: "-", description: "Each has id, keys and label, and optionally color." },
+      { name: "system", type: "\"mac\" | \"windows\"", default: "the visitor's", description: "Whose keyboard is drawn." },
+      { name: "onShortcut", type: "(shortcut: Shortcut) => void", default: "-", description: "Called when one is pressed or played." },
+      { name: "list", type: "boolean", default: "true", description: "Shows the list under the keyboard." },
+      { name: "label", type: "string", default: "\"Keyboard shortcuts\"", description: "Name for screen readers." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of keys that have none of their own." },
+      { name: "ink", type: "string", default: "\"#0c0c0e\"", description: "Colour of the letters." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the keys." },
+      { name: "deck", type: "string", default: "\"#e4e4e8\"", description: "Colour under the keys." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A drawing app", description: "Fifteen shortcuts in four colours.", code: `<Keyboard shortcuts={shortcuts} />` },
+      { id: "dark", title: "Dark", description: "Dark keys, always a Mac.", code: `<Keyboard system="mac" ink="#f4f4f5" paper="#2b2b30" deck="#161618" shortcuts={shortcuts} />` },
+      { id: "one", title: "One colour", description: "Without the list, in orange.", code: `<Keyboard list={false} accent="#ff5a2e" shortcuts={plain} />` },
+      { id: "yellow", title: "On yellow", description: "Always Windows, black and white.", code: `<Keyboard system="windows" accent="#111111" deck="#e0ad00" shortcuts={plain} />` },
+    ],
+    howItWorks: [
+      { title: "Listening", body: "It hears the real keyboard while it is on the screen, but not while somebody types in a field." },
+      { title: "Lighting up", body: "Only shortcuts with exactly the modifiers you hold are shown, so Shift changes the picture." },
+      { title: "On a phone", body: "Press a modifier on the drawing and it stays down until you press it again." },
+      { title: "Playing", body: "A press on a line of the list pushes its keys one after another." },
+    ],
+    internals:
+      "Keys are known by their place and not by their letter. A Mac does not say when a letter is let go while Command is down, so all keys come up together with Command.",
+    accessibility: [
+      "The list has every shortcut as text, so nothing depends on the picture.",
+      "A shortcut is read out when it is pressed.",
+      "It keeps a shortcut from the browser only while the focus is inside.",
+      "With reduced motion keys change without moving.",
+    ],
+    faq: [
+      { q: "Does it run my shortcuts?", a: "It tells you with onShortcut. In your app you will want your own listener that is always there." },
+      { q: "Can it show other layouts?", a: "Not yet. It draws the US layout for Mac and Windows." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
