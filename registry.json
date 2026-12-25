@@ -1346,6 +1346,706 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "zipfile",
+      "type": "registry:component",
+      "title": "ZipFile",
+      "description": "A zip file you can look into. Point at it and the zip runs open, the paper folds back and the files inside fly out and hang in the air.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/zipfile/zipfile.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metro",
+      "type": "registry:component",
+      "title": "Metro",
+      "description": "Work of several people or agents as a metro map. Everyone is a line, every step a station, and trains ride as far as the work has come.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/metro/metro.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "autonomy",
+      "type": "registry:component",
+      "title": "Autonomy",
+      "description": "How much an assistant may do alone. Slide to one of three stops and its actions glide between doing and asking first.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/autonomy/autonomy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contextfield",
+      "type": "registry:component",
+      "title": "ContextField",
+      "description": "What fills a limited space, as a field of cells. Take a part out or squeeze it, and the cells close up behind it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/contextfield/contextfield.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bracket",
+      "type": "registry:component",
+      "title": "Bracket",
+      "description": "The best of four or eight, found two at a time. Winners slide along the line into the next round. Press a match to see why.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/bracket/bracket.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "statuspill",
+      "type": "registry:component",
+      "title": "StatusPill",
+      "description": "What is being done right now, in a small pill. It changes its width with every step and opens into a panel with pause and stop.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/statuspill/statuspill.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flamegraph",
+      "type": "registry:component",
+      "title": "FlameGraph",
+      "description": "Where the time of a run went, as layers of blocks. Press a block and it grows to the full width.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/flamegraph/flamegraph.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sankey",
+      "type": "registry:component",
+      "title": "Sankey",
+      "description": "Where something flows, as ribbons as wide as their amount. Point at a part and only its ribbons stay.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sankey/sankey.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "treemap",
+      "type": "registry:component",
+      "title": "Treemap",
+      "description": "Things as tiles as large as they are. Press a group to go into it, and the tiles find new places.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/treemap/treemap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "consensus",
+      "type": "registry:component",
+      "title": "Consensus",
+      "description": "Several people or models answer the same question, round by round. Their lines swing over when they change their mind.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/consensus/consensus.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "belief",
+      "type": "registry:component",
+      "title": "Belief",
+      "description": "A mind being made up. Every source pulls the line to yes or to no, and the last point is the answer.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/belief/belief.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spiral",
+      "type": "registry:component",
+      "title": "Spiral",
+      "description": "The same work done again until it is good enough. Every round is a ring, and it stops when the goal is reached.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/spiral/spiral.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "latency",
+      "type": "registry:component",
+      "title": "Latency",
+      "description": "How long things took, hour by hour: the usual time and the slowest. Drag the line to see which hours are too slow.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/latency/latency.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fanout",
+      "type": "registry:component",
+      "title": "FanOut",
+      "description": "One big job cut into many pieces, with many workers. Pieces that fail are done again.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/fanout/fanout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gate",
+      "type": "registry:component",
+      "title": "Gate",
+      "description": "How sure must something be to go alone? Drag the gate and see what waits for a person, and what goes wrong.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/gate/gate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "branches",
+      "type": "registry:component",
+      "title": "Branches",
+      "description": "Go back to a step and try another way. The old way stays as a pale branch.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/branches/branches.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lanes",
+      "type": "registry:component",
+      "title": "Lanes",
+      "description": "Who is doing what right now. Everyone has a lane, and curves show where work was handed on.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lanes/lanes.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "approvals",
+      "type": "registry:component",
+      "title": "Approvals",
+      "description": "Things that wait for your yes, as a pile of cards. Swipe, press a button or use the keys. The last one can be taken back.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/approvals/approvals.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inlinediff",
+      "type": "registry:component",
+      "title": "InlineDiff",
+      "description": "Suggested changes inside the text itself. Take or leave each one, and the text closes up around your choice.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/inlinediff/inlinediff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "modelpicker",
+      "type": "registry:component",
+      "title": "ModelPicker",
+      "description": "Choose between a few options that are good at different things. Point at one and the bars show how it compares.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/modelpicker/modelpicker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "citedanswer",
+      "type": "registry:component",
+      "title": "CitedAnswer",
+      "description": "An answer with small numbers for its sources. Point at a number and a line runs to where it comes from.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/citedanswer/citedanswer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agenttree",
+      "type": "registry:component",
+      "title": "AgentTree",
+      "description": "Who started whom, live. Every card has its state, cost and time, and the cost adds up on the way to the top.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/agenttree/agenttree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agentgraph",
+      "type": "registry:component",
+      "title": "AgentGraph",
+      "description": "Agents and the tools they call, as a network. A pulse runs along the line for every call and comes back with the answer.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/agentgraph/agentgraph.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sequence",
+      "type": "registry:component",
+      "title": "Sequence",
+      "description": "One run as a sequence of messages. Calls go out, answers come back, and boxes hold what happens at the same time.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sequence/sequence.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tracewaterfall",
+      "type": "registry:component",
+      "title": "TraceWaterfall",
+      "description": "Where the time and money of a run went. Every step is a bar on one time axis, and groups can be folded.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tracewaterfall/tracewaterfall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "steering",
+      "type": "registry:component",
+      "title": "Steering",
+      "description": "Talk to an assistant while it works. A note waits for the next step and glides into the plan, or goes in right now.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/steering/steering.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "relay",
+      "type": "registry:component",
+      "title": "Relay",
+      "description": "One task passed from hand to hand like a baton. Every tile fills while its owner works, and what they did is written below.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/relay/relay.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "timesplit",
+      "type": "registry:component",
+      "title": "TimeSplit",
+      "description": "Where the time of a week went, as a row of thin ticks. Point at a part and its ticks stand up.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/timesplit/timesplit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tooldots",
+      "type": "registry:component",
+      "title": "ToolDots",
+      "description": "Which tools were used on which day, as a field of dots. The more they were used, the larger the dot.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tooldots/tooldots.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "guardfunnel",
+      "type": "registry:component",
+      "title": "GuardFunnel",
+      "description": "What a set of checks lets through, as a funnel. Press a check to see what it stopped, and let something through after all.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/guardfunnel/guardfunnel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "forecast",
+      "type": "registry:component",
+      "title": "Forecast",
+      "description": "What was used until now and where it is going. The past is a line, the future a fan that gets wider.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/forecast/forecast.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "timewindow",
+      "type": "registry:component",
+      "title": "TimeWindow",
+      "description": "When something may run, as a block on a ruler of time. Drag the block or either end. A thin line shows now.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/timewindow/timewindow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "voicecall",
+      "type": "registry:component",
+      "title": "VoiceCall",
+      "description": "A live talk between a person and an assistant. Both voices are waves, words come as they are said, and the silence between is measured.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/voicecall/voicecall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "workqueue",
+      "type": "registry:component",
+      "title": "WorkQueue",
+      "description": "Work waiting for a few workers. Jobs glide into a free place, fill up and leave, and a curve shows how long the queue was.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/workqueue/workqueue.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sourcelines",
+      "type": "registry:component",
+      "title": "SourceLines",
+      "description": "What was read out of a text, with a line from every answer to the words it came from. If the text does not say it, it says so.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sourcelines/sourcelines.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ruletable",
+      "type": "registry:component",
+      "title": "RuleTable",
+      "description": "A decision made by rules. The rules are tried one after another, and the first that fits lights up.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ruletable/ruletable.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "statemap",
+      "type": "registry:component",
+      "title": "StateMap",
+      "description": "One worker as a map of states. The line it takes lights up, and every line counts how often it was taken.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/statemap/statemap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "layerload",
+      "type": "registry:component",
+      "title": "LayerLoad",
+      "description": "Something large coming down in parts. Every part has its own bar, then it is checked, opened and ready.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/layerload/layerload.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cascade",
+      "type": "registry:component",
+      "title": "Cascade",
+      "description": "A quick one answers first, a stronger one takes what it is not sure of, and people the rest. Slide it and the squares move down.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/cascade/cascade.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usagemeter",
+      "type": "registry:component",
+      "title": "UsageMeter",
+      "description": "What a plan has used, by kind and by day, with its limits. The button speaks up when it is nearly full.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/usagemeter/usagemeter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "crew",
+      "type": "registry:component",
+      "title": "Crew",
+      "description": "A lead and its helpers as a small pill. Press it and it opens into the whole group: who has what, and the last word between them.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/crew/crew.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trendcard",
+      "type": "registry:component",
+      "title": "TrendCard",
+      "description": "One large number and the lines it is made of. Point at a day and the number, the date and every line answer.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/trendcard/trendcard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rootcause",
+      "type": "registry:component",
+      "title": "RootCause",
+      "description": "Why something broke, found by asking. One guess after another is crossed out, until the real cause lights up to the top.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/rootcause/rootcause.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plantrack",
+      "type": "registry:component",
+      "title": "PlanTrack",
+      "description": "A plan and what really happens. Every step grows over its own outline, being late shows at once, and the finish moves along.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/plantrack/plantrack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "overlap",
+      "type": "registry:component",
+      "title": "Overlap",
+      "description": "Where the work of several people meets. Where two changed the same thing, pick one, then put it all together.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/overlap/overlap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "loadplanner",
+      "type": "registry:component",
+      "title": "LoadPlanner",
+      "description": "When should everything run? Drag a run along the day and see the load change. One button spreads it out below the limit.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/loadplanner/loadplanner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "transit",
+      "type": "registry:component",
+      "title": "Transit",
+      "description": "One long job shown like a journey: where from, where to, how long still. The stops light up as it passes.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/transit/transit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tokennet",
+      "type": "registry:component",
+      "title": "TokenNet",
+      "description": "Several people or agents who wait for each other. A step starts only when everything it needs is there, and some wait for you.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tokennet/tokennet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cocursors",
+      "type": "registry:component",
+      "title": "CoCursors",
+      "description": "Several assistants writing in one text, each with its own pointer. What they change stays a suggestion until you keep it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/cocursors/cocursors.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rerank",
+      "type": "registry:component",
+      "title": "Rerank",
+      "description": "What a search found, and the same list after a closer look. Rows change places and a line shows what is used.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/rerank/rerank.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
