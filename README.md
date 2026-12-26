@@ -168,6 +168,16 @@ Free and open source under MIT. Published one at a time.
 | [**Controls**](https://components.aceternal.in/components/controls/) | Switches and tall sliders you push with a thumb. Push past the end and they stretch. | `npx shadcn@latest add https://components.aceternal.in/r/controls.json` |
 | [**NowPlaying**](https://components.aceternal.in/components/nowplaying/) | A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. | `npx shadcn@latest add https://components.aceternal.in/r/nowplaying.json` |
 | [**CoverFlow**](https://components.aceternal.in/components/coverflow/) | Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. | `npx shadcn@latest add https://components.aceternal.in/r/coverflow.json` |
+| [**EaseCurve**](https://components.aceternal.in/components/easecurve/) | An editor for the easing of a motion. Pull two handles, and a ball shows at once how it feels. | `npx shadcn@latest add https://components.aceternal.in/r/easecurve.json` |
+| [**Equalizer**](https://components.aceternal.in/components/equalizer/) | An equalizer you can draw. Pull one point, or run over all of them in a single stroke, and the line bends to your hand. | `npx shadcn@latest add https://components.aceternal.in/r/equalizer.json` |
+| [**DayPlan**](https://components.aceternal.in/components/dayplan/) | A day you plan by hand. Pull over free time to make an event, carry it, stretch it, and events at the same time make room. | `npx shadcn@latest add https://components.aceternal.in/r/dayplan.json` |
+| [**Sheet**](https://components.aceternal.in/components/sheet/) | A small table that works like a spreadsheet. Select by pulling, then pull the corner and it goes on with days, months or numbers. | `npx shadcn@latest add https://components.aceternal.in/r/sheet.json` |
+| [**PriceMap**](https://components.aceternal.in/components/pricemap/) | Places on a map with their price on the pin. Zoom out and pins that would overlap flow together, zoom in and they part again. | `npx shadcn@latest add https://components.aceternal.in/r/pricemap.json` |
+| [**SplitBill**](https://components.aceternal.in/components/splitbill/) | One bill, several people. Choose a face and run over what they had, and everyone sees what they owe, down to the last cent. | `npx shadcn@latest add https://components.aceternal.in/r/splitbill.json` |
+| [**Nearby**](https://components.aceternal.in/components/nearby/) | Give something to somebody close by. Drop it on a face, a ring fills up around it, and it has arrived. | `npx shadcn@latest add https://components.aceternal.in/r/nearby.json` |
+| [**YearGrid**](https://components.aceternal.in/components/yeargrid/) | A whole year, one square a day. Pull across it to add up any stretch, or press a month. | `npx shadcn@latest add https://components.aceternal.in/r/yeargrid.json` |
+| [**Corner**](https://components.aceternal.in/components/corner/) | A small window that floats above your page. Throw it and it lands in a corner, push it over the edge and only a tab stays. | `npx shadcn@latest add https://components.aceternal.in/r/corner.json` |
+| [**GhostText**](https://components.aceternal.in/components/ghosttext/) | A text field that finishes your sentence in grey. Press Tab and the ink runs into it, or take it word by word. | `npx shadcn@latest add https://components.aceternal.in/r/ghosttext.json` |
 | [**Honeycomb**](https://components.aceternal.in/components/honeycomb/) | A field of round icons you push around. The ones in the middle are large, and they shrink towards the edge. | `npx shadcn@latest add https://components.aceternal.in/r/honeycomb.json` |
 | [**Thermostat**](https://components.aceternal.in/components/thermostat/) | Turn the ring to set how warm it should be. It glows while it heats, goes blue while it cools, and calms down once it is there. | `npx shadcn@latest add https://components.aceternal.in/r/thermostat.json` |
 | [**Climb**](https://components.aceternal.in/components/climb/) | A route and its hills, tied together. Move along the hills and a dot runs along the route. Pull over a stretch to measure it. | `npx shadcn@latest add https://components.aceternal.in/r/climb.json` |
@@ -236,6 +246,9 @@ from its source.
 Wheel, Controls, SwipeRow, SlideConfirm, NowPlaying and CoverFlow follow ideas from Apple, Stories from Instagram, Ride from Uber, Reactions
 from Facebook and LinkedIn, and Departures from the Solari boards in old stations. None of these makers is connected to this project, and the
 code, icons and pictures are our own.
+
+EaseCurve follows an idea from Figma, Equalizer from Spotify, DayPlan from Google Calendar, Sheet from Excel, PriceMap from Airbnb,
+SplitBill from Splitwise, GhostText from Gmail, YearGrid from GitHub, and Corner and Nearby from Apple. No connection to the makers, and nothing copied.
 
 Honeycomb, PageTurn, TenDays and TabGrid follow ideas from Apple, Thermostat from Nest, Climb from Strava, WordBank from Duolingo,
 BusyTimes from Google Maps and MoodSlider from Instagram. The same goes for these: no connection to the makers, and nothing copied.

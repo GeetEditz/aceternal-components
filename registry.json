@@ -2312,6 +2312,146 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "easecurve",
+      "type": "registry:component",
+      "title": "EaseCurve",
+      "description": "An editor for the easing of a motion. Pull two handles, and a ball shows at once how it feels.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/easecurve/easecurve.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "equalizer",
+      "type": "registry:component",
+      "title": "Equalizer",
+      "description": "An equalizer you can draw. Pull one point, or run over all of them in a single stroke, and the line bends to your hand.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/equalizer/equalizer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dayplan",
+      "type": "registry:component",
+      "title": "DayPlan",
+      "description": "A day you plan by hand. Pull over free time to make an event, carry it, stretch it, and events at the same time make room.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dayplan/dayplan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:component",
+      "title": "Sheet",
+      "description": "A small table that works like a spreadsheet. Select by pulling, then pull the corner and it goes on with days, months or numbers.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sheet/sheet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricemap",
+      "type": "registry:component",
+      "title": "PriceMap",
+      "description": "Places on a map with their price on the pin. Zoom out and pins that would overlap flow together, zoom in and they part again.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/pricemap/pricemap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "splitbill",
+      "type": "registry:component",
+      "title": "SplitBill",
+      "description": "One bill, several people. Choose a face and run over what they had, and everyone sees what they owe, down to the last cent.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/splitbill/splitbill.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "nearby",
+      "type": "registry:component",
+      "title": "Nearby",
+      "description": "Give something to somebody close by. Drop it on a face, a ring fills up around it, and it has arrived.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/nearby/nearby.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "yeargrid",
+      "type": "registry:component",
+      "title": "YearGrid",
+      "description": "A whole year, one square a day. Pull across it to add up any stretch, or press a month.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/yeargrid/yeargrid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "corner",
+      "type": "registry:component",
+      "title": "Corner",
+      "description": "A small window that floats above your page. Throw it and it lands in a corner, push it over the edge and only a tab stays.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/corner/corner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ghosttext",
+      "type": "registry:component",
+      "title": "GhostText",
+      "description": "A text field that finishes your sentence in grey. Press Tab and the ink runs into it, or take it word by word.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ghosttext/ghosttext.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

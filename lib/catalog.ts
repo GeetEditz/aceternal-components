@@ -11676,6 +11676,664 @@ export function Example() {
       { q: "Can I open one from outside?", a: "It opens the page given in start. After that it looks after itself and tells you through onOpen." },
     ],
   },
+  {
+    slug: "easecurve",
+    title: "EaseCurve",
+    category: "Interface",
+    summary: "Shape an easing curve by hand.",
+    description:
+      "An editor for the easing of a motion. Pull two handles, and a ball shows at once how it feels. The idea comes from the easing editor in Figma.",
+    file: "registry/easecurve/easecurve.tsx",
+    importFrom: "@/components/easecurve",
+    demo: "/demos/easecurve/",
+    added: "2026-12-27",
+    tags: ["editor","easing","motion","input"],
+    usage: `import { useState } from "react";
+import { EaseCurve, type Bezier } from "@/components/easecurve";
+
+export function Example() {
+  const [curve, setCurve] = useState<Bezier>([0.45, 0, 0.2, 1]);
+  return <EaseCurve value={curve} onChange={setCurve} />;
+}`,
+    notes: [
+      "The value is the same four numbers that cubic-bezier() takes in CSS.",
+      "Handles can go above and below the graph, which makes a motion overshoot.",
+      "Pressing the line of text copies it.",
+      "The idea comes from the easing editor in Figma. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "Bezier", default: "-", description: "The same four numbers as cubic-bezier() in CSS." },
+      { name: "onChange", type: "(v: Bezier) => void", default: "-", description: "Called with the new four numbers." },
+      { name: "presets", type: "{ name: string; value: Bezier }[]", default: "FIRST", description: "Named curves to start from." },
+      { name: "duration", type: "number", default: "900", description: "Length of the preview in milliseconds." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the handles and the ball." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<EaseCurve value={curve} onChange={setCurve} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<EaseCurve value={curve} onChange={setCurve} ink="#f4f4f5" paper="#121214" accent="#8ea2ff" />` },
+      { id: "slow", title: "Slower preview", description: "The ball takes two seconds.", code: `<EaseCurve value={curve} onChange={setCurve} duration={2000} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<EaseCurve value={curve} onChange={setCurve} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "The dots", body: "They are taken at even times. Where they are far apart, the motion is fast." },
+      { title: "Presets", body: "The curve bends over to the new shape. While your hand is on a handle, it follows without delay." },
+      { title: "Exact", body: "The ball is worked out from the same curve that the browser uses, not from an approximation in CSS." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How do I use the result?", a: "Write it into transition-timing-function, or give the four numbers to your animation library." },
+      { q: "Can it make springs?", a: "A single overshoot, yes. A motion that swings several times needs more than one curve." },
+    ],
+  },
+  {
+    slug: "equalizer",
+    title: "Equalizer",
+    category: "Interface",
+    summary: "Set the sound by drawing a curve.",
+    description:
+      "An equalizer you can draw. Pull one point, or run over all of them in a single stroke, and the line bends to your hand. The idea comes from the equalizer in Spotify.",
+    file: "registry/equalizer/equalizer.tsx",
+    importFrom: "@/components/equalizer",
+    demo: "/demos/equalizer/",
+    added: "2026-12-27",
+    tags: ["audio","slider","input","touch"],
+    usage: `import { useState } from "react";
+import { Equalizer } from "@/components/equalizer";
+
+export function Example() {
+  const [bands, setBands] = useState([5, 3, -2, -2, 1, 3]);
+  const [on, setOn] = useState(true);
+  return <Equalizer value={bands} onChange={setBands} on={on} onToggle={setOn} />;
+}`,
+    notes: [
+      "It sets numbers and makes no sound itself. Give them to the filters of your player.",
+      "A double press on a band sets it back to 0.",
+      "When it is off, your numbers are kept.",
+      "The idea comes from the equalizer in Spotify. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "bands", type: "string[]", default: "[\"60\", \"150\", \"400\", \"1k\", \"2.4k\", \"15k\"]", description: "Names of the bands, from low to high." },
+      { name: "value", type: "number[]", default: "-", description: "One number for each band, from -12 to 12." },
+      { name: "onChange", type: "(v: number[]) => void", default: "-", description: "Called with all bands after every change." },
+      { name: "presets", type: "{ name: string; value: number[] }[]", default: "SOUNDS", description: "Named sounds to choose from. Each needs one number for every band." },
+      { name: "on", type: "boolean", default: "-", description: "Whether it is on. Leave it out and there is no switch." },
+      { name: "onToggle", type: "(on: boolean) => void", default: "-", description: "Called when the switch is pressed." },
+      { name: "label", type: "string", default: "\"Equalizer\"", description: "The title, also for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#0b8f4d\"", description: "Colour of the line." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Equalizer value={bands} onChange={setBands} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Equalizer value={bands} onChange={setBands} ink="#f4f4f5" paper="#121214" accent="#3ddc84" />` },
+      { id: "three", title: "Three bands", description: "With names instead of numbers.", code: `<Equalizer bands={["Low", "Middle", "High"]} presets={[]} value={three} onChange={setBands} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Equalizer value={bands} onChange={setBands} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "One stroke", body: "A fast hand skips bands. Those between are filled in along the way, so the line has no gaps." },
+      { title: "The line", body: "It goes through every point and never swings past it, so it does not promise more than you set." },
+      { title: "Letting go", body: "Every point hangs on a small spring, which is why presets glide into place." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How do I connect it to real sound?", a: "Make one BiquadFilterNode for each band with the Web Audio API and set its gain to the number." },
+      { q: "Can it have more bands?", a: "Yes. Pass as many names as numbers. Up to ten fit well." },
+    ],
+  },
+  {
+    slug: "dayplan",
+    title: "DayPlan",
+    category: "Interface",
+    summary: "A calendar day with events you drag.",
+    description:
+      "A day you plan by hand. Pull over free time to make an event, carry it, stretch it, and events at the same time make room. The idea comes from the day view in Google Calendar.",
+    file: "registry/dayplan/dayplan.tsx",
+    importFrom: "@/components/dayplan",
+    demo: "/demos/dayplan/",
+    added: "2026-12-27",
+    tags: ["calendar","drag","schedule","input"],
+    usage: `import { useState } from "react";
+import { DayPlan, type PlanEvent } from "@/components/dayplan";
+
+export function Example() {
+  const [events, setEvents] = useState<PlanEvent[]>([
+    { id: "a", title: "Swim", start: 495, end: 555, color: "#0a7f86" },
+    { id: "b", title: "Kitchen drawings", start: 585, end: 705 },
+  ]);
+  return <DayPlan events={events} onChange={setEvents} now={640} />;
+}`,
+    notes: [
+      "Times are minutes since midnight, so 9:30 is 570.",
+      "On a phone, tap free time for a new event of one hour. A swipe scrolls the page.",
+      "A double press or Enter renames an event, and Delete removes it.",
+      "The idea comes from the day view in Google Calendar. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "events", type: "PlanEvent[]", default: "-", description: "The events of the day. Each has id, title, start, end, color (optional)." },
+      { name: "onChange", type: "(events: PlanEvent[]) => void", default: "-", description: "Called with the whole new list after every change." },
+      { name: "from", type: "number", default: "8", description: "First and last hour to show." },
+      { name: "to", type: "number", default: "19", description: "The last hour to show." },
+      { name: "now", type: "number", default: "-", description: "Minutes since midnight, for the red line." },
+      { name: "snap", type: "number", default: "15", description: "Events snap to this many minutes." },
+      { name: "hour", type: "number", default: "58", description: "Height of an hour in pixels." },
+      { name: "colors", type: "string[]", default: "[\"#1f3bff\", \"#0b7a50\", \"#c2570c\", \"#7a2bd0\", \"#c81e5b\"]", description: "Colours for new events, one after another." },
+      { name: "untitled", type: "string", default: "\"New event\"", description: "Title of a new event." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<DayPlan events={events} onChange={setEvents} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<DayPlan events={events} onChange={setEvents} ink="#f4f4f5" paper="#121214" />` },
+      { id: "fine", title: "Every five minutes", description: "Taller hours and smaller steps.", code: `<DayPlan events={events} onChange={setEvents} snap={5} hour={96} to={16} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<DayPlan events={events} onChange={setEvents} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Making room", body: "Events that touch form a group, and each takes the first free column in it. While you carry one, the others move at once." },
+      { title: "Snapping", body: "Your hand moves freely and the event follows in steps of a quarter of an hour." },
+      { title: "The list", body: "You own it. Every change gives you a new list, so saving it is one line." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "Every event says its title and its times. Arrow keys move it, with Shift they change its length.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it show a whole week?", a: "Put seven of them side by side. Carrying an event from one day to another is not built in." },
+      { q: "Can an event go past midnight?", a: "No. Split it into two events." },
+    ],
+  },
+  {
+    slug: "sheet",
+    title: "Sheet",
+    category: "Interface",
+    summary: "An editable table with a fill handle.",
+    description:
+      "A small table that works like a spreadsheet. Select by pulling, then pull the corner and it goes on with days, months or numbers. The idea comes from the fill handle in Excel.",
+    file: "registry/sheet/sheet.tsx",
+    importFrom: "@/components/sheet",
+    demo: "/demos/sheet/",
+    added: "2026-12-27",
+    tags: ["table","data","input","keyboard"],
+    usage: `import { useState } from "react";
+import { Sheet } from "@/components/sheet";
+
+const columns = [{ name: "Day", width: 140 }, { name: "Loaves" }];
+
+export function Example() {
+  const [rows, setRows] = useState([["Monday", "120"], ["Tuesday", "135"], ["", ""], ["", ""]]);
+  return <Sheet columns={columns} value={rows} onChange={setRows} start={[0, 0, 1, 1]} />;
+}`,
+    notes: [
+      "It goes on with numbers, days, months and names that end in a number, such as Week 1.",
+      "Copy and paste work with Excel and Google Sheets.",
+      "It holds text and numbers, not formulas. For thousands of rows, use a table that draws only what is visible.",
+      "The idea comes from the fill handle in Excel. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "columns", type: "{ name: string; width?: number }[]", default: "-", description: "The columns, with their width in pixels if they need one." },
+      { name: "value", type: "string[][]", default: "-", description: "The cells, row by row." },
+      { name: "onChange", type: "(v: string[][]) => void", default: "-", description: "Called with the whole new table." },
+      { name: "start", type: "[number, number, number, number]", default: "[0, 0, 0, 0]", description: "Cells that are selected at first: row and column of one corner and of the other." },
+      { name: "label", type: "string", default: "\"Table\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#0b7a50\"", description: "Colour of the selection." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Sheet columns={columns} value={rows} onChange={setRows} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Sheet columns={columns} value={rows} onChange={setRows} ink="#f4f4f5" paper="#121214" accent="#3ddc84" />` },
+      { id: "numbers", title: "Numbers selected", description: "It begins with a sum below.", code: `<Sheet columns={columns} value={rows} onChange={setRows} start={[0, 2, 2, 2]} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Sheet columns={columns} value={rows} onChange={setRows} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "Going on", body: "It looks at the cells you selected, finds the step between them and carries it on, forward or backward." },
+      { title: "Before you let go", body: "The new cells are already shown in colour, and nothing is written until you let go." },
+      { title: "The sum", body: "Select two or more numbers and their sum and average stand below." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "It is a grid with rows and columns that are read out. Arrow keys move, Shift selects, Enter edits.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can the user add rows?", a: "Add an empty row to your value, and it is there." },
+      { q: "Does it work on a phone?", a: "You can choose, fill and swipe the table sideways. Writing opens with a double tap." },
+    ],
+  },
+  {
+    slug: "pricemap",
+    title: "PriceMap",
+    category: "Interface",
+    summary: "A map with price pins that group.",
+    description:
+      "Places on a map with their price on the pin. Zoom out and pins that would overlap flow together, zoom in and they part again. The idea comes from the map on Airbnb.",
+    file: "registry/pricemap/pricemap.tsx",
+    importFrom: "@/components/pricemap",
+    demo: "/demos/pricemap/",
+    added: "2026-12-27",
+    tags: ["map","travel","zoom","touch"],
+    usage: `import { PriceMap } from "@/components/pricemap";
+
+const places = [
+  { id: "a", x: 30, y: 24, price: 84, title: "Room above the bakery", note: "1 bed" },
+  { id: "b", x: 34, y: 27, price: 110, title: "Boat shed", note: "2 beds" },
+];
+
+export function Example() {
+  return <PriceMap places={places} noun="homes" map={<rect width="100" height="70" fill="#c9e2b4" />} />;
+}`,
+    notes: [
+      "You draw the map: anything SVG, in a field of 100 by 70.",
+      "The wheel zooms while Ctrl is held, so the page still scrolls.",
+      "Pins you have opened before turn grey.",
+      "The idea comes from the map on Airbnb. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "places", type: "MapPlace[]", default: "-", description: "Everything that gets a pin. Each has id, x, y, price, title, note (optional), photo (optional)." },
+      { name: "map", type: "ReactNode", default: "-", description: "Drawn under the pins, as SVG in a 100 by 70 field." },
+      { name: "format", type: "(price: number) => string", default: "(p) => `${p} €`", description: "Writes a price." },
+      { name: "noun", type: "string", default: "\"places\"", description: "What several places are called." },
+      { name: "onPick", type: "(place: MapPlace | null) => void", default: "-", description: "Called with the place that opens, or null." },
+      { name: "height", type: "number", default: "520", description: "Height in pixels." },
+      { name: "maxZoom", type: "number", default: "5", description: "How far you can zoom in. 1 is the whole map." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the words, and of pins that hold several places." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the pins and the card." },
+      { name: "accent", type: "string", default: "\"#e5273a\"", description: "Colour of the chosen pin." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<PriceMap places={places} map={map} noun="homes" />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<PriceMap places={places} map={map} noun="homes" ink="#f4f4f5" paper="#1c1c20" />` },
+      { id: "low", title: "Lower", description: "For a page with more on it.", code: `<PriceMap places={places} map={map} noun="homes" height={340} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<PriceMap places={places} map={map} noun="homes" ink="#1d1a14" paper="#fff8ea" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "Groups", body: "The cheapest place leads, and those that would lie on it join. This is worked out for every step of the zoom, so pins slide in and out." },
+      { title: "Zooming", body: "The place under your pointer or between your fingers stays where it is." },
+      { title: "Pressing a group", body: "The map flies until its places have room, but never more than a bit over twice as close." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it use Google Maps or Mapbox?", a: "No. It is made for your own drawing, such as a town, a festival or a shopping centre." },
+      { q: "How many places can it hold?", a: "Some two hundred are fine. Beyond that, pass only those that matter." },
+    ],
+  },
+  {
+    slug: "splitbill",
+    title: "SplitBill",
+    category: "Interface",
+    summary: "Share a bill line by line.",
+    description:
+      "One bill, several people. Choose a face and run over what they had, and everyone sees what they owe, down to the last cent. The idea comes from splitting a receipt in Splitwise.",
+    file: "registry/splitbill/splitbill.tsx",
+    importFrom: "@/components/splitbill",
+    demo: "/demos/splitbill/",
+    added: "2026-12-27",
+    tags: ["payment","list","drag","people"],
+    usage: `import { useState } from "react";
+import { SplitBill } from "@/components/splitbill";
+
+const items = [
+  { id: "1", name: "Pizza with capers", price: 12.9 },
+  { id: "2", name: "Bottle of white wine", price: 24 },
+];
+const people = [
+  { id: "ana", name: "Ana", color: "#d31c5b" },
+  { id: "ben", name: "Ben", color: "#1f3bff" },
+];
+
+export function Example() {
+  const [had, setHad] = useState<Record<string, string[]>>({ "2": ["ana", "ben"] });
+  const [tip, setTip] = useState(10);
+  return <SplitBill items={items} people={people} value={had} onChange={setHad} tip={tip} onTip={setTip} />;
+}`,
+    notes: [
+      "You keep the list of who had what, so it can be shared live between phones.",
+      "With a mouse you can run over several lines. On a phone, tap them.",
+      "As long as something is not shared, it says how much.",
+      "The idea comes from splitting a receipt in Splitwise. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "BillItem[]", default: "-", description: "The lines of the bill. Each has id, name, price." },
+      { name: "people", type: "BillPerson[]", default: "-", description: "Who sits at the table. Each has id, name, color, face (optional)." },
+      { name: "value", type: "Record<string, string[]>", default: "-", description: "Who had what: the ids of people for the id of every item." },
+      { name: "onChange", type: "(v: Record<string, string[]>) => void", default: "-", description: "Called with the new list of who had what." },
+      { name: "tips", type: "number[]", default: "[0, 5, 10, 15]", description: "Tips to choose from, in percent." },
+      { name: "tip", type: "number", default: "0", description: "The chosen tip in percent." },
+      { name: "onTip", type: "(percent: number) => void", default: "-", description: "Called with the new tip. Leave it out and there is no choice of tips." },
+      { name: "format", type: "(amount: number) => string", default: "(n) => `${n.toFixed(2)} €`", description: "Writes an amount." },
+      { name: "title", type: "string", default: "\"Who had what?\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<SplitBill items={items} people={people} value={had} onChange={setHad} tip={tip} onTip={setTip} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<SplitBill items={items} people={people} value={had} onChange={setHad} tip={tip} onTip={setTip} ink="#f4f4f5" paper="#121214" />` },
+      { id: "dollars", title: "Dollars", description: "Another currency and higher tips.", code: `<SplitBill items={items} people={people} value={had} onChange={setHad} tip={tip} onTip={setTip} format={(n) => \`$\${n.toFixed(2)}\`} tips={[10, 15, 18, 20]} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<SplitBill items={items} people={people} value={had} onChange={setHad} tip={tip} onTip={setTip} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Down to the cent", body: "It counts in whole cents. What cannot be split evenly goes to a different person on every line, so nobody always pays more." },
+      { title: "The tip", body: "It is shared by what each one had, not by heads." },
+      { title: "The numbers", body: "They count to the new amount, so you see who it changes." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can one person have two of something?", a: "Make it two lines, and share them as you like." },
+      { q: "Does it send money?", a: "No. It only works out the amounts." },
+    ],
+  },
+  {
+    slug: "nearby",
+    title: "Nearby",
+    category: "Interface",
+    summary: "Send a file by dropping it on a person.",
+    description:
+      "Give something to somebody close by. Drop it on a face, a ring fills up around it, and it has arrived. The idea comes from AirDrop.",
+    file: "registry/nearby/nearby.tsx",
+    importFrom: "@/components/nearby",
+    demo: "/demos/nearby/",
+    added: "2026-12-27",
+    tags: ["share","drag","people","progress"],
+    usage: `import { Nearby } from "@/components/nearby";
+
+const people = [
+  { id: "ana", name: "Ana", note: "Phone", color: "#d31c5b" },
+  { id: "ben", name: "Ben", note: "Laptop", color: "#1f3bff" },
+  { id: "cleo", name: "Cleo", note: "Phone", color: "#0b7a50" },
+];
+const file = { name: "Lake in May", preview: <div style={{ background: "#8fd3f2" }} /> };
+
+// Replace this with your own upload.
+async function send(id: string, report: (share: number) => void) {
+  for (let n = 1; n <= 10; n++) {
+    await new Promise((r) => setTimeout(r, 150));
+    report(n / 10);
+  }
+}
+
+export function Example() {
+  return <Nearby people={people} file={file} onSend={send} />;
+}`,
+    notes: [
+      "You do the sending. It shows what you report and waits for your promise.",
+      "If your promise fails, it says so, and pressing the face tries again.",
+      "It suits up to about eight people.",
+      "The idea comes from AirDrop. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "people", type: "NearbyPerson[]", default: "-", description: "Who is close by. The first ones stand closest. Each has id, name, note (optional), color, face (optional)." },
+      { name: "file", type: "{ name: string; note?: string; preview: ReactNode }", default: "-", description: "What you give away." },
+      { name: "onSend", type: "(id: string, report: (share: number) => void) => Promise<unknown>", default: "-", description: "Sends it. Call report with 0 to 1 while it runs, and return a promise. If that fails, it says so." },
+      { name: "height", type: "number", default: "560", description: "Height in pixels." },
+      { name: "words", type: "{ hint: string; sending: string; sent: string; failed: string }", default: "{ hint: \"Drop it on somebody, or press a face\", sending: \"On its way\", sent: \"Has it\", failed: \"Did not arrive\" }", description: "What it says while it waits, sends, and after." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and of the card." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the ring and the waves." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Nearby people={people} file={file} onSend={send} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Nearby people={people} file={file} onSend={send} ink="#f4f4f5" paper="#121214" accent="#8ea2ff" />` },
+      { id: "few", title: "Only three", description: "One arc and less height.", code: `<Nearby people={people.slice(0, 3)} file={file} onSend={send} height={420} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Nearby people={people} file={file} onSend={send} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "Places", body: "People stand on arcs around the card, and the arcs fit the space there is." },
+      { title: "Catching", body: "Close to a face, it takes over: the face grows and the card shrinks towards your pointer." },
+      { title: "After that", body: "The card disappears into the face and a new one comes up, so you can give the same thing to several people." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it find people nearby?", a: "No. A web page cannot do that. You pass the people, such as those in the same room of your app." },
+      { q: "Can several transfers run at once?", a: "Yes. Every face has its own ring." },
+    ],
+  },
+  {
+    slug: "yeargrid",
+    title: "YearGrid",
+    category: "Interface",
+    summary: "A year of activity in small squares.",
+    description:
+      "A whole year, one square a day. Pull across it to add up any stretch, or press a month. The idea comes from the contribution graph on GitHub.",
+    file: "registry/yeargrid/yeargrid.tsx",
+    importFrom: "@/components/yeargrid",
+    demo: "/demos/yeargrid/",
+    added: "2026-12-27",
+    tags: ["chart","calendar","data","heatmap"],
+    usage: `import { YearGrid } from "@/components/yeargrid";
+
+const days = Array.from({ length: 364 }, (_, i) => ({
+  date: new Date(Date.UTC(2025, 11, 29) + i * 864e5).toISOString().slice(0, 10),
+  value: (i * 7) % 11,
+}));
+
+export function Example() {
+  return <YearGrid days={days} noun={["page", "pages"]} label="Pages read" />;
+}`,
+    notes: [
+      "Pass every day in order, also those with 0.",
+      "On a phone it can be swiped, and it begins at the latest day.",
+      "The four strengths are found from your own numbers.",
+      "The idea comes from the contribution graph on GitHub. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "days", type: "YearDay[]", default: "-", description: "Every day in order, without gaps. Each has date, value." },
+      { name: "noun", type: "[string, string]", default: "[\"entry\", \"entries\"]", description: "What is counted, for one and for several." },
+      { name: "weekStart", type: "0 | 1", default: "1", description: "0 when weeks begin on Sunday, 1 for Monday." },
+      { name: "onSelect", type: "(range: { from: string; to: string; total: number } | null) => void", default: "-", description: "Called with the first day, the last day and the sum, or null." },
+      { name: "label", type: "string", default: "\"Year\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#0b8f4d\"", description: "Colour of the strongest days." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<YearGrid days={days} noun={["page", "pages"]} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<YearGrid days={days} noun={["page", "pages"]} ink="#f4f4f5" paper="#121214" accent="#3ddc84" />` },
+      { id: "sunday", title: "Weeks from Sunday", description: "The first row is Sunday.", code: `<YearGrid days={days} noun={["page", "pages"]} weekStart={0} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<YearGrid days={days} noun={["page", "pages"]} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "Strengths", body: "The days are sorted and cut into four groups, so one record day does not make all the others pale." },
+      { title: "Pulling", body: "A stretch always runs in time, from one day to another, not as a rectangle." },
+      { title: "Size", body: "The squares grow to fill the width, and below 14 pixels it scrolls instead." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it show more or less than a year?", a: "Yes. It takes any number of days in a row." },
+      { q: "Which day does the week begin with?", a: "Monday. Set weekStart to 0 for Sunday." },
+    ],
+  },
+  {
+    slug: "corner",
+    title: "Corner",
+    category: "Interface",
+    summary: "A floating window you can throw.",
+    description:
+      "A small window that floats above your page. Throw it and it lands in a corner, push it over the edge and only a tab stays. The idea comes from picture in picture in FaceTime.",
+    file: "registry/corner/corner.tsx",
+    importFrom: "@/components/corner",
+    demo: "/demos/corner/",
+    added: "2026-12-27",
+    tags: ["video","drag","overlay","touch"],
+    usage: `import { Corner } from "@/components/corner";
+
+export function Example() {
+  return (
+    <Corner behind={<article style={{ padding: 32 }}>Your page</article>} label="Call with Ana">
+      <div style={{ background: "#1f3bff" }} />
+    </Corner>
+  );
+}`,
+    notes: [
+      "Anything can be in the window: a video, a call, a timer.",
+      "It floats inside its own area. Give that the size of the page to float over everything.",
+      "A double press or the round button changes its size.",
+      "The idea comes from picture in picture in FaceTime. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "What is in the window, such as a video." },
+      { name: "behind", type: "ReactNode", default: "-", description: "The page it floats over." },
+      { name: "start", type: "CornerSpot", default: "\"bottom-right\"", description: "The corner it begins in." },
+      { name: "onMove", type: "(spot: CornerSpot, hidden: boolean) => void", default: "-", description: "Called with the corner it lands in, and whether it is hidden at the edge." },
+      { name: "sizes", type: "[number, number]", default: "[220, 340]", description: "Width of the window, small and large." },
+      { name: "ratio", type: "number", default: "1.5", description: "Width of the window for a height of 1." },
+      { name: "margin", type: "number", default: "16", description: "Distance to the edge." },
+      { name: "height", type: "number", default: "520", description: "Height of the whole area in pixels." },
+      { name: "label", type: "string", default: "\"Small window\"", description: "Name of the window for screen readers." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the frame that shows where it will land." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Corner behind={page}><Video /></Corner>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Corner behind={page} accent="#8ea2ff"><Video /></Corner>` },
+      { id: "tall", title: "Upright", description: "For a call from a phone.", code: `<Corner behind={page} ratio={0.72} sizes={[130, 200]}><Video /></Corner>` },
+      { id: "warm", title: "Another accent", description: "The frame that shows where it lands is rust.", code: `<Corner behind={page} accent="#b8380e"><Video /></Corner>` },
+    ],
+    howItWorks: [
+      { title: "Throwing", body: "When you let go, it works out where the window would come to rest and takes the corner closest to that." },
+      { title: "The spring", body: "It starts with the speed of your hand, so there is no jolt." },
+      { title: "At the edge", body: "Push it more than a third over the side and it tucks away. The tab brings it back." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Arrow keys move it from corner to corner, and past the edge to hide it.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Is it the browser's own picture in picture?", a: "No. It stays inside your page and can hold anything, not only a video." },
+      { q: "Does a video keep playing while it is hidden?", a: "Yes. Use onMove if you want to pause it." },
+    ],
+  },
+  {
+    slug: "ghosttext",
+    title: "GhostText",
+    category: "Interface",
+    summary: "A text field with suggestions you accept.",
+    description:
+      "A text field that finishes your sentence in grey. Press Tab and the ink runs into it, or take it word by word. The idea comes from Smart Compose in Gmail.",
+    file: "registry/ghosttext/ghosttext.tsx",
+    importFrom: "@/components/ghosttext",
+    demo: "/demos/ghosttext/",
+    added: "2026-12-27",
+    tags: ["input","text","suggestion","keyboard"],
+    usage: `import { useState } from "react";
+import { GhostText } from "@/components/ghosttext";
+
+const phrases = ["Thank you for your message.", "Could we meet on Thursday?"];
+const suggest = (text: string) => {
+  const hit = phrases.find((p) => text && p.startsWith(text) && p !== text);
+  return hit ? hit.slice(text.length) : null;
+};
+
+export function Example() {
+  const [text, setText] = useState("Thank");
+  return <GhostText value={text} onChange={setText} suggest={suggest} />;
+}`,
+    notes: [
+      "You bring the suggestions: a list of phrases, your own search or a language model.",
+      "It only suggests at the end of the text.",
+      "Tab leaves the field as usual when nothing is suggested.",
+      "The idea comes from Smart Compose in Gmail. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "string", default: "-", description: "What is written." },
+      { name: "onChange", type: "(v: string) => void", default: "-", description: "Called with the new value." },
+      { name: "suggest", type: "(text: string) => string | null | Promise<string | null>", default: "-", description: "Gets what is written so far and returns how it may go on, or null. It may take its time." },
+      { name: "onAccept", type: "(added: string) => void", default: "-", description: "Called with the words that were taken." },
+      { name: "wait", type: "number", default: "180", description: "How long to wait after the last key, in milliseconds." },
+      { name: "label", type: "string", default: "\"Message\"", description: "Name for screen readers." },
+      { name: "placeholder", type: "string", default: "\"Write something\"", description: "Shown while nothing is written." },
+      { name: "rows", type: "number", default: "5", description: "Lines it shows at least." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the frame and of the ink as it runs in." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<GhostText value={text} onChange={setText} suggest={suggest} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<GhostText value={text} onChange={setText} suggest={suggest} ink="#f4f4f5" paper="#121214" accent="#8ea2ff" />` },
+      { id: "short", title: "Two lines", description: "For a short answer.", code: `<GhostText value={text} onChange={setText} suggest={suggest} rows={2} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<GhostText value={text} onChange={setText} suggest={suggest} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "Two layers", body: "The words you see lie behind a real text field, so selecting, undo and spelling keep working." },
+      { title: "While you write", body: "If you write exactly what was suggested, the grey gets shorter and nothing is asked again." },
+      { title: "Late answers", body: "If you went on writing in the meantime, an old answer is thrown away." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it work with a language model?", a: "Yes. Return a promise from suggest. Call the model from your server, never with a key in the browser." },
+      { q: "How does it work on a phone?", a: "Two buttons below the text take the whole suggestion or one word." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
