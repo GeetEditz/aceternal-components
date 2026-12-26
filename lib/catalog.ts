@@ -11096,6 +11096,586 @@ export function Example() {
       { q: "How often should I send progress?", a: "Every second or few seconds is enough." },
     ],
   },
+  {
+    slug: "honeycomb",
+    title: "Honeycomb",
+    category: "Interface",
+    summary: "An app launcher with icons in a honeycomb.",
+    description:
+      "A field of round icons you push around. The ones in the middle are large, and they shrink towards the edge. The idea comes from the home screen of the Apple Watch.",
+    file: "registry/honeycomb/honeycomb.tsx",
+    importFrom: "@/components/honeycomb",
+    demo: "/demos/honeycomb/",
+    added: "2026-12-26",
+    tags: ["launcher","icons","drag","touch"],
+    usage: `import { Honeycomb } from "@/components/honeycomb";
+
+const colors = ["#111113", "#1766e0", "#0b8f4d", "#e5273a", "#7a2bd0"];
+const items = Array.from({ length: 24 }, (_, i) => ({
+  id: String(i),
+  label: \`Room \${i + 1}\`,
+  color: colors[i % 5]!,
+  icon: <b style={{ fontSize: 24 }}>{i + 1}</b>,
+}));
+
+export function Example() {
+  return <Honeycomb items={items} render={(item) => <h2 style={{ padding: 32 }}>{item.label}</h2>} />;
+}`,
+    notes: [
+      "The first item stands in the middle and the rest go around it, so put the important ones first.",
+      "It works best with 19 to 40 icons.",
+      "On a narrow screen the icons get smaller by themselves.",
+      "The idea comes from the home screen of the Apple Watch. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "HoneycombItem[]", default: "-", description: "The first one stands in the middle, the rest go around it. Each has id, label, icon, color." },
+      { name: "render", type: "(item: HoneycombItem) => ReactNode", default: "-", description: "What an icon opens into. Leave it out and pressing only calls onOpen." },
+      { name: "onOpen", type: "(item: HoneycombItem) => void", default: "-", description: "Called with the icon that was pressed." },
+      { name: "size", type: "number", default: "84", description: "Width of the largest icon in pixels." },
+      { name: "height", type: "number", default: "460", description: "Height of the field in pixels." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the name at the bottom." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Honeycomb items={items} render={render} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Honeycomb items={items} render={render} ink="#f4f4f5" paper="#121214" />` },
+      { id: "small", title: "Smaller icons", description: "More of them at once.", code: `<Honeycomb items={items} render={render} size={60} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Honeycomb items={items} render={render} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The lens", body: "Inside the middle nothing changes. Further out, places are pulled together and icons shrink at the same rate, so they stay next to each other." },
+      { title: "Letting go", body: "The field keeps the speed of your hand and slows down. It can never be pushed out of sight." },
+      { title: "Opening", body: "The colour of the icon grows as a circle from where the icon stands, and goes back into it." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can an icon be a link?", a: "Use onOpen and go there yourself. Leave render out and nothing opens in the field." },
+      { q: "Does the page still scroll over it?", a: "With the mouse wheel, yes. A finger on the field moves the field." },
+    ],
+  },
+  {
+    slug: "thermostat",
+    title: "Thermostat",
+    category: "Interface",
+    summary: "A round dial for temperature.",
+    description:
+      "Turn the ring to set how warm it should be. It glows while it heats, goes blue while it cools, and calms down once it is there. The idea comes from the Nest thermostat.",
+    file: "registry/thermostat/thermostat.tsx",
+    importFrom: "@/components/thermostat",
+    demo: "/demos/thermostat/",
+    added: "2026-12-26",
+    tags: ["dial","input","smart home","touch"],
+    usage: `import { useState } from "react";
+import { Thermostat } from "@/components/thermostat";
+
+export function Example() {
+  const [want, setWant] = useState(22);
+  return <Thermostat label="Living room" value={want} onChange={setWant} current={18.5} />;
+}`,
+    notes: [
+      "You pass both temperatures: the one you want and the one it is.",
+      "You can turn it anywhere on the disc, not only at the mark.",
+      "It never jumps to where you press.",
+      "The idea comes from the Nest thermostat. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "number", default: "-", description: "How warm it should be." },
+      { name: "onChange", type: "(v: number) => void", default: "-", description: "Called with the new value." },
+      { name: "current", type: "number", default: "-", description: "How warm it is." },
+      { name: "min", type: "number", default: "10", description: "The coldest it can be set." },
+      { name: "max", type: "number", default: "30", description: "The warmest it can be set." },
+      { name: "step", type: "number", default: "0.5", description: "The smallest change." },
+      { name: "label", type: "string", default: "\"Temperature\"", description: "Name for screen readers." },
+      { name: "words", type: "{ heat: string; cool: string; rest: string }", default: "{ heat: \"Heating\", cool: \"Cooling\", rest: \"Just right\" }", description: "What it says while it works and once it is there." },
+      { name: "heat", type: "string", default: "\"#e8431a\"", description: "Colour while it heats." },
+      { name: "cool", type: "string", default: "\"#1766e0\"", description: "Colour while it cools." },
+      { name: "rest", type: "string", default: "\"#26262b\"", description: "Colour of the disc once nothing has to happen." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Thermostat value={want} onChange={setWant} current={room} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Thermostat value={want} onChange={setWant} current={room} rest="#2c2c33" />` },
+      { id: "fahrenheit", title: "Fahrenheit", description: "From 50 to 86, in whole degrees.", code: `<Thermostat value={want} onChange={setWant} current={room} min={50} max={86} step={1} />` },
+      { id: "warm", title: "Earth colours", description: "Rust, petrol and brown.", code: `<Thermostat value={want} onChange={setWant} current={room} heat="#b8380e" cool="#1f6272" rest="#3a2a1c" />` },
+    ],
+    howItWorks: [
+      { title: "Turning", body: "It adds up how far your hand goes around the middle, so it does not matter where you begin." },
+      { title: "The lines", body: "Lines between now and the goal are bright, and they swell around the goal." },
+      { title: "The colour", body: "It comes from the difference between the two temperatures, so it always tells the truth." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it show Fahrenheit?", a: "Yes. Set min, max and step to fit, as in the example." },
+      { q: "Can I use it for something else?", a: "Yes. Change the words and colours, and it can be water, light or volume." },
+    ],
+  },
+  {
+    slug: "climb",
+    title: "Climb",
+    category: "Interface",
+    summary: "A map route with its height profile.",
+    description:
+      "A route and its hills, tied together. Move along the hills and a dot runs along the route. Pull over a stretch to measure it. The idea comes from the activity page on Strava.",
+    file: "registry/climb/climb.tsx",
+    importFrom: "@/components/climb",
+    demo: "/demos/climb/",
+    added: "2026-12-26",
+    tags: ["map","chart","sport","travel"],
+    usage: `import { Climb } from "@/components/climb";
+
+const points = Array.from({ length: 120 }, (_, i) => {
+  const t = i / 119;
+  return { x: 8 + t * 84, y: 30 + Math.sin(t * 7) * 16, h: 200 + 300 * Math.sin(t * 3.1) + 60 * Math.sin(t * 14) };
+});
+
+export function Example() {
+  return <Climb points={points} km={18.4} map={<rect width="100" height="60" fill="#dcebcf" />} />;
+}`,
+    notes: [
+      "You draw the map: anything SVG, in a field of 100 by 60.",
+      "A hundred to three hundred points are plenty. More only make it slower.",
+      "Measuring by pulling needs a mouse. With the keyboard, hold Shift and use the arrows.",
+      "The idea comes from the activity page on Strava. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "points", type: "ClimbPoint[]", default: "-", description: "The route, point by point. Each has x, y, h." },
+      { name: "km", type: "number", default: "-", description: "Length of the whole route in kilometres." },
+      { name: "map", type: "ReactNode", default: "-", description: "Drawn under the route, in the same 100 by 60 field." },
+      { name: "label", type: "string", default: "\"Route\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#e8431a\"", description: "Colour of the route and the hills." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Climb points={points} km={42.6} map={map} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Climb points={points} km={42.6} map={map} ink="#f4f4f5" paper="#121214" accent="#ff7a45" />` },
+      { id: "plain", title: "Without a map", description: "Only the line of the route.", code: `<Climb points={points} km={42.6} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Climb points={points} km={42.6} map={map} ink="#1d1a14" paper="#f4ecdc" accent="#a8320c" />` },
+    ],
+    howItWorks: [
+      { title: "One value", body: "The dot on the map and the line in the hills come from the same number, so they cannot drift apart." },
+      { title: "Distance", body: "Points are placed by how far they are along the route, not by their count, so uneven points do no harm." },
+      { title: "The numbers", body: "They say what fits: the whole route, the place under your pointer, or the stretch you pulled over." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I use a GPX file?", a: "Yes. Turn latitude and longitude into x and y in the 100 by 60 field and pass the height." },
+      { q: "Can it lie on a real map?", a: "Pass an SVG image element as the map, cut to the same field." },
+    ],
+  },
+  {
+    slug: "pageturn",
+    title: "PageTurn",
+    category: "Interface",
+    summary: "A book whose pages turn like paper.",
+    description:
+      "A book on the screen. Take a page by its corner and it folds over under your finger, with the next one already below. The idea comes from the page curl in Apple Books.",
+    file: "registry/pageturn/pageturn.tsx",
+    importFrom: "@/components/pageturn",
+    demo: "/demos/pageturn/",
+    added: "2026-12-26",
+    tags: ["book","gallery","drag","touch"],
+    usage: `import { PageTurn } from "@/components/pageturn";
+
+const pages = ["Cover", "One", "Two", "Three", "Four", "The end"].map((text) => (
+  <h2 key={text} style={{ margin: 0, padding: 32, fontSize: 40 }}>{text}</h2>
+));
+
+export function Example() {
+  return <PageTurn pages={pages} label="A short book" />;
+}`,
+    notes: [
+      "Wide screens show two pages, narrow ones a single page.",
+      "Pages can hold anything. Buttons and links on them are not made for pressing, because a press turns the page.",
+      "Page 1 lies on the left. Pass an empty first page if your book should begin on the right.",
+      "The idea comes from the page curl in Apple Books. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "pages", type: "ReactNode[]", default: "-", description: "What stands on each page." },
+      { name: "start", type: "number", default: "0", description: "The page to open at." },
+      { name: "onPage", type: "(page: number) => void", default: "-", description: "Called with the number of the page that is open, counted from 0." },
+      { name: "label", type: "string", default: "\"Book\"", description: "Name for screen readers." },
+      { name: "ratio", type: "number", default: "1.4", description: "Height of a page for a width of 1." },
+      { name: "narrow", type: "number", default: "560", description: "Below this width it shows one page instead of two." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the words on the pages and below." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the pages." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<PageTurn pages={pages} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<PageTurn pages={pages} ink="#f4f4f5" paper="#26262b" />` },
+      { id: "one", title: "One page", description: "A single page at any width.", code: `<PageTurn pages={pages} narrow={2000} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<PageTurn pages={pages} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The fold", body: "The fold is the line halfway between the corner and your finger. What lies past it is cut off and laid over, mirrored." },
+      { title: "Paper cannot stretch", body: "The corner can never be further from the spine than the page is wide, so it always moves like real paper." },
+      { title: "Letting go", body: "A quick pull turns the page. If you hold still first, it goes to the nearer side." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I open it at a page?", a: "Yes, with start, counted from 0." },
+      { q: "Does it work in Safari?", a: "It is built from clip-path, transforms and SVG, which Safari supports. It has been tested in Chromium." },
+    ],
+  },
+  {
+    slug: "wordbank",
+    title: "WordBank",
+    category: "Interface",
+    summary: "An exercise: put words in the right order.",
+    description:
+      "Build a sentence out of loose words. Press one and it flies up into the line, press it again and it flies home. The idea comes from the exercises on Duolingo.",
+    file: "registry/wordbank/wordbank.tsx",
+    importFrom: "@/components/wordbank",
+    demo: "/demos/wordbank/",
+    added: "2026-12-26",
+    tags: ["learning","quiz","text","game"],
+    usage: `import { WordBank } from "@/components/wordbank";
+
+export function Example() {
+  return (
+    <WordBank
+      prompt="Wo ist der Bahnhof?"
+      words={["station", "where", "the", "is", "when"]}
+      answer="where is the station"
+      onDone={(right) => console.log(right)}
+    />
+  );
+}`,
+    notes: [
+      "Give several answers if more than one is right.",
+      "Capitals and full stops do not matter when it compares.",
+      "Add words that are not needed to make it harder.",
+      "The idea comes from the exercises on Duolingo. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "prompt", type: "ReactNode", default: "-", description: "What to build, such as a sentence to translate." },
+      { name: "words", type: "string[]", default: "-", description: "All words, also the ones that are not needed." },
+      { name: "answer", type: "string | string[]", default: "-", description: "The right answer, as the words with spaces between them. Give several if there are several." },
+      { name: "onDone", type: "(right: boolean, text: string) => void", default: "-", description: "Called after every check, with whether it was right and what was built." },
+      { name: "onNext", type: "() => void", default: "-", description: "Called by the button after a right answer." },
+      { name: "checkText", type: "string", default: "\"Check\"", description: "Words on the button." },
+      { name: "nextText", type: "string", default: "\"Next\"", description: "Words on the button after a right answer." },
+      { name: "rightText", type: "string", default: "\"That is right\"", description: "Said when it is right." },
+      { name: "wrongText", type: "string", default: "\"Not yet. The red words are out of place\"", description: "Said when it is not." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the button." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<WordBank prompt={prompt} words={words} answer={answer} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<WordBank prompt={prompt} words={words} answer={answer} ink="#f4f4f5" paper="#121214" accent="#3d55ff" />` },
+      { id: "order", title: "Something else", description: "Planets instead of a sentence.", code: `<WordBank prompt="The planets, starting at the sun" words={words} answer="mercury venus earth mars jupiter" />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<WordBank prompt={prompt} words={words} answer={answer} ink="#1d1a14" paper="#f4ecdc" accent="#a8320c" />` },
+    ],
+    howItWorks: [
+      { title: "Flying", body: "Every word is measured before and after, and moves from one place to the other. The rest close up at the same time." },
+      { title: "Its place stays", body: "A grey patch stays where a word came from, so the bank never jumps." },
+      { title: "Being wrong", body: "It compares with the answer that fits best and marks only the words that are out of place." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can the same word appear twice?", a: "Yes. Every word is its own tile." },
+      { q: "Can I use it for something that is not a language?", a: "Yes, for anything with an order, such as steps or dates." },
+    ],
+  },
+  {
+    slug: "tendays",
+    title: "TenDays",
+    category: "Interface",
+    summary: "A weather forecast you can compare at a glance.",
+    description:
+      "The weather ahead, every day as a bar on one scale from the coldest to the warmest. Press a day and it opens into its hours. The idea comes from the ten-day forecast in Apple Weather.",
+    file: "registry/tendays/tendays.tsx",
+    importFrom: "@/components/tendays",
+    demo: "/demos/tendays/",
+    added: "2026-12-26",
+    tags: ["weather","chart","list"],
+    usage: `import { TenDays } from "@/components/tendays";
+
+const hours = Array.from({ length: 24 }, (_, h) => 17 - 5 * Math.cos(((h - 3) / 24) * 6.28));
+
+export function Example() {
+  return (
+    <TenDays
+      now={16}
+      days={[
+        { id: "mon", label: "Today", low: 12, high: 22, sky: "sun", hours },
+        { id: "tue", label: "Tue", low: 9, high: 17, sky: "rain", rain: 80, hours: hours.map((t) => t - 4) },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "You bring the forecast, from any weather service.",
+      "The icons are drawn for dark or strong backgrounds, because clouds are white.",
+      "Colours belong to degrees Celsius. For Fahrenheit change the list called HEAT.",
+      "The idea comes from the ten-day forecast in Apple Weather. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "days", type: "TenDay[]", default: "-", description: "The days, starting with today. Each has id, label, low, high, sky, hours, rain (optional)." },
+      { name: "now", type: "number", default: "-", description: "Temperature right now, marked on the first day." },
+      { name: "open", type: "string", default: "\"\"", description: "Id of the day that is open at first." },
+      { name: "onOpen", type: "(id: string | null) => void", default: "-", description: "Called with the id of the day that opens, or null." },
+      { name: "unit", type: "string", default: "\"°\"", description: "Written after every temperature." },
+      { name: "ink", type: "string", default: "\"#ffffff\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#2057d6\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<TenDays days={days} now={19} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<TenDays days={days} now={19} ink="#ffffff" paper="#1f1f25" />` },
+      { id: "open", title: "One day open", description: "It starts with the hours of Thursday.", code: `<TenDays days={days} now={19} open="thu" />` },
+      { id: "warm", title: "Warm", description: "For an evening in summer.", code: `<TenDays days={days} now={19} ink="#fff3e0" paper="#8a3a16" />` },
+    ],
+    howItWorks: [
+      { title: "One scale", body: "Every bar is placed between the lowest and the highest temperature of all days, so you see at once which day is warm." },
+      { title: "One paint", body: "All bars show a piece of the same gradient. The same temperature has the same colour everywhere." },
+      { title: "The hours", body: "The curve is drawn from left to right when a day opens. Move over it to read any hour." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it have to be ten days?", a: "No, any number." },
+      { q: "Where does the white dot come from?", a: "That is the temperature right now. Pass now to show it on the first day." },
+    ],
+  },
+  {
+    slug: "busytimes",
+    title: "BusyTimes",
+    category: "Interface",
+    summary: "Opening hours that show how busy it gets.",
+    description:
+      "How full a place usually is, hour by hour, with right now beside it. One button finds the quietest hour. The idea comes from popular times on Google Maps.",
+    file: "registry/busytimes/busytimes.tsx",
+    importFrom: "@/components/busytimes",
+    demo: "/demos/busytimes/",
+    added: "2026-12-26",
+    tags: ["chart","hours","local","shop"],
+    usage: `import { BusyTimes } from "@/components/busytimes";
+
+const hours = Array.from({ length: 24 }, (_, h) => (h < 8 || h > 19 ? 0 : 30 + 55 * Math.exp(-((h - 13) ** 2) / 5)));
+
+export function Example() {
+  return (
+    <BusyTimes
+      days={[
+        { id: "mon", label: "Mon", name: "Monday", hours },
+        { id: "tue", label: "Tue", name: "Tuesday", hours: hours.map((v) => v * 0.7) },
+        { id: "wed", label: "Wed", name: "Wednesday" },
+      ]}
+      now={{ day: "mon", hour: 11, level: 40 }}
+    />
+  );
+}`,
+    notes: [
+      "Values go from 0 to 100, where 100 is the fullest it ever gets.",
+      "An hour with 0 counts as closed and cannot be chosen.",
+      "Leave out hours for a day on which you are closed.",
+      "The idea comes from popular times on Google Maps. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "days", type: "BusyDay[]", default: "-", description: "The days, usually a week. Each has id, label, name, hours (optional)." },
+      { name: "now", type: "{ day: string; hour: number; level: number }", default: "-", description: "What is happening now." },
+      { name: "from", type: "number", default: "6", description: "First and last hour to show." },
+      { name: "to", type: "number", default: "22", description: "The last hour to show." },
+      { name: "words", type: "string[]", default: "[\"Nearly empty\", \"Quiet\", \"Some people\", \"Busy\", \"As full as it gets\"]", description: "What to say, from the emptiest to the fullest." },
+      { name: "onPick", type: "(day: string, hour: number) => void", default: "-", description: "Called with the day and the hour." },
+      { name: "live", type: "string", default: "\"Right now\"", description: "What the present is called." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of the bars and the button." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<BusyTimes days={week} now={now} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<BusyTimes days={week} now={now} ink="#f4f4f5" paper="#121214" accent="#8fa0ff" />` },
+      { id: "usual", title: "Without right now", description: "When you only know the usual.", code: `<BusyTimes days={week} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<BusyTimes days={week} now={now} ink="#1d1a14" paper="#f4ecdc" accent="#7a4a12" />` },
+    ],
+    howItWorks: [
+      { title: "Changing the day", body: "The bars stay and only change their height, one after another, so you see what is different." },
+      { title: "Right now", body: "The red bar stands in front of the usual one. The words compare the two." },
+      { title: "Words before numbers", body: "It says quiet or busy, not 43 percent. You can pass your own words." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Where do the numbers come from?", a: "From you: tickets, visits, or a count at the door." },
+      { q: "Can it run past midnight?", a: "Not in one row. Hours go from 0 to 23." },
+    ],
+  },
+  {
+    slug: "moodslider",
+    title: "MoodSlider",
+    category: "Interface",
+    summary: "A rating slider with a face that feels it.",
+    description:
+      "A question you answer with a face. Pull it and it goes from miserable to delighted, let go and you see what others felt. The idea comes from the emoji slider in Instagram stories.",
+    file: "registry/moodslider/moodslider.tsx",
+    importFrom: "@/components/moodslider",
+    demo: "/demos/moodslider/",
+    added: "2026-12-26",
+    tags: ["rating","input","feedback","touch"],
+    usage: `import { MoodSlider } from "@/components/moodslider";
+
+export function Example() {
+  return <MoodSlider question="How was the food?" average={71} onRate={(value) => console.log(value)} />;
+}`,
+    notes: [
+      "The answer is a number from 0 to 100.",
+      "The average is only shown after the answer, so it does not lead anybody.",
+      "The face is drawn, not an emoji, so it looks the same on every device.",
+      "The idea comes from the emoji slider in Instagram stories. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "question", type: "string", default: "-", description: "What you want to know." },
+      { name: "average", type: "number", default: "-", description: "What others said on average, from 0 to 100. Shown once you have answered." },
+      { name: "onRate", type: "(value: number) => void", default: "-", description: "Called with 0 to 100 when the face is let go." },
+      { name: "thanks", type: "(value: number, average?: number) => string", default: "(v, a) => (a === undefined ? \"Thank you\" : Math.abs(v - a) < 8 ? \"Most people feel the same\" : v > a ? \"You are happier than most\" : \"You are harder to please than most\")", description: "Said after the answer." },
+      { name: "colors", type: "[string, string, string]", default: "[\"#ff5a4a\", \"#ffd21f\", \"#3ecf6a\"]", description: "Colours of the track, from bad to good." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<MoodSlider question="How was the food?" average={71} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<MoodSlider question="How was the food?" average={71} ink="#f4f4f5" paper="#232328" />` },
+      { id: "own", title: "Your colours", description: "Three colours, from bad to good.", code: `<MoodSlider question="How was the food?" average={71} colors={["#9b8cff", "#ff8fc7", "#ff5a8a"]} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<MoodSlider question="How was the food?" average={71} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "One face", body: "Mouth, eyes and brows are drawn from the value itself. There is a face for each of the hundred steps." },
+      { title: "It leans", body: "The face tilts against the pull and stands up again when your hand rests." },
+      { title: "Letting go", body: "That is the answer. A few small faces fly up, and the ring shows the average." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can people change their mind?", a: "Yes, with the button after the answer." },
+      { q: "Can I change what it says?", a: "Yes. thanks gets the value and the average and returns the sentence." },
+    ],
+  },
+  {
+    slug: "tabgrid",
+    title: "TabGrid",
+    category: "Interface",
+    summary: "An overview of open pages, like tabs.",
+    description:
+      "Open pages that shrink into a grid and grow back out of it. Flick one away and the others close ranks. The idea comes from the tab overview in Safari.",
+    file: "registry/tabgrid/tabgrid.tsx",
+    importFrom: "@/components/tabgrid",
+    demo: "/demos/tabgrid/",
+    added: "2026-12-26",
+    tags: ["tabs","navigation","gallery","touch"],
+    usage: `import { useState } from "react";
+import { TabGrid } from "@/components/tabgrid";
+
+export function Example() {
+  const [tabs, setTabs] = useState(
+    ["Home", "Prices", "Contact"].map((title) => ({ id: title, title, content: <h1 style={{ padding: 40 }}>{title}</h1> })),
+  );
+  return <TabGrid tabs={tabs} start="Home" onClose={(id) => setTabs(tabs.filter((t) => t.id !== id))} />;
+}`,
+    notes: [
+      "You keep the list of pages. Take one out in onClose, add one in onAdd and return its id.",
+      "All pages stay in the document, so keep them light.",
+      "Leave onAdd out and there is no plus.",
+      "The idea comes from the tab overview in Safari. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "tabs", type: "GridTab[]", default: "-", description: "The open pages. Each has id, title, content." },
+      { name: "onClose", type: "(id: string) => void", default: "-", description: "Called with the id. Take the page out of your list." },
+      { name: "onAdd", type: "() => string", default: "-", description: "Adds a page and returns its id, so that it can open." },
+      { name: "start", type: "string", default: "-", description: "Id of the page that is open at first. Leave it out to begin with the grid." },
+      { name: "onOpen", type: "(id: string | null) => void", default: "-", description: "Called with the id of the page that opens, or null for the grid." },
+      { name: "height", type: "number", default: "560", description: "Height of everything in pixels." },
+      { name: "desk", type: "string", default: "\"#dfe3ea\"", description: "Colour behind the grid." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the bar and of empty pages." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<TabGrid tabs={tabs} start="home" onClose={close} onAdd={add} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<TabGrid tabs={tabs} start="home" onClose={close} onAdd={add} ink="#f4f4f5" paper="#121214" desk="#2a2a30" />` },
+      { id: "grid", title: "Starts with the grid", description: "All pages first.", code: `<TabGrid tabs={tabs} onClose={close} onAdd={add} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<TabGrid tabs={tabs} start="home" onClose={close} onAdd={add} ink="#1d1a14" paper="#f4ecdc" desk="#dccfb2" />` },
+    ],
+    howItWorks: [
+      { title: "The same page", body: "The small one in the grid is the real page, only scaled. Nothing is swapped when it opens." },
+      { title: "Closing", body: "Pull a page sideways or press its cross. The rest slide to their new places." },
+      { title: "Scrolling", body: "A page opens from where it stands, also when the grid is scrolled." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does a page keep its state?", a: "Yes. It stays mounted when it shrinks." },
+      { q: "Can I open one from outside?", a: "It opens the page given in start. After that it looks after itself and tells you through onOpen." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

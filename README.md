@@ -168,6 +168,15 @@ Free and open source under MIT. Published one at a time.
 | [**Controls**](https://components.aceternal.in/components/controls/) | Switches and tall sliders you push with a thumb. Push past the end and they stretch. | `npx shadcn@latest add https://components.aceternal.in/r/controls.json` |
 | [**NowPlaying**](https://components.aceternal.in/components/nowplaying/) | A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. | `npx shadcn@latest add https://components.aceternal.in/r/nowplaying.json` |
 | [**CoverFlow**](https://components.aceternal.in/components/coverflow/) | Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. | `npx shadcn@latest add https://components.aceternal.in/r/coverflow.json` |
+| [**Honeycomb**](https://components.aceternal.in/components/honeycomb/) | A field of round icons you push around. The ones in the middle are large, and they shrink towards the edge. | `npx shadcn@latest add https://components.aceternal.in/r/honeycomb.json` |
+| [**Thermostat**](https://components.aceternal.in/components/thermostat/) | Turn the ring to set how warm it should be. It glows while it heats, goes blue while it cools, and calms down once it is there. | `npx shadcn@latest add https://components.aceternal.in/r/thermostat.json` |
+| [**Climb**](https://components.aceternal.in/components/climb/) | A route and its hills, tied together. Move along the hills and a dot runs along the route. Pull over a stretch to measure it. | `npx shadcn@latest add https://components.aceternal.in/r/climb.json` |
+| [**PageTurn**](https://components.aceternal.in/components/pageturn/) | A book on the screen. Take a page by its corner and it folds over under your finger, with the next one already below. | `npx shadcn@latest add https://components.aceternal.in/r/pageturn.json` |
+| [**WordBank**](https://components.aceternal.in/components/wordbank/) | Build a sentence out of loose words. Press one and it flies up into the line, press it again and it flies home. | `npx shadcn@latest add https://components.aceternal.in/r/wordbank.json` |
+| [**TenDays**](https://components.aceternal.in/components/tendays/) | The weather ahead, every day as a bar on one scale from the coldest to the warmest. Press a day and it opens into its hours. | `npx shadcn@latest add https://components.aceternal.in/r/tendays.json` |
+| [**BusyTimes**](https://components.aceternal.in/components/busytimes/) | How full a place usually is, hour by hour, with right now beside it. One button finds the quietest hour. | `npx shadcn@latest add https://components.aceternal.in/r/busytimes.json` |
+| [**MoodSlider**](https://components.aceternal.in/components/moodslider/) | A question you answer with a face. Pull it and it goes from miserable to delighted, let go and you see what others felt. | `npx shadcn@latest add https://components.aceternal.in/r/moodslider.json` |
+| [**TabGrid**](https://components.aceternal.in/components/tabgrid/) | Open pages that shrink into a grid and grow back out of it. Flick one away and the others close ranks. | `npx shadcn@latest add https://components.aceternal.in/r/tabgrid.json` |
 | [**Ride**](https://components.aceternal.in/components/ride/) | The way of a car or a parcel to you, on a small map that follows it, with the minutes that are left. | `npx shadcn@latest add https://components.aceternal.in/r/ride.json` |
 
 ## Using a component
@@ -227,6 +236,9 @@ from its source.
 Wheel, Controls, SwipeRow, SlideConfirm, NowPlaying and CoverFlow follow ideas from Apple, Stories from Instagram, Ride from Uber, Reactions
 from Facebook and LinkedIn, and Departures from the Solari boards in old stations. None of these makers is connected to this project, and the
 code, icons and pictures are our own.
+
+Honeycomb, PageTurn, TenDays and TabGrid follow ideas from Apple, Thermostat from Nest, Climb from Strava, WordBank from Duolingo,
+BusyTimes from Google Maps and MoodSlider from Instagram. The same goes for these: no connection to the makers, and nothing copied.
 
 ## License
 

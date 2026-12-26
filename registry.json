@@ -2186,6 +2186,132 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "honeycomb",
+      "type": "registry:component",
+      "title": "Honeycomb",
+      "description": "A field of round icons you push around. The ones in the middle are large, and they shrink towards the edge.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/honeycomb/honeycomb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "thermostat",
+      "type": "registry:component",
+      "title": "Thermostat",
+      "description": "Turn the ring to set how warm it should be. It glows while it heats, goes blue while it cools, and calms down once it is there.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/thermostat/thermostat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "climb",
+      "type": "registry:component",
+      "title": "Climb",
+      "description": "A route and its hills, tied together. Move along the hills and a dot runs along the route. Pull over a stretch to measure it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/climb/climb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pageturn",
+      "type": "registry:component",
+      "title": "PageTurn",
+      "description": "A book on the screen. Take a page by its corner and it folds over under your finger, with the next one already below.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/pageturn/pageturn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wordbank",
+      "type": "registry:component",
+      "title": "WordBank",
+      "description": "Build a sentence out of loose words. Press one and it flies up into the line, press it again and it flies home.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/wordbank/wordbank.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tendays",
+      "type": "registry:component",
+      "title": "TenDays",
+      "description": "The weather ahead, every day as a bar on one scale from the coldest to the warmest. Press a day and it opens into its hours.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tendays/tendays.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "busytimes",
+      "type": "registry:component",
+      "title": "BusyTimes",
+      "description": "How full a place usually is, hour by hour, with right now beside it. One button finds the quietest hour.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/busytimes/busytimes.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "moodslider",
+      "type": "registry:component",
+      "title": "MoodSlider",
+      "description": "A question you answer with a face. Pull it and it goes from miserable to delighted, let go and you see what others felt.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/moodslider/moodslider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tabgrid",
+      "type": "registry:component",
+      "title": "TabGrid",
+      "description": "Open pages that shrink into a grid and grow back out of it. Flick one away and the others close ranks.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tabgrid/tabgrid.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
