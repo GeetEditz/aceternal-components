@@ -12334,6 +12334,309 @@ export function Example() {
       { q: "How does it work on a phone?", a: "Two buttons below the text take the whole suggestion or one word." },
     ],
   },
+  {
+    slug: "updraft",
+    title: "Updraft",
+    category: "Scroll & navigation",
+    summary: "A spiral of pictures around a title.",
+    description:
+      "Pictures that rise in a spiral around your words. Each one hangs on an invisible pole in the middle and turns once around it on its way up. The idea comes from the \"Behind the scenes\" part of studiomarcar.com.",
+    file: "registry/updraft/updraft.tsx",
+    importFrom: "@/components/updraft",
+    demo: "/demos/updraft/",
+    added: "2026-12-27",
+    tags: ["scroll","gallery","3d","images"],
+    usage: `import { Updraft } from "@/components/updraft";
+
+const photos = ["/one.jpg", "/two.jpg", "/three.jpg"];
+
+export function Example() {
+  return (
+    <Updraft title={"BEHIND\\nTHE SCENES"} items={photos.map((src) => <img key={src} src={src} alt="" />)}>
+      <a href="/photos">See all pictures</a>
+    </Updraft>
+  );
+}`,
+    notes: [
+      "The words stay in the middle for as long as pictures pass.",
+      "Put anything square in it: images, videos or your own drawings.",
+      "It needs a parent without overflow: hidden, because the words are sticky.",
+      "The idea comes from the \"Behind the scenes\" part of studiomarcar.com. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "ReactNode[]", default: "-", description: "The pictures: images, videos or anything that fills a square. Twelve to thirty work well." },
+      { name: "title", type: "string", default: "-", description: "The words in the middle. Every line break starts a new line." },
+      { name: "children", type: "ReactNode", default: "-", description: "What stands below the words, such as a link." },
+      { name: "turns", type: "number", default: "1", description: "How many times each picture goes around." },
+      { name: "ink", type: "string", default: "\"#f7f7f5\"", description: "Colour of the words." },
+      { name: "paper", type: "string", default: "\"#111111\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Updraft items={photos} title={"BEHIND\\nTHE SCENES"} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Updraft items={photos} title={"BEHIND\\nTHE SCENES"} ink="#ffffff" paper="#14213d" />` },
+      { id: "twice", title: "Two turns", description: "Each picture goes around twice.", code: `<Updraft items={photos} title={"BEHIND\\nTHE SCENES"} turns={2} />` },
+      { id: "warm", title: "Rust", description: "Cream words on a rust page. Light words read best over pictures.", code: `<Updraft items={photos} title={"BEHIND\\nTHE SCENES"} ink="#fff1d6" paper="#74210f" />` },
+    ],
+    howItWorks: [
+      { title: "The pole", body: "Every picture has its turning point in the middle of the page, so it swings from the left past the front to the right and around the back." },
+      { title: "The scroll", body: "How far a picture has risen decides how far it has turned. Scroll up and it all runs backwards." },
+      { title: "A soft hand", body: "The turning follows the page a moment later, so a mouse wheel does not make it jerk." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The words are one heading, read out in one piece.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How many pictures does it need?", a: "Twelve to thirty. With fewer the spiral is short, with more it goes on longer." },
+      { q: "How do I make the section longer?", a: "Add pictures. Each one adds a little height." },
+    ],
+  },
+  {
+    slug: "overpass",
+    title: "Overpass",
+    category: "Type & editorial",
+    summary: "Words running along a curved band.",
+    description:
+      "A band that swings across the page with words running along it. It draws itself in from the right when you get there. The idea comes from the orange band on two26.studio.",
+    file: "registry/overpass/overpass.tsx",
+    importFrom: "@/components/overpass",
+    demo: "/demos/overpass/",
+    added: "2026-12-27",
+    tags: ["marquee","text","svg","banner"],
+    usage: `import { Overpass } from "@/components/overpass";
+
+export function Example() {
+  return <Overpass items={["MADE WITH CARE", "OPEN ALL SUMMER"]} />;
+}`,
+    notes: [
+      "Scrolling pushes the words along a little faster.",
+      "They wait while a mouse is on the band.",
+      "A narrow screen gets its own drawing, so the words stay large.",
+      "The idea comes from the orange band on two26.studio. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "string[]", default: "-", description: "What runs along the band, one after another." },
+      { name: "speed", type: "number", default: "75", description: "Pixels a second. A minus sign turns it around." },
+      { name: "push", type: "number", default: "1", description: "How much scrolling pushes it. 0 leaves it alone." },
+      { name: "bend", type: "number", default: "1", description: "How strongly it bends. 0 is flat, 1 is as drawn." },
+      { name: "dot", type: "string", default: "\"•\"", description: "What stands between the words." },
+      { name: "band", type: "string", default: "\"#ff5a00\"", description: "Colour of the band." },
+      { name: "ink", type: "string", default: "\"#ffffff\"", description: "Colour of the words." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Overpass items={["MADE WITH CARE", "OPEN ALL SUMMER"]} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Overpass items={["MADE WITH CARE", "OPEN ALL SUMMER"]} band="#f4f4f5" ink="#121214" />` },
+      { id: "flat", title: "Flat, the other way", description: "A straight band that runs to the right.", code: `<Overpass items={["MADE WITH CARE", "OPEN ALL SUMMER"]} bend={0} speed={-60} />` },
+      { id: "warm", title: "Green on cream", description: "Any two colours work.", code: `<Overpass items={["MADE WITH CARE", "OPEN ALL SUMMER"]} band="#0b5d3b" ink="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The band", body: "It is a thick line in an SVG. Drawing it in only means moving a dash." },
+      { title: "The words", body: "They sit on the same line and slide along it. As many copies are made as the line needs." },
+      { title: "The end of the band", body: "The words are cut with the band while it draws itself, so they never stand on the bare page." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Screen readers get the words once, not every copy.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it run the other way?", a: "Yes. Give speed a minus sign." },
+      { q: "Can I make it straight?", a: "Set bend to 0." },
+    ],
+  },
+  {
+    slug: "smoulder",
+    title: "Smoulder",
+    category: "Type & editorial",
+    summary: "Text that glows as you scroll through it.",
+    description:
+      "A paragraph that catches fire as you scroll. A glow runs through the letters, lifts them for a moment, and leaves them dark behind it. The idea comes from the text \"A bit about us\" on two26.studio.",
+    file: "registry/smoulder/smoulder.tsx",
+    importFrom: "@/components/smoulder",
+    demo: "/demos/smoulder/",
+    added: "2026-12-27",
+    tags: ["text","scroll","reveal","typography"],
+    usage: `import { Smoulder } from "@/components/smoulder";
+
+export function Example() {
+  return (
+    <Smoulder label="A bit about us" tags={[{ text: "Early risers", x: 100, y: -2 }]}>
+      We think a garden needs patience.
+    </Smoulder>
+  );
+}`,
+    notes: [
+      "The text stays in the middle of the screen until the glow has reached the end.",
+      "Tags are optional. Each one pops up when the glow gets to its height.",
+      "It needs a parent without overflow: hidden, because the text is sticky.",
+      "The idea comes from the text \"A bit about us\" on two26.studio. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "string", default: "-", description: "The text." },
+      { name: "label", type: "string", default: "-", description: "A short line above it." },
+      { name: "tags", type: "{ text: string; x: number; y: number }[]", default: "[]", description: "Small tags that pop up once the glow has passed. x and y are percent of the text." },
+      { name: "spread", type: "number", default: "13", description: "How many letters glow at once." },
+      { name: "length", type: "number", default: "1.3", description: "How far you scroll until it is done, in screen heights." },
+      { name: "lift", type: "number", default: "0.12", description: "How much larger a letter gets while it glows." },
+      { name: "ink", type: "string", default: "\"#0b0a09\"", description: "Colour of the text." },
+      { name: "paper", type: "string", default: "\"#f7eee7\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#ff5400\"", description: "Colour of the glow and the tags." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Smoulder>We think a garden needs patience.</Smoulder>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Smoulder ink="#f4f4f5" paper="#121214" accent="#ff6a2b">We think a garden needs patience.</Smoulder>` },
+      { id: "short", title: "One line", description: "A short text that is done sooner.", code: `<Smoulder accent="#2440ff" length={0.8} spread={9}>We think a garden needs patience.</Smoulder>` },
+      { id: "warm", title: "Green", description: "A green glow on a pale green page.", code: `<Smoulder ink="#0d2a1c" paper="#e6efe0" accent="#0f9d58">We think a garden needs patience.</Smoulder>` },
+    ],
+    howItWorks: [
+      { title: "The glow", body: "It is about a dozen letters wide. In it a letter goes from pale to bright to dark." },
+      { title: "The lift", body: "At its brightest a letter is a little larger and a little tilted, each to its own side." },
+      { title: "Backwards", body: "Everything follows the scroll, so scrolling up puts the fire out again." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Screen readers get the plain text, not single letters.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How long can the text be?", a: "It has to fit on the screen. About forty words is a good length." },
+      { q: "Can I make it quicker?", a: "Lower length. It is how many screens you scroll until the glow is done." },
+    ],
+  },
+  {
+    slug: "ferris",
+    title: "Ferris",
+    category: "Scroll & navigation",
+    summary: "Pictures on a giant turning wheel.",
+    description:
+      "Your pictures on a giant wheel seen from the front. The near ones are large and rise, the far ones are tiny and sink behind them, and a soft blot follows your pointer. The idea comes from the home page of alessandroressia.com.",
+    file: "registry/ferris/ferris.tsx",
+    importFrom: "@/components/ferris",
+    demo: "/demos/ferris/",
+    added: "2026-12-27",
+    tags: ["gallery","scroll","drag","portfolio"],
+    usage: `import { Ferris } from "@/components/ferris";
+
+const films = [
+  { id: "tide", title: "Low Tide", media: <img src="/tide.jpg" alt="" /> },
+  { id: "bus", title: "Night Bus", media: <img src="/bus.jpg" alt="" />, ratio: 4 / 3 },
+];
+
+export function Example() {
+  return <Ferris items={films} onOpen={(film) => location.assign(\`/films/\${film.id}\`)} />;
+}`,
+    notes: [
+      "When you stop, it settles on the nearest picture and writes its name at the bottom left.",
+      "Scroll, drag up and down, use the arrow keys, or press Prev and Next.",
+      "For a page that is nothing but this, scroll=\"wheel\" takes the mouse wheel and never ends.",
+      "The idea comes from the home page of alessandroressia.com. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "FerrisItem[]", default: "-", description: "The pictures. With fewer than 28 they come around more than once. Each has id, title, media, ratio (optional)." },
+      { name: "onOpen", type: "(item: FerrisItem) => void", default: "-", description: "Called with the picture that was pressed. Leave it out and there is no label by the pointer." },
+      { name: "scroll", type: "\"page\" | \"wheel\"", default: "\"page\"", description: "\"page\" stands still while the page scrolls past and turns with it. \"wheel\" is for a full page: it takes the mouse wheel and never ends." },
+      { name: "length", type: "number", default: "4", description: "With \"page\": how far you scroll for one round, in screen heights." },
+      { name: "words", type: "{ open: string; prev: string; next: string }", default: "{ open: \"Play\", prev: \"Prev\", next: \"Next\" }", description: "The label by the pointer and the two buttons." },
+      { name: "blot", type: "boolean", default: "true", description: "Whether the blot follows the pointer." },
+      { name: "ink", type: "string", default: "\"#0c0c0d\"", description: "Colour of the text and of the blot." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Ferris items={films} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Ferris items={films} ink="#f4f4f5" paper="#121214" />` },
+      { id: "quick", title: "A shorter round", description: "Half the scrolling for one round.", code: `<Ferris items={films} length={2} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Ferris items={films} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The wheel", body: "Every picture has a place on a circle. How near it is to you decides its size and what it covers." },
+      { title: "Never empty", body: "With fewer than 28 pictures they come around more than once, so the back of the wheel is always full." },
+      { title: "The blot", body: "It lies behind the large pictures and turns the tiny ones it touches grey." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Arrow keys turn it by one picture and Enter opens the one in front.",
+      "The name of the picture in front is a button.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can pictures have different shapes?", a: "Yes. Give each its own ratio, width by height." },
+      { q: "Can I put videos in?", a: "Yes. media takes anything that fills its space. Mute them, and remember that each one is there more than once." },
+    ],
+  },
+  {
+    slug: "rollcall",
+    title: "RollCall",
+    category: "Scroll & navigation",
+    summary: "Teams of portraits that tip up as you scroll.",
+    description:
+      "A team that stands up. Portraits lie flat in the distance, tip up around the name of the team, and fall away over the top as the next ones come. The idea comes from the team on yodezeen.com.",
+    file: "registry/rollcall/rollcall.tsx",
+    importFrom: "@/components/rollcall",
+    demo: "/demos/rollcall/",
+    added: "2026-12-27",
+    tags: ["team","scroll","3d","images"],
+    usage: `import { RollCall } from "@/components/rollcall";
+
+const teams = [
+  { name: "ARCHITECTS", people: [{ name: "Ana R.", photo: <img src="/ana.jpg" alt="" /> }] },
+  { name: "WORKSHOP", people: [{ name: "Ben O.", photo: <img src="/ben.jpg" alt="" /> }] },
+];
+
+export function Example() {
+  return <RollCall teams={teams} />;
+}`,
+    notes: [
+      "A large team comes in several groups, up to 25 portraits at a time, 12 on a phone.",
+      "The names at the bottom scroll to their team.",
+      "With a mouse, a portrait shows its name.",
+      "The idea comes from the team on yodezeen.com. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "teams", type: "RollCallTeam[]", default: "-", description: "The teams, in the order they come. Each has name, people." },
+      { name: "length", type: "number", default: "2.3", description: "How far you scroll for each group of portraits, in screen heights." },
+      { name: "ratio", type: "number", default: "0.73", description: "Width of a portrait for a height of 1." },
+      { name: "ink", type: "string", default: "\"#ffffff\"", description: "Colour of the names." },
+      { name: "paper", type: "string", default: "\"#000000\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<RollCall teams={teams} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<RollCall teams={teams} ink="#ffffff" paper="#14213d" />` },
+      { id: "one", title: "One team", description: "No list of names at the bottom.", code: `<RollCall teams={[everyone]} />` },
+      { id: "warm", title: "Rust", description: "Cream words on a rust page. Light words read best over pictures.", code: `<RollCall teams={teams} ink="#fff1d6" paper="#4a150b" />` },
+    ],
+    howItWorks: [
+      { title: "Standing up", body: "A portrait starts far away and lying on its back. As you scroll it comes closer and tips up." },
+      { title: "Not all at once", body: "Each one starts a little earlier or later, so the group moves like people and not like a wall." },
+      { title: "The way out", body: "It is the same movement the other way: over the top and into the distance." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Screen readers get each team as a heading with a list of names.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "What shape should the photos be?", a: "Upright. Change ratio if yours are not about 3 by 4." },
+      { q: "Does it work with one team?", a: "Yes. The names at the bottom are left out then." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

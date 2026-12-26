@@ -2452,6 +2452,76 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "updraft",
+      "type": "registry:component",
+      "title": "Updraft",
+      "description": "Pictures that rise in a spiral around your words. Each one hangs on an invisible pole in the middle and turns once around it on its way up.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/updraft/updraft.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "overpass",
+      "type": "registry:component",
+      "title": "Overpass",
+      "description": "A band that swings across the page with words running along it. It draws itself in from the right when you get there.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/overpass/overpass.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "smoulder",
+      "type": "registry:component",
+      "title": "Smoulder",
+      "description": "A paragraph that catches fire as you scroll. A glow runs through the letters, lifts them for a moment, and leaves them dark behind it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/smoulder/smoulder.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ferris",
+      "type": "registry:component",
+      "title": "Ferris",
+      "description": "Your pictures on a giant wheel seen from the front. The near ones are large and rise, the far ones are tiny and sink behind them, and a soft blot follows your pointer.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ferris/ferris.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rollcall",
+      "type": "registry:component",
+      "title": "RollCall",
+      "description": "A team that stands up. Portraits lie flat in the distance, tip up around the name of the team, and fall away over the top as the next ones come.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/rollcall/rollcall.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

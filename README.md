@@ -168,6 +168,11 @@ Free and open source under MIT. Published one at a time.
 | [**Controls**](https://components.aceternal.in/components/controls/) | Switches and tall sliders you push with a thumb. Push past the end and they stretch. | `npx shadcn@latest add https://components.aceternal.in/r/controls.json` |
 | [**NowPlaying**](https://components.aceternal.in/components/nowplaying/) | A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. | `npx shadcn@latest add https://components.aceternal.in/r/nowplaying.json` |
 | [**CoverFlow**](https://components.aceternal.in/components/coverflow/) | Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. | `npx shadcn@latest add https://components.aceternal.in/r/coverflow.json` |
+| [**Updraft**](https://components.aceternal.in/components/updraft/) | Pictures that rise in a spiral around your words. Each one hangs on an invisible pole in the middle and turns once around it on its way up. | `npx shadcn@latest add https://components.aceternal.in/r/updraft.json` |
+| [**Overpass**](https://components.aceternal.in/components/overpass/) | A band that swings across the page with words running along it. It draws itself in from the right when you get there. | `npx shadcn@latest add https://components.aceternal.in/r/overpass.json` |
+| [**Smoulder**](https://components.aceternal.in/components/smoulder/) | A paragraph that catches fire as you scroll. A glow runs through the letters, lifts them for a moment, and leaves them dark behind it. | `npx shadcn@latest add https://components.aceternal.in/r/smoulder.json` |
+| [**Ferris**](https://components.aceternal.in/components/ferris/) | Your pictures on a giant wheel seen from the front. The near ones are large and rise, the far ones are tiny and sink behind them, and a soft blot follows your pointer. | `npx shadcn@latest add https://components.aceternal.in/r/ferris.json` |
+| [**RollCall**](https://components.aceternal.in/components/rollcall/) | A team that stands up. Portraits lie flat in the distance, tip up around the name of the team, and fall away over the top as the next ones come. | `npx shadcn@latest add https://components.aceternal.in/r/rollcall.json` |
 | [**EaseCurve**](https://components.aceternal.in/components/easecurve/) | An editor for the easing of a motion. Pull two handles, and a ball shows at once how it feels. | `npx shadcn@latest add https://components.aceternal.in/r/easecurve.json` |
 | [**Equalizer**](https://components.aceternal.in/components/equalizer/) | An equalizer you can draw. Pull one point, or run over all of them in a single stroke, and the line bends to your hand. | `npx shadcn@latest add https://components.aceternal.in/r/equalizer.json` |
 | [**DayPlan**](https://components.aceternal.in/components/dayplan/) | A day you plan by hand. Pull over free time to make an event, carry it, stretch it, and events at the same time make room. | `npx shadcn@latest add https://components.aceternal.in/r/dayplan.json` |
@@ -246,6 +251,9 @@ from its source.
 Wheel, Controls, SwipeRow, SlideConfirm, NowPlaying and CoverFlow follow ideas from Apple, Stories from Instagram, Ride from Uber, Reactions
 from Facebook and LinkedIn, and Departures from the Solari boards in old stations. None of these makers is connected to this project, and the
 code, icons and pictures are our own.
+
+Updraft follows an idea from Studio Marcar, Overpass and Smoulder from two26, Ferris from Alessandro Ressia, and RollCall from Yodezeen.
+No connection to the makers, and the code, words and pictures are our own.
 
 EaseCurve follows an idea from Figma, Equalizer from Spotify, DayPlan from Google Calendar, Sheet from Excel, PriceMap from Airbnb,
 SplitBill from Splitwise, GhostText from Gmail, YearGrid from GitHub, and Corner and Nearby from Apple. No connection to the makers, and nothing copied.
