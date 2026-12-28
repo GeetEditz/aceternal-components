@@ -2522,6 +2522,160 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "bottomsheet",
+      "type": "registry:component",
+      "title": "BottomSheet",
+      "description": "A sheet you pull up from below. One flick carries it from a small strip to full height and straight on into the list, without a break.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/bottomsheet/bottomsheet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gradient",
+      "type": "registry:component",
+      "title": "Gradient",
+      "description": "An editor for colour gradients. Press the bar to add a colour, pull it along, or pull it off to throw it away, and turn the arrow on the picture.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/gradient/gradient.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trim",
+      "type": "registry:component",
+      "title": "Trim",
+      "description": "Cut a video to its best part. Pull the ends or slide the whole window, and the picture is always the frame under your finger.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/trim/trim.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "beatgrid",
+      "type": "registry:component",
+      "title": "BeatGrid",
+      "description": "A drum machine you can hear. Press or run over the boxes, start it, and change the beat while it plays.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/beatgrid/beatgrid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wires",
+      "type": "registry:component",
+      "title": "Wires",
+      "description": "Boxes you plug into each other. Pull a wire from one side to the next, it snaps in and begins to flow.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/wires/wires.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slashmenu",
+      "type": "registry:component",
+      "title": "SlashMenu",
+      "description": "A page of blocks. Type / and choose what the line should be, or write # and - as you go.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/slashmenu/slashmenu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "develop",
+      "type": "registry:component",
+      "title": "Develop",
+      "description": "A photo editor with one ruler. Choose what to change, pull the ruler, and press the picture to see how it was.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/develop/develop.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "emojipicker",
+      "type": "registry:component",
+      "title": "EmojiPicker",
+      "description": "Find an emoji by word, by group or by arrow key. The one you point at shows large, with its name, before you take it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/emojipicker/emojipicker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bedtime",
+      "type": "registry:component",
+      "title": "Bedtime",
+      "description": "A night on a ring. Pull either end, or carry the whole night, and it says how long you sleep.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/bedtime/bedtime.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "guess",
+      "type": "registry:component",
+      "title": "Guess",
+      "description": "A word to find in six tries. Letters turn over one by one, and the keys remember what you know.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/guess/guess.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trail",
+      "type": "registry:component",
+      "title": "Trail",
+      "description": "A line that draws itself down the page in wide swings and loops. Where it reaches a title, the words part, a sticker jumps in between and a note pops up.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/trail/trail.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

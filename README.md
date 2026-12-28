@@ -168,6 +168,17 @@ Free and open source under MIT. Published one at a time.
 | [**Controls**](https://components.aceternal.in/components/controls/) | Switches and tall sliders you push with a thumb. Push past the end and they stretch. | `npx shadcn@latest add https://components.aceternal.in/r/controls.json` |
 | [**NowPlaying**](https://components.aceternal.in/components/nowplaying/) | A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. | `npx shadcn@latest add https://components.aceternal.in/r/nowplaying.json` |
 | [**CoverFlow**](https://components.aceternal.in/components/coverflow/) | Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. | `npx shadcn@latest add https://components.aceternal.in/r/coverflow.json` |
+| [**BottomSheet**](https://components.aceternal.in/components/bottomsheet/) | A sheet you pull up from below. One flick carries it from a small strip to full height and straight on into the list, without a break. | `npx shadcn@latest add https://components.aceternal.in/r/bottomsheet.json` |
+| [**Gradient**](https://components.aceternal.in/components/gradient/) | An editor for colour gradients. Press the bar to add a colour, pull it along, or pull it off to throw it away, and turn the arrow on the picture. | `npx shadcn@latest add https://components.aceternal.in/r/gradient.json` |
+| [**Trim**](https://components.aceternal.in/components/trim/) | Cut a video to its best part. Pull the ends or slide the whole window, and the picture is always the frame under your finger. | `npx shadcn@latest add https://components.aceternal.in/r/trim.json` |
+| [**BeatGrid**](https://components.aceternal.in/components/beatgrid/) | A drum machine you can hear. Press or run over the boxes, start it, and change the beat while it plays. | `npx shadcn@latest add https://components.aceternal.in/r/beatgrid.json` |
+| [**Wires**](https://components.aceternal.in/components/wires/) | Boxes you plug into each other. Pull a wire from one side to the next, it snaps in and begins to flow. | `npx shadcn@latest add https://components.aceternal.in/r/wires.json` |
+| [**SlashMenu**](https://components.aceternal.in/components/slashmenu/) | A page of blocks. Type / and choose what the line should be, or write # and - as you go. | `npx shadcn@latest add https://components.aceternal.in/r/slashmenu.json` |
+| [**Develop**](https://components.aceternal.in/components/develop/) | A photo editor with one ruler. Choose what to change, pull the ruler, and press the picture to see how it was. | `npx shadcn@latest add https://components.aceternal.in/r/develop.json` |
+| [**EmojiPicker**](https://components.aceternal.in/components/emojipicker/) | Find an emoji by word, by group or by arrow key. The one you point at shows large, with its name, before you take it. | `npx shadcn@latest add https://components.aceternal.in/r/emojipicker.json` |
+| [**Bedtime**](https://components.aceternal.in/components/bedtime/) | A night on a ring. Pull either end, or carry the whole night, and it says how long you sleep. | `npx shadcn@latest add https://components.aceternal.in/r/bedtime.json` |
+| [**Guess**](https://components.aceternal.in/components/guess/) | A word to find in six tries. Letters turn over one by one, and the keys remember what you know. | `npx shadcn@latest add https://components.aceternal.in/r/guess.json` |
+| [**Trail**](https://components.aceternal.in/components/trail/) | A line that draws itself down the page in wide swings and loops. Where it reaches a title, the words part, a sticker jumps in between and a note pops up. | `npx shadcn@latest add https://components.aceternal.in/r/trail.json` |
 | [**Updraft**](https://components.aceternal.in/components/updraft/) | Pictures that rise in a spiral around your words. Each one hangs on an invisible pole in the middle and turns once around it on its way up. | `npx shadcn@latest add https://components.aceternal.in/r/updraft.json` |
 | [**Overpass**](https://components.aceternal.in/components/overpass/) | A band that swings across the page with words running along it. It draws itself in from the right when you get there. | `npx shadcn@latest add https://components.aceternal.in/r/overpass.json` |
 | [**Smoulder**](https://components.aceternal.in/components/smoulder/) | A paragraph that catches fire as you scroll. A glow runs through the letters, lifts them for a moment, and leaves them dark behind it. | `npx shadcn@latest add https://components.aceternal.in/r/smoulder.json` |
@@ -251,6 +262,9 @@ from its source.
 Wheel, Controls, SwipeRow, SlideConfirm, NowPlaying and CoverFlow follow ideas from Apple, Stories from Instagram, Ride from Uber, Reactions
 from Facebook and LinkedIn, and Departures from the Solari boards in old stations. None of these makers is connected to this project, and the
 code, icons and pictures are our own.
+
+BottomSheet, Trim, Develop, Bedtime and BeatGrid follow ideas from Apple, Gradient from Figma, Wires from n8n, SlashMenu from Notion,
+EmojiPicker from Slack, Guess from Wordle, and Trail from two26. No connection to the makers, and nothing copied.
 
 Updraft follows an idea from Studio Marcar, Overpass and Smoulder from two26, Ferris from Alessandro Ressia, and RollCall from Yodezeen.
 No connection to the makers, and the code, words and pictures are our own.

@@ -12637,6 +12637,709 @@ export function Example() {
       { q: "Does it work with one team?", a: "Yes. The names at the bottom are left out then." },
     ],
   },
+  {
+    slug: "bottomsheet",
+    title: "BottomSheet",
+    category: "Interface",
+    summary: "A sheet that opens and scrolls in one pull.",
+    description:
+      "A sheet you pull up from below. One flick carries it from a small strip to full height and straight on into the list, without a break. The idea comes from Apple Maps.",
+    file: "registry/bottomsheet/bottomsheet.tsx",
+    importFrom: "@/components/bottomsheet",
+    demo: "/demos/bottomsheet/",
+    added: "2026-12-28",
+    tags: ["sheet","drag","touch","mobile"],
+    usage: `import { useState } from "react";
+import { BottomSheet } from "@/components/bottomsheet";
+
+export function Example() {
+  const [stop, setStop] = useState(1);
+  return (
+    <BottomSheet value={stop} onChange={setStop} behind={<div style={{ background: "#a9d8ec" }} />}>
+      <div style={{ padding: 20 }}>Everything in the sheet</div>
+    </BottomSheet>
+  );
+}`,
+    notes: [
+      "Give it as many resting places as you like, in pixels or as a part of the height.",
+      "It lies inside its own area. Give that the size of the screen for a whole page.",
+      "The mouse wheel works the same way as a finger.",
+      "The idea comes from Apple Maps. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "What lies in the sheet." },
+      { name: "behind", type: "ReactNode", default: "-", description: "What lies behind it, such as a map." },
+      { name: "stops", type: "number[]", default: "[0.2, 0.5, 0.94]", description: "Where it can rest, from low to high: pixels, or a part of the height up to 1." },
+      { name: "value", type: "number", default: "-", description: "Number of the stop it rests at." },
+      { name: "onChange", type: "(stop: number) => void", default: "-", description: "Called with the number of the stop it comes to rest at." },
+      { name: "height", type: "number | string", default: "640", description: "Height of the whole area." },
+      { name: "label", type: "string", default: "\"Sheet\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<BottomSheet value={stop} onChange={setStop} behind={<Map />}>{places}</BottomSheet>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<BottomSheet value={stop} onChange={setStop} behind={<Map />} ink="#f4f4f5" paper="#121214">{places}</BottomSheet>` },
+      { id: "two", title: "Two sizes", description: "Only a small one and a large one.", code: `<BottomSheet value={stop} onChange={setStop} behind={<Map />} stops={[0.32, 0.9]}>{places}</BottomSheet>` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<BottomSheet value={stop} onChange={setStop} behind={<Map />} ink="#1d1a14" paper="#f4ecdc">{places}</BottomSheet>` },
+    ],
+    howItWorks: [
+      { title: "One number", body: "Up to the highest stop the number moves the sheet. Beyond that it moves the list. So there is no moment where one thing ends and the other begins." },
+      { title: "Letting go", body: "It works out where your hand was sending it and takes the resting place closest to that." },
+      { title: "Pressing", body: "A press only counts if you did not pull, so buttons in the list are safe to start on." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The handle is a button. The up and down arrows change the size.",
+      "Moving through the list with Tab opens the sheet and brings what is focused into view.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I open it from outside?", a: "Yes. Change value, and it glides to that stop." },
+      { q: "Can a form be in it?", a: "Yes. Pulls that start on a field are left to the field." },
+    ],
+  },
+  {
+    slug: "gradient",
+    title: "Gradient",
+    category: "Interface",
+    summary: "Make a colour gradient by hand.",
+    description:
+      "An editor for colour gradients. Press the bar to add a colour, pull it along, or pull it off to throw it away, and turn the arrow on the picture. The idea comes from Figma.",
+    file: "registry/gradient/gradient.tsx",
+    importFrom: "@/components/gradient",
+    demo: "/demos/gradient/",
+    added: "2026-12-28",
+    tags: ["editor","color","css","input"],
+    usage: `import { useState } from "react";
+import { Gradient, gradientCss } from "@/components/gradient";
+
+export function Example() {
+  const [value, setValue] = useState({ angle: 125, stops: [{ at: 0, color: "#ff3d2e" }, { at: 100, color: "#2f49ff" }] });
+  return (
+    <div style={{ background: gradientCss(value) }}>
+      <Gradient value={value} onChange={setValue} />
+    </div>
+  );
+}`,
+    notes: [
+      "A new colour starts out as exactly what was there before, so nothing jumps.",
+      "gradientCss() gives you the line of CSS for any value.",
+      "Near every 45 degrees the arrow holds on a little.",
+      "The idea comes from Figma. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "GradientValue", default: "-", description: "The angle and the colours. Each has angle, stops." },
+      { name: "onChange", type: "(v: GradientValue) => void", default: "-", description: "Called with the new value." },
+      { name: "height", type: "number", default: "260", description: "Height of the picture." },
+      { name: "words", type: "{ copy: string; copied: string }", default: "{ copy: \"Copy CSS\", copied: \"Copied\" }", description: "What the button says." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Gradient value={value} onChange={setValue} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Gradient value={value} onChange={setValue} ink="#f4f4f5" paper="#121214" />` },
+      { id: "low", title: "A low picture", description: "Takes less room on the page.", code: `<Gradient value={value} onChange={setValue} height={140} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Gradient value={value} onChange={setValue} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The bar", body: "It always runs from left to right, whatever the angle, so you can see the order of the colours." },
+      { title: "The picture", body: "The white line shows where the gradient begins and ends, with a dot for every colour." },
+      { title: "Grey", body: "Grey has no hue. The editor remembers the last one, so you find your way back to it." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "Colours can be reached with Tab. The arrows move them, Delete removes them, and Shift makes larger steps.",
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How few colours can there be?", a: "Two. The last two cannot be pulled off." },
+      { q: "Does it do round gradients?", a: "No, only straight ones." },
+    ],
+  },
+  {
+    slug: "trim",
+    title: "Trim",
+    category: "Interface",
+    summary: "Trim a video by its ends.",
+    description:
+      "Cut a video to its best part. Pull the ends or slide the whole window, and the picture is always the frame under your finger. The idea comes from trimming a video on the iPhone.",
+    file: "registry/trim/trim.tsx",
+    importFrom: "@/components/trim",
+    demo: "/demos/trim/",
+    added: "2026-12-28",
+    tags: ["video","editor","drag","input"],
+    usage: `import { useState } from "react";
+import { Trim } from "@/components/trim";
+
+export function Example() {
+  const [part, setPart] = useState<[number, number]>([5, 15]);
+  return <Trim frame={(t) => <img src={\`/frames/\${Math.round(t)}.jpg\`} alt="" />} length={24} value={part} onChange={setPart} />;
+}`,
+    notes: [
+      "You draw the pictures: frames you made on your server, or a video that is sent to a time.",
+      "Playing stays inside the part you chose and starts over.",
+      "It does not cut the file. It tells you the start and the end.",
+      "The idea comes from trimming a video on the iPhone. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "frame", type: "(t: number) => ReactNode", default: "-", description: "Draws the picture at a time in seconds. It fills the space it gets." },
+      { name: "length", type: "number", default: "-", description: "Length of the whole video in seconds." },
+      { name: "value", type: "[number, number]", default: "-", description: "Start and end of the part that stays, in seconds." },
+      { name: "onChange", type: "(v: [number, number]) => void", default: "-", description: "Called with the new value." },
+      { name: "min", type: "number", default: "1", description: "The shortest part, in seconds." },
+      { name: "ratio", type: "number", default: "16 / 9", description: "Width of the picture for a height of 1." },
+      { name: "onSave", type: "(v: [number, number]) => void", default: "-", description: "Called when the button is pressed. Without it there is no button." },
+      { name: "saveText", type: "string", default: "\"Save\"", description: "What the button says." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#ffc800\"", description: "Colour of the frame." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Trim frame={frame} length={24} value={part} onChange={setPart} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Trim frame={frame} length={24} value={part} onChange={setPart} ink="#f4f4f5" paper="#121214" />` },
+      { id: "wide", title: "Wide film", description: "For a picture from the cinema.", code: `<Trim frame={frame} length={24} value={part} onChange={setPart} ratio={2.35} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Trim frame={frame} length={24} value={part} onChange={setPart} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The strip", body: "It asks for as many small pictures as fit, each from its own moment." },
+      { title: "The frame", body: "The ends lie outside the strip, so the first and the last picture are never covered." },
+      { title: "The picture", body: "It follows the end you pull. When you let go of the last one, it shows the final moments." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How do I use it with a real video?", a: "Take a still every second on your server and return the closest one from frame." },
+      { q: "Can I set a longest part?", a: "Not by itself. Check the length in onChange and pass back what you allow." },
+    ],
+  },
+  {
+    slug: "beatgrid",
+    title: "BeatGrid",
+    category: "Interface",
+    summary: "A drum machine in a grid.",
+    description:
+      "A drum machine you can hear. Press or run over the boxes, start it, and change the beat while it plays. The idea comes from the beat sequencer in GarageBand.",
+    file: "registry/beatgrid/beatgrid.tsx",
+    importFrom: "@/components/beatgrid",
+    demo: "/demos/beatgrid/",
+    added: "2026-12-28",
+    tags: ["audio","grid","music","play"],
+    usage: `import { useState } from "react";
+import { BeatGrid } from "@/components/beatgrid";
+
+const empty = Array.from({ length: 6 }, () => Array<boolean>(16).fill(false));
+
+export function Example() {
+  const [beat, setBeat] = useState(empty);
+  const [bpm, setBpm] = useState(110);
+  return <BeatGrid value={beat} onChange={setBeat} bpm={bpm} onBpm={setBpm} />;
+}`,
+    notes: [
+      "All sounds are made in the browser, so there are no files to load.",
+      "Hold and run over the boxes to paint a row.",
+      "A phone shows half of the beat at a time.",
+      "The idea comes from the beat sequencer in GarageBand. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "tracks", type: "BeatTrack[]", default: "KIT", description: "The drums, one for each row. Without it you get six. Each has id, name, sound, color." },
+      { name: "value", type: "boolean[][]", default: "-", description: "One row for each track, with true where it sounds. All rows have the same length." },
+      { name: "onChange", type: "(v: boolean[][]) => void", default: "-", description: "Called with the whole new grid." },
+      { name: "bpm", type: "number", default: "-", description: "Beats in a minute." },
+      { name: "onBpm", type: "(bpm: number) => void", default: "-", description: "Called with the new speed." },
+      { name: "presets", type: "{ name: string; bpm: number; value: boolean[][] }[]", default: "-", description: "Named beats to start from." },
+      { name: "volume", type: "number", default: "0.7", description: "From 0 to 1." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<BeatGrid value={beat} onChange={setBeat} bpm={bpm} onBpm={setBpm} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<BeatGrid value={beat} onChange={setBeat} bpm={bpm} onBpm={setBpm} ink="#f4f4f5" paper="#121214" />` },
+      { id: "three", title: "Three drums", description: "With your own list of drums.", code: `<BeatGrid value={beat} onChange={setBeat} bpm={bpm} onBpm={setBpm} tracks={three} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<BeatGrid value={beat} onChange={setBeat} bpm={bpm} onBpm={setBpm} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "In time", body: "Sounds are planned a moment ahead on the audio clock, so the beat stays even when the page is busy." },
+      { title: "The sounds", body: "Each drum is a short tone or a burst of noise that fades out." },
+      { title: "While it plays", body: "Every change counts from the next time the beat gets there." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Why is there no sound at first?", a: "Browsers only allow sound after a press. The play button is that press." },
+      { q: "Can I use my own sounds?", a: "Not yet. There are six to choose from." },
+    ],
+  },
+  {
+    slug: "wires",
+    title: "Wires",
+    category: "Interface",
+    summary: "Boxes joined by wires.",
+    description:
+      "Boxes you plug into each other. Pull a wire from one side to the next, it snaps in and begins to flow. The idea comes from the editor in n8n.",
+    file: "registry/wires/wires.tsx",
+    importFrom: "@/components/wires",
+    demo: "/demos/wires/",
+    added: "2026-12-28",
+    tags: ["editor","graph","drag","flow"],
+    usage: `import { useState } from "react";
+import { Wires, type WireLink, type WireNode } from "@/components/wires";
+
+const start: WireNode[] = [
+  { id: "form", title: "New order", x: 16, y: 48, color: "#0b8f4d", out: ["Order"] },
+  { id: "mail", title: "Send a mail", x: 300, y: 120, color: "#e5273a", in: ["Order"] },
+];
+
+export function Example() {
+  const [nodes, setNodes] = useState(start);
+  const [links, setLinks] = useState<WireLink[]>([{ from: ["form", 0], to: ["mail", 0] }]);
+  return <Wires nodes={nodes} onNodes={setNodes} links={links} onLinks={setLinks} />;
+}`,
+    notes: [
+      "You keep the boxes and wires, so you can save them as they are.",
+      "Pull a wire off its end to move it elsewhere, or let it go to cut it.",
+      "Pull the empty page to move around.",
+      "The idea comes from the editor in n8n. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "nodes", type: "WireNode[]", default: "-", description: "The boxes. Each has id, title, x, y, color, icon (optional), in (optional), out (optional)." },
+      { name: "onNodes", type: "(n: WireNode[]) => void", default: "-", description: "Called when a box has moved." },
+      { name: "links", type: "WireLink[]", default: "-", description: "The wires. Each has from, to." },
+      { name: "onLinks", type: "(l: WireLink[]) => void", default: "-", description: "Called when a wire is plugged in or pulled off." },
+      { name: "running", type: "boolean", default: "true", description: "Whether something runs along the wires." },
+      { name: "height", type: "number", default: "520", description: "Height in pixels." },
+      { name: "grid", type: "number", default: "8", description: "Boxes snap to a grid of this many pixels." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f3bff\"", description: "Colour of a box or wire that is chosen." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Wires nodes={nodes} onNodes={setNodes} links={links} onLinks={setLinks} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Wires nodes={nodes} onNodes={setNodes} links={links} onLinks={setLinks} ink="#f4f4f5" paper="#121214" accent="#8ea2ff" />` },
+      { id: "still", title: "Standing still", description: "Nothing runs along the wires.", code: `<Wires nodes={nodes} onNodes={setNodes} links={links} onLinks={setLinks} running={false} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Wires nodes={nodes} onNodes={setNodes} links={links} onLinks={setLinks} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Snapping in", body: "Near a free socket the wire jumps onto it. Sockets that do not fit are left out." },
+      { title: "The flow", body: "Dots run along every wire in the colour of the box they come from." },
+      { title: "The grid", body: "Boxes land on a grid when you let go, so they line up." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "Boxes can be reached with Tab and moved with the arrow keys.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it run anything?", a: "No. It draws the plan. What the boxes do is up to you." },
+      { q: "Can a box hold more?", a: "It has a title, an icon and named sockets on both sides." },
+    ],
+  },
+  {
+    slug: "slashmenu",
+    title: "SlashMenu",
+    category: "Interface",
+    summary: "A small page editor with a / menu.",
+    description:
+      "A page of blocks. Type / and choose what the line should be, or write # and - as you go. The idea comes from the editor in Notion.",
+    file: "registry/slashmenu/slashmenu.tsx",
+    importFrom: "@/components/slashmenu",
+    demo: "/demos/slashmenu/",
+    added: "2026-12-28",
+    tags: ["editor","text","menu","keyboard"],
+    usage: `import { useState } from "react";
+import { SlashMenu, type Block } from "@/components/slashmenu";
+
+export function Example() {
+  const [page, setPage] = useState<Block[]>([{ id: "a", kind: "title", text: "Moving day" }, { id: "b", kind: "text", text: "" }]);
+  return <SlashMenu value={page} onChange={setPage} />;
+}`,
+    notes: [
+      "Write # for a title, ## for a heading, - for a list, [] for a to-do, > for a quote and --- for a line, each with a space.",
+      "The page is a plain list of lines, easy to save.",
+      "Enter in an empty to-do ends the list.",
+      "The idea comes from the editor in Notion. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "Block[]", default: "-", description: "The lines of the page. Each has id, kind, text, done (optional)." },
+      { name: "onChange", type: "(blocks: Block[]) => void", default: "-", description: "Called with all lines after every change." },
+      { name: "kinds", type: "BlockKind[]", default: "ALL", description: "What can be chosen, in this order." },
+      { name: "hint", type: "string", default: "\"Write, or press / to choose\"", description: "Shown in an empty line you are in." },
+      { name: "label", type: "string", default: "\"Page\"", description: "Name for screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#2f5bff\"", description: "Colour of the cursor, the ticks and the notes." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<SlashMenu value={page} onChange={setPage} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<SlashMenu value={page} onChange={setPage} ink="#f4f4f5" paper="#121214" accent="#6f88ff" />` },
+      { id: "few", title: "Only lists", description: "Text, to-dos and dots, nothing else.", code: `<SlashMenu value={page} onChange={setPage} kinds={["text", "todo", "bullet"]} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<SlashMenu value={page} onChange={setPage} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "Real text fields", body: "Every line is one, so selecting, spelling and writing in Japanese or Chinese work as usual." },
+      { title: "The menu", body: "It opens where you are, above or below, and gets shorter with every letter." },
+      { title: "Between lines", body: "The arrow keys, Enter and Backspace work across lines, as if it were one page." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "The menu is a list that is read out, and the cursor stays in the text.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can words be bold?", a: "No. It formats whole lines." },
+      { q: "Can I add my own kinds of line?", a: "Not from outside. You can choose which ones are offered." },
+    ],
+  },
+  {
+    slug: "develop",
+    title: "Develop",
+    category: "Interface",
+    summary: "Edit a photo with one ruler.",
+    description:
+      "A photo editor with one ruler. Choose what to change, pull the ruler, and press the picture to see how it was. The idea comes from editing in Photos on the iPhone.",
+    file: "registry/develop/develop.tsx",
+    importFrom: "@/components/develop",
+    demo: "/demos/develop/",
+    added: "2026-12-28",
+    tags: ["photo","editor","drag","input"],
+    usage: `import { useState } from "react";
+import { Develop } from "@/components/develop";
+
+export function Example() {
+  const [value, setValue] = useState({});
+  return (
+    <Develop value={value} onChange={setValue}>
+      <img src="/photo.jpg" alt="" />
+    </Develop>
+  );
+}`,
+    notes: [
+      "It only changes how the picture looks on the page. The file stays as it is.",
+      "The ruler holds on a little at zero.",
+      "Press the ruler twice to put it back to zero.",
+      "The idea comes from editing in Photos on the iPhone. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The picture: an image, or anything else that fills its space." },
+      { name: "value", type: "Partial<Record<Tune, number>>", default: "-", description: "Numbers from -100 to 100. What is missing is 0." },
+      { name: "onChange", type: "(v: Partial<Record<Tune, number>>) => void", default: "-", description: "Called with the new value." },
+      { name: "tunes", type: "Tune[]", default: "[\"light\", \"contrast\", \"colour\", \"warmth\", \"edges\"]", description: "What can be changed, in this order." },
+      { name: "names", type: "Record<Tune, string>", default: "{ light: \"Light\", contrast: \"Contrast\", colour: \"Colour\", warmth: \"Warmth\", edges: \"Edges\" }", description: "Names of what can be changed." },
+      { name: "ratio", type: "number", default: "4 / 3", description: "Width of the picture for a height of 1." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#d98200\"", description: "Colour of the mark on the ruler and of the rings." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Develop value={value} onChange={setValue}><Photo /></Develop>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Develop value={value} onChange={setValue} ink="#f4f4f5" paper="#121214"><Photo /></Develop>` },
+      { id: "two", title: "Light and colour", description: "Only the two that matter most.", code: `<Develop value={value} onChange={setValue} tunes={["light", "colour"]}><Photo /></Develop>` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Develop value={value} onChange={setValue} ink="#1d1a14" paper="#f4ecdc"><Photo /></Develop>` },
+    ],
+    howItWorks: [
+      { title: "The picture", body: "Light, contrast and colour are CSS filters. Warmth and edges are thin layers on top." },
+      { title: "The rings", body: "Each button shows how far it has been turned, so you see everything at once." },
+      { title: "Before", body: "As long as you hold the picture, all changes are left out." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How do I save the photo?", a: "Save the five numbers with it and use the same component, or draw them into the file on your server." },
+      { q: "Can I leave something out?", a: "Yes. tunes lists what can be changed, in your order." },
+    ],
+  },
+  {
+    slug: "emojipicker",
+    title: "EmojiPicker",
+    category: "Interface",
+    summary: "A picker for emojis.",
+    description:
+      "Find an emoji by word, by group or by arrow key. The one you point at shows large, with its name, before you take it. The idea comes from Slack.",
+    file: "registry/emojipicker/emojipicker.tsx",
+    importFrom: "@/components/emojipicker",
+    demo: "/demos/emojipicker/",
+    added: "2026-12-28",
+    tags: ["emoji","search","input","keyboard"],
+    usage: `import { useState } from "react";
+import { EmojiPicker } from "@/components/emojipicker";
+
+export function Example() {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <p>{text}</p>
+      <EmojiPicker onPick={(emoji) => setText(text + emoji)} />
+    </div>
+  );
+}`,
+    notes: [
+      "About 230 common emojis are included. Pass groups for your own list.",
+      "They are drawn by the device, so they look like the ones people know.",
+      "Keep the last ones yourself and pass them as recent.",
+      "The idea comes from Slack. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "onPick", type: "(emoji: string, name: string) => void", default: "-", description: "Called with the emoji and its name." },
+      { name: "groups", type: "EmojiGroup[]", default: "GROUPS", description: "What there is to choose from. Without it you get about 230 common ones. Each has id, name, items." },
+      { name: "tone", type: "number", default: "0", description: "Hands and people are drawn in this skin tone, from 0 (yellow) to 5." },
+      { name: "onTone", type: "(tone: number) => void", default: "-", description: "Called with the new skin tone. Leave it out and there is no choice." },
+      { name: "recent", type: "string[]", default: "[]", description: "Emojis used lately, shown first." },
+      { name: "height", type: "number", default: "300", description: "Height of the list in pixels." },
+      { name: "words", type: "{ search: string; none: string; recent: string; idle: string }", default: "{ search: \"Search\", none: \"Nothing found for\", recent: \"Used lately\", idle: \"Pick an emoji\" }", description: "What it says." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<EmojiPicker onPick={add} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<EmojiPicker onPick={add} ink="#f4f4f5" paper="#121214" />` },
+      { id: "own", title: "Your own list", description: "Two small groups for a team.", code: `<EmojiPicker onPick={add} groups={groups} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<EmojiPicker onPick={add} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Search", body: "Names that begin with your letters come first, then other words that fit, such as \"yes\" for a thumb." },
+      { title: "The groups", body: "The mark at the top follows the list as you scroll." },
+      { title: "The number of columns", body: "It is worked out from the width, and the arrow keys know it." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Everything works from the search field: arrows move, Enter takes, Escape clears.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Why not every emoji there is?", a: "A long list is slow to look through. You can pass all of them if you need to." },
+      { q: "Do skin tones work for all people?", a: "For hands and single people. Others keep the yellow one." },
+    ],
+  },
+  {
+    slug: "bedtime",
+    title: "Bedtime",
+    category: "Interface",
+    summary: "Set when you sleep and wake.",
+    description:
+      "A night on a ring. Pull either end, or carry the whole night, and it says how long you sleep. The idea comes from the sleep schedule on the iPhone.",
+    file: "registry/bedtime/bedtime.tsx",
+    importFrom: "@/components/bedtime",
+    demo: "/demos/bedtime/",
+    added: "2026-12-28",
+    tags: ["time","dial","drag","input"],
+    usage: `import { useState } from "react";
+import { Bedtime } from "@/components/bedtime";
+
+export function Example() {
+  const [night, setNight] = useState({ start: 23 * 60, end: 7 * 60 + 15 });
+  return <Bedtime value={night} onChange={setNight} />;
+}`,
+    notes: [
+      "Times are minutes since midnight, so 7:15 is 435.",
+      "A night can go past midnight without any extra work.",
+      "Below the goal the ring changes colour and says so.",
+      "The idea comes from the sleep schedule on the iPhone. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "Night", default: "-", description: "When the night starts and ends. Each has start, end." },
+      { name: "onChange", type: "(v: Night) => void", default: "-", description: "Called with the new value." },
+      { name: "step", type: "number", default: "5", description: "It moves in steps of this many minutes." },
+      { name: "min", type: "number", default: "60", description: "The shortest night in minutes." },
+      { name: "goal", type: "number", default: "480", description: "Below this many minutes the ring takes the short colour." },
+      { name: "words", type: "{ start: string; end: string; enough: string; short: string }", default: "{ start: \"Bedtime\", end: \"Wake up\", enough: \"Enough sleep\", short: \"Below your goal\" }", description: "What it says." },
+      { name: "short", type: "string", default: "\"#d9480f\"", description: "Colour of a night below the goal." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#4b3bff\"", description: "Colour of the night." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Bedtime value={night} onChange={setNight} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Bedtime value={night} onChange={setNight} ink="#f4f4f5" paper="#121214" accent="#7a6bff" short="#ff8a4c" />` },
+      { id: "goal", title: "Below the goal", description: "With a goal of nine hours, this night is too short.", code: `<Bedtime value={night} onChange={setNight} goal={540} />` },
+      { id: "warm", title: "Green on cream", description: "The night in dark green.", code: `<Bedtime value={night} onChange={setNight} ink="#1d1a14" paper="#f4ecdc" accent="#0b5d3b" />` },
+    ],
+    howItWorks: [
+      { title: "A whole day", body: "The ring has 24 hours, with midnight at the top and noon at the bottom." },
+      { title: "Carrying", body: "Take the ring between the ends and the night moves without getting longer or shorter." },
+      { title: "Steps", body: "It moves in steps of five minutes, or whatever you choose." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I use it for other times?", a: "Yes. Change the words and it sets quiet hours or a shift." },
+      { q: "Does it set an alarm?", a: "No. It gives you the two times." },
+    ],
+  },
+  {
+    slug: "guess",
+    title: "Guess",
+    category: "Interface",
+    summary: "A game with one hidden word.",
+    description:
+      "A word to find in six tries. Letters turn over one by one, and the keys remember what you know. The idea comes from Wordle.",
+    file: "registry/guess/guess.tsx",
+    importFrom: "@/components/guess",
+    demo: "/demos/guess/",
+    added: "2026-12-28",
+    tags: ["game","word","keyboard","play"],
+    usage: `import { Guess } from "@/components/guess";
+
+export function Example() {
+  return <Guess answer="plant" onDone={(r) => console.log(r.found, r.tries.length)} />;
+}`,
+    notes: [
+      "Any length works. Longer words get smaller boxes on a phone only if they need to.",
+      "It does not come with a dictionary. Pass allow to check words.",
+      "Give it a new key to start a new round.",
+      "The idea comes from Wordle. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "answer", type: "string", default: "-", description: "The word to find, in letters from A to Z." },
+      { name: "tries", type: "number", default: "6", description: "How many tries there are." },
+      { name: "allow", type: "(word: string) => boolean", default: "-", description: "Says whether a word may be tried. Without it everything goes." },
+      { name: "onDone", type: "(r: { found: boolean; tries: string[] }) => void", default: "-", description: "Called once the last letter has turned, with the tries and whether the word was found." },
+      { name: "right", type: "string", default: "\"#0b8f4d\"", description: "Colour of a letter in the right place." },
+      { name: "near", type: "string", default: "\"#f2b500\"", description: "Colour of a letter in another place." },
+      { name: "words", type: "{ short: string; unknown: string; found: string[]; lost: string }", default: "{ short: \"Too short\", unknown: \"Not a word I know\", found: [\"First try\", \"Brilliant\", \"Very good\", \"Well done\", \"Got it\", \"Just in time\"], lost: \"It was\" }", description: "What it says." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Guess answer="plant" />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Guess answer="plant" ink="#f4f4f5" paper="#121214" />` },
+      { id: "long", title: "Six letters", description: "A harder one.", code: `<Guess answer="garden" />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Guess answer="plant" ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Two of the same letter", body: "A letter is only marked as often as it is in the word, the same as in the original game." },
+      { title: "The keys", body: "They take their colour once the last letter has turned, so nothing is given away early." },
+      { title: "A wrong try", body: "If a word is too short, the row shakes and nothing is lost." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Each row is read out with every letter and whether it is right.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Where do the words come from?", a: "From you. Pick one for each day on your server." },
+      { q: "Can people cheat?", a: "The answer is in the page, so somebody who looks can find it. Check on your server if it matters." },
+    ],
+  },
+  {
+    slug: "trail",
+    title: "Trail",
+    category: "Scroll & navigation",
+    summary: "A line that draws itself past your titles.",
+    description:
+      "A line that draws itself down the page in wide swings and loops. Where it reaches a title, the words part, a sticker jumps in between and a note pops up. The idea comes from the services on two26.studio.",
+    file: "registry/trail/trail.tsx",
+    importFrom: "@/components/trail",
+    demo: "/demos/trail/",
+    added: "2026-12-28",
+    tags: ["scroll","svg","line","story"],
+    usage: `import { Trail } from "@/components/trail";
+
+const stops = [
+  { title: ["Garden", "plans"] as [string, string], note: "We walk the ground with you.", icon: <img src="/map.svg" alt="" /> },
+  { title: ["Rare", "seeds"] as [string, string], note: "Dried and packed by hand.", icon: <img src="/seeds.svg" alt="" /> },
+];
+
+export function Example() {
+  return <Trail stops={stops} title="This is what we grow" label="Our services" />;
+}`,
+    notes: [
+      "A narrow, heavy font suits it best. Pass it as font.",
+      "After seven titles the line starts its swings over, so it can be as long as you like.",
+      "Phones get their own line, drawn for a narrow screen.",
+      "The idea comes from the services on two26.studio. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "stops", type: "TrailStop[]", default: "-", description: "The titles along the line. Each has title, note (optional), icon." },
+      { name: "title", type: "string", default: "-", description: "The words at the top." },
+      { name: "label", type: "string", default: "-", description: "A short line beside the title." },
+      { name: "font", type: "string", default: "-", description: "Font for the titles. Something narrow and heavy looks best." },
+      { name: "thick", type: "number", default: "17", description: "How thick the line is, on a screen 1440 pixels wide." },
+      { name: "at", type: "number", default: "0.68", description: "Where on the screen the line is being drawn, from 0 at the top to 1." },
+      { name: "ink", type: "string", default: "\"#0b0a09\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#f7eee7\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#ff5400\"", description: "Colour of the line and the titles." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Trail stops={titles} title="This is what we grow" />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Trail stops={titles} title="This is what we grow" ink="#f7eee7" paper="#1a1310" accent="#ff6a2b" />` },
+      { id: "three", title: "Three titles", description: "It ends after the third one.", code: `<Trail title="This is what we grow" stops={titles.slice(0, 3)} />` },
+      { id: "warm", title: "Green", description: "A green line on a pale green page.", code: `<Trail stops={titles} title="This is what we grow" ink="#0d2a1c" paper="#e6efe0" accent="#0b8f4d" />` },
+    ],
+    howItWorks: [
+      { title: "In step", body: "The line reaches each title exactly when the title is where you look, whatever loops lie between them." },
+      { title: "The stickers", body: "Anything square works. A pale edge is drawn around it, and it wobbles a little." },
+      { title: "The notes", body: "Each box is made just as wide as its text needs." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The titles are headings and the notes are plain text, in the order of the line.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can a title be one word?", a: "Yes. Leave out the second, and the sticker comes after the word." },
+      { q: "Does it run backwards?", a: "Yes. Scroll up and the line goes back, and the titles close again." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
