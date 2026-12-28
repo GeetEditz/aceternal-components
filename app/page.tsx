@@ -1,16 +1,24 @@
-import Link from "next/link";
-
 import { BrowseButton } from "@/components/browse-button";
 import { HeroTitle } from "@/components/hero-title";
 import { GitHubIcon } from "@/components/icons";
 import { InstallSteps } from "@/components/install-steps";
+import { LibraryIndex } from "@/components/library-index";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { CATALOG, MAIN_SITE, REPO } from "@/lib/catalog";
+import { CATALOG, CATEGORIES, MAIN_SITE, REPO } from "@/lib/catalog";
 import { ChapterRail } from "@/registry/chapter-rail/chapter-rail";
 
 const SECTION = "px-4 py-[clamp(90px,11vw,150px)] sm:px-10 lg:pr-[190px]";
 const H2 = "mt-4 text-[clamp(2.4rem,5.6vw,5rem)] leading-[0.95] font-black tracking-[-0.055em]";
+
+const INDEX = [...CATALOG].reverse().map((c) => ({
+  slug: c.slug,
+  title: c.title,
+  summary: c.summary,
+  category: c.category,
+  demo: `${c.demo}?variant=${c.examples[0]?.id ?? "default"}`,
+  words: [c.title, c.slug, c.summary, ...c.tags].join(" ").toLowerCase(),
+}));
 
 const PRINCIPLES = [
   { n: "01", title: "Self-contained", body: "One file, React only. No Tailwind, CSS files or animation libraries to add to your project." },
@@ -53,53 +61,14 @@ export default function Home() {
         {/* ---------- library ---------- */}
         <section id="library" data-chapter="Library" className={`${SECTION} bg-white text-black`}>
           <div className="mx-auto max-w-[1200px]">
-            <p className="label">The library</p>
             <h2 className={H2}>
-              Published so far.
+              {CATALOG.length} components.
               <br />
-              <span className="text-neutral-400">One at a time.</span>
+              <span className="text-neutral-500 pointer-fine:hidden">All in one place.</span>
+              <span className="hidden text-neutral-500 pointer-fine:inline">Point at one to see it move.</span>
             </h2>
-            <p className="mt-5 max-w-[50ch] text-lg text-neutral-600">
-              Each component ships with a live demo, its props and a one-line install. Open one to see it move.
-            </p>
-
-            {/* Index: every component, numbered, plus the next slot. */}
-            <div className="mt-14">
-              <p className="flex items-baseline justify-between border-b-2 border-black pb-3 font-mono text-xs tracking-[0.15em] text-neutral-500 uppercase">
-                <span>Index</span>
-                <span>
-                  {CATALOG.length} {CATALOG.length === 1 ? "component" : "components"}
-                </span>
-              </p>
-              <ol>
-                {CATALOG.map((c, i) => (
-                  <li key={c.slug}>
-                    <Link
-                      href={`/components/${c.slug}/`}
-                      className="group grid grid-cols-[3.5rem_1fr_auto] items-center gap-4 border-b border-black/10 py-5 transition-[padding] duration-300 hover:pl-3 sm:grid-cols-[4rem_1fr_1fr_8rem_auto]"
-                    >
-                      <span className="font-mono text-sm text-neutral-400">{String(i + 1).padStart(3, "0")}</span>
-                      <span className="text-xl font-extrabold tracking-[-0.03em]">{c.title}</span>
-                      <span className="hidden font-mono text-xs text-neutral-500 sm:block">{c.tags.join(" · ")}</span>
-                      <span className="hidden font-mono text-xs text-neutral-500 sm:block">{c.added}</span>
-                      <span aria-hidden className="text-neutral-400 transition-transform group-hover:translate-x-1 group-hover:text-black">
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-                <li className="grid grid-cols-[3.5rem_1fr] items-center gap-4 border-b border-dashed border-black/15 py-5 text-neutral-400 sm:grid-cols-[4rem_1fr]">
-                  <span className="font-mono text-sm">{String(CATALOG.length + 1).padStart(3, "0")}</span>
-                  <span className="flex items-center gap-3 text-xl font-extrabold tracking-[-0.03em]">
-                    In the works
-                    <span aria-hidden className="flex gap-1">
-                      <span className="size-1.5 animate-pulse rounded-full bg-neutral-400" />
-                      <span className="size-1.5 animate-pulse rounded-full bg-neutral-400 [animation-delay:200ms]" />
-                      <span className="size-1.5 animate-pulse rounded-full bg-neutral-400 [animation-delay:400ms]" />
-                    </span>
-                  </span>
-                </li>
-              </ol>
+            <div className="lg:pr-16 2xl:pr-0">
+              <LibraryIndex items={INDEX} categories={CATEGORIES.map((c) => c.name)} />
             </div>
           </div>
         </section>
@@ -107,13 +76,14 @@ export default function Home() {
         {/* ---------- install ---------- */}
         <section id="install" data-chapter="Install" className={SECTION}>
           <div className="mx-auto max-w-[1200px]">
-            <p className="label">Install</p>
             <h2 className={H2}>
               One command.
               <br />
-              <span className="text-neutral-600">Then it&apos;s your code.</span>
+              <span className="text-neutral-500">Then it&apos;s your code.</span>
             </h2>
-            <InstallSteps />
+            <div className="lg:pr-16 2xl:pr-0">
+              <InstallSteps />
+            </div>
           </div>
         </section>
 
