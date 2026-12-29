@@ -62,7 +62,7 @@ const REELS: Record<string, Reel> = {
 };
 
 /** How large a demo is shown, so that small ones fill the frame too. */
-export const ZOOM: Record<string, number> = { pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
+export const ZOOM: Record<string, number> = { swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
 
 /** Starts the film of a demo, and gives back what stops it. */
 export function film(slug: string, doc: Document) {

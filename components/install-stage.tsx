@@ -118,7 +118,7 @@ export function InstallStage() {
         One command. <span className="inline-block">Then it&apos;s your code.</span>
       </h2>
 
-      <LivePreview src={`${e.demo}?variant=${example?.id ?? "default"}`} title={e.title} zoom={ZOOM[slug] ? ZOOM[slug] * 1.12 : 0.86} onShow={onShow} className="min-h-[380px] flex-1 [&_iframe]:bg-transparent! lg:min-h-[520px]" />
+      <LivePreview src={`${e.demo}?variant=${example?.id ?? "default"}`} title={e.title} zoom={ZOOM[slug] ? ZOOM[slug] * 1.12 : 0.86} onShow={onShow} className="min-h-[380px] flex-1 [mask-image:linear-gradient(transparent,#000_9%,#000_91%,transparent)] [&_iframe]:bg-transparent! lg:min-h-[520px]" />
 
       <div className="px-3 pb-3 sm:px-8 sm:pb-8">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-8">

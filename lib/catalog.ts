@@ -13999,6 +13999,86 @@ export function Example() {
       { q: "Can I hide the label?", a: "The title is always there, because it names the button too. The second line is optional." },
     ],
   },
+  {
+    slug: "swell",
+    title: "Swell",
+    category: "Interface",
+    summary: "A drop of liquid glass that opens into a lamp.",
+    description:
+      "A pill of liquid glass that swells up into a tile. It rises as a dome, sloshes when it lands, leaves a few drops behind on the way down, and reaches for the pointer. Give it a light and it is a lamp. The idea comes from a pill-to-tile morph by craft_120.",
+    file: "registry/swell/swell.tsx",
+    importFrom: "@/components/swell",
+    demo: "/demos/swell/",
+    added: "2026-12-29",
+    tags: ["liquid","glass","morph","toggle","lamp"],
+    usage: `import { Swell } from "@/components/swell";
+
+export function Example() {
+  return (
+    <section style={{ background: "linear-gradient(20deg, #e9e9eb, #46525b)", padding: 48, overflow: "hidden" }}>
+      <Swell label="Desk lamp" light="#ffe7c2" bar={<span>Desk lamp</span>}>
+        <b style={{ fontSize: 40 }}>Soft white</b>
+      </Swell>
+    </section>
+  );
+}`,
+    notes: [
+      "Glass needs something behind it. A wall with a soft gradient or a photo works best, plain white the least.",
+      "Give it a light and it shines on the wall around it. Leave light out for plain glass.",
+      "Whatever you put inside the tile can be used: buttons, links, a slider.",
+      "The glow reaches far. Put overflow: hidden on the section it is in if it should stop there.",
+      "The idea comes from a pill-to-tile morph by craft_120. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "bar", type: "ReactNode", default: "-", description: "What the pill says." },
+      { name: "children", type: "ReactNode", default: "-", description: "What is inside the tile. Buttons and links in it can be used." },
+      { name: "label", type: "string", default: "-", description: "Name of the button that opens and closes it." },
+      { name: "open", type: "boolean", default: "-", description: "Whether it is a tile. Leave it out and it remembers." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Start as a tile." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "Called when it opens or closes." },
+      { name: "light", type: "string", default: "-", description: "Colour of the light it gives when it is open. Leave it out for plain glass." },
+      { name: "power", type: "number", default: "1", description: "How bright, from 0 to 1." },
+      { name: "glass", type: "string", default: "\"#ffffff\"", description: "Colour of the glass." },
+      { name: "ink", type: "string", default: "\"#1b1e21\"", description: "Colour of the text in the tile." },
+      { name: "barInk", type: "string", default: "ink", description: "Colour of the text in the pill." },
+      { name: "size", type: "number", default: "340", description: "Width, in pixels. It never gets wider than the space it has." },
+      { name: "track", type: "boolean", default: "true", description: "The channel it moves in." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Swell label="Desk lamp" light="#ffe7c2" bar={<span>Desk lamp</span>}>
+  <b style={{ fontSize: 40 }}>Soft white</b>
+</Swell>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Swell label="Desk lamp" light="#ffb35c" glass="#b9b3c4" barInk="#f3ede4" bar={<span>Desk lamp</span>}>
+  <b style={{ fontSize: 40 }}>Soft white</b>
+</Swell>` },
+      { id: "plain", title: "Plain glass", description: "No light, only glass, with a Wi-Fi password inside.", code: `<Swell label="Desk lamp" glass="#eaf3ff" bar={<span>Desk lamp</span>}>
+  <b style={{ fontSize: 40 }}>Soft white</b>
+</Swell>` },
+      { id: "warm", title: "Warm", description: "Rose light on a clay wall.", code: `<Swell label="Desk lamp" light="#ff9fb0" glass="#fff1e2" bar={<span>Desk lamp</span>}>
+  <b style={{ fontSize: 40 }}>Soft white</b>
+</Swell>` },
+    ],
+    howItWorks: [
+      { title: "One surface", body: "The body, the drops and the pointer are melted into one shape, and the edge of that shape is traced again for every frame. That is why drops join it instead of lying on top." },
+      { title: "Waves around the edge", body: "72 points on the edge are tied to their neighbours. When the body stops, the surface is thrown on, and the wave runs around until it has lost its force." },
+      { title: "The same amount of glass", body: "It gets narrower while it shoots up and wider while it comes down." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Enter or Space opens and closes it, Escape closes it, and it says which of the two it is.",
+      "While it is closed, what is in the tile is out of reach for the keyboard and for screen readers.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I control it?", a: "Yes. Use open with onOpenChange. Leave them out and it remembers by itself." },
+      { q: "Can it do something other than light?", a: "Yes. The tile holds whatever you put inside: a player, a timer, a Wi-Fi password." },
+      { q: "Can I pull it?", a: "With a mouse, yes: drag the pill up or push the tile down. A finger taps, so the page still scrolls." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

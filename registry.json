@@ -2816,6 +2816,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "swell",
+      "type": "registry:component",
+      "title": "Swell",
+      "description": "A pill of liquid glass that swells up into a tile. It rises as a dome, sloshes when it lands, leaves a few drops behind on the way down, and reaches for the pointer. Give it a light and it is a lamp.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/swell/swell.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
