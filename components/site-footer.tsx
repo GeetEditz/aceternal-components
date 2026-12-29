@@ -4,7 +4,7 @@ import { MAIN_SITE, REPO } from "@/lib/catalog";
 export function SiteFooter() {
   return (
     <footer className="border-t border-white/10 px-4 py-10 sm:px-10">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 text-sm text-neutral-500">
+      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 text-[15px] text-neutral-400">
         <div className="space-y-1">
           <p>
             Aceternal Components · free under the{" "}
@@ -12,7 +12,7 @@ export function SiteFooter() {
               MIT licence
             </a>
           </p>
-          <p className="text-xs text-neutral-600">
+          <p className="text-neutral-400">
             Installed with the{" "}
             <a href="https://ui.shadcn.com/docs/cli" className="underline underline-offset-4 hover:text-white">
               shadcn CLI

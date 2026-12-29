@@ -2,8 +2,11 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType, type CSSProperties, type RefObject } from "react";
 
+import { BrowseButton } from "@/components/browse-button";
+import { GitHubIcon } from "@/components/icons";
+import { REPO } from "@/lib/catalog";
 import { DemoTile } from "@/lib/demo-tile";
 
 /** How a tile plays by itself: keys sent to a part of it, or buttons pressed in turn. */
@@ -32,7 +35,7 @@ const TILES: Tile[] = [
 
 const dark = (hex: string) => parseInt(hex.slice(1, 3), 16) * 0.3 + parseInt(hex.slice(3, 5), 16) * 0.59 + parseInt(hex.slice(5, 7), 16) * 0.11 < 140;
 
-function TileBox({ tile, playing, lag, extra }: { tile: Tile; playing: boolean; lag: number; extra: boolean }) {
+function TileBox({ tile, playing, lag, clip }: { tile: Tile; playing: boolean; lag: number; clip: RefObject<HTMLDivElement | null> }) {
   const { slug, title, Demo, rows, bg, at, play } = tile;
   const box = useRef<HTMLLIElement>(null);
   const [near, setNear] = useState(false);
@@ -40,16 +43,16 @@ function TileBox({ tile, playing, lag, extra }: { tile: Tile; playing: boolean; 
   const [yours, setYours] = useState(false);
 
   useEffect(() => {
-    const load = new IntersectionObserver(([e]) => setNear(e!.isIntersecting), { rootMargin: "700px 0px" });
-    const run = new IntersectionObserver(([e]) => setSeen(e!.isIntersecting), { threshold: 0.45 });
-    load.observe(box.current!);
-    run.observe(box.current!);
-    // The wheel always scrolls the page, whatever is under the pointer.
     const el = box.current!;
+    const load = new IntersectionObserver(([e]) => setNear(e!.isIntersecting), { root: clip.current, rootMargin: "500px 0px" });
+    const run = new IntersectionObserver(([e]) => setSeen(e!.isIntersecting), { threshold: 0.4 });
+    load.observe(el);
+    run.observe(el);
+    // The wheel always scrolls the page, whatever is under the pointer.
     const pass = (e: WheelEvent) => e.stopPropagation();
     el.addEventListener("wheel", pass, { capture: true, passive: true });
     return () => { load.disconnect(); run.disconnect(); el.removeEventListener("wheel", pass, { capture: true }); };
-  }, []);
+  }, [clip]);
 
   // It plays while nobody is using it, and is yours the moment you point at it.
   useEffect(() => {
@@ -59,8 +62,8 @@ function TileBox({ tile, playing, lag, extra }: { tile: Tile; playing: boolean; 
     let t = 0;
     const step = () => {
       t = window.setTimeout(step, play.every ?? 1200);
-      const el = box.current?.querySelector<HTMLElement>("on" in play ? play.on : list[i % list.length]!);
       const now = list[i++ % list.length]!;
+      const el = box.current?.querySelector<HTMLElement>("on" in play ? play.on : now);
       if (!el) return;
       // Nothing it does by itself should be read out.
       box.current?.querySelectorAll("[role=status],[aria-live]").forEach((n) => n.setAttribute("aria-live", "off"));
@@ -71,7 +74,6 @@ function TileBox({ tile, playing, lag, extra }: { tile: Tile; playing: boolean; 
     return () => clearTimeout(t);
   }, [play, playing, seen, yours, lag]);
 
-  const ink = dark(bg) ? "text-white" : "text-black";
   return (
     <li
       ref={box}
@@ -80,10 +82,10 @@ function TileBox({ tile, playing, lag, extra }: { tile: Tile; playing: boolean; 
       onPointerLeave={(e) => { if (e.pointerType === "mouse") setYours(false); }}
       onFocus={() => setYours(true)}
       onBlur={() => setYours(false)}
-      className={`relative isolate flex flex-col overflow-hidden rounded-[22px] ring-1 ring-white/10 [contain:paint] ${ink} ${extra ? "max-sm:hidden" : ""}`}
-      style={{ gridRow: `span ${rows}`, background: bg, "--tile": `${rows * 32 - 60}px` } as CSSProperties}
+      className={`relative isolate flex shrink-0 flex-col overflow-hidden rounded-[22px] ring-1 ring-white/10 [contain:strict] ${dark(bg) ? "text-white" : "text-black"}`}
+      style={{ height: rows * 32 - 12, background: bg, "--tile": `${rows * 32 - 60}px` } as CSSProperties}
     >
-      <div className="no-scrollbar min-h-0 flex-1 overflow-hidden [&_.phz-view]:overflow-hidden!">
+      <div className="no-scrollbar min-h-0 flex-1 overflow-hidden pointer-coarse:[&_*]:[touch-action:pan-y]! [&_.phz-view]:overflow-hidden!">
         {near ? <DemoTile value={at}><Demo /></DemoTile> : null}
       </div>
       <Link href={`/components/${slug}/`} className="group flex h-12 shrink-0 items-center justify-between px-5 text-[15px] font-semibold tracking-[-0.01em]">
@@ -94,19 +96,121 @@ function TileBox({ tile, playing, lag, extra }: { tile: Tile; playing: boolean; 
   );
 }
 
-/* A wall of real components, running. Not pictures and not videos: every one of them can be used. */
-export function LiveWall({ total }: { total: number }) {
+type Lane = { y: number; v: number; way: number; held: boolean };
+const SPEED = 24; // pixels a second
+
+/** Every tile goes to the shortest lane, so that they all end at about the same height. */
+function deal(n: number) {
+  const lanes = Array.from({ length: n }, () => ({ h: 0, tiles: [] as Tile[] }));
+  for (const t of TILES) { const l = lanes.reduce((a, b) => (b.h < a.h ? b : a)); l.tiles.push(t); l.h += t.rows; }
+  return lanes.map((l) => l.tiles);
+}
+
+/*
+  The first screen: real components, edge to edge, in lanes that drift past each other.
+  Not pictures and not videos. A lane stops while you point at it, so that everything can be used.
+*/
+export function LiveHero({ total }: { total: number }) {
+  const clip = useRef<HTMLDivElement>(null);
+  const lanes = useRef<Lane[]>([]);
+  const [count, setCount] = useState(0);
   const [playing, setPlaying] = useState(true);
-  useEffect(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); }, []);
+  const [here, setHere] = useState(true);
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+    const fit = () => setCount(Math.max(1, Math.min(5, Math.floor((clip.current!.clientWidth + 4) / 330))));
+    fit();
+    const size = new ResizeObserver(fit);
+    size.observe(clip.current!);
+    const io = new IntersectionObserver(([e]) => setHere(e!.isIntersecting));
+    io.observe(clip.current!);
+    return () => { size.disconnect(); io.disconnect(); };
+  }, []);
+
+  const els = useCallback(() => [...(clip.current?.querySelectorAll<HTMLElement>("[data-lane]") ?? [])], []);
+  const room = (el: HTMLElement) => Math.max(0, el.offsetHeight - clip.current!.clientHeight);
+
+  // Neighbours start at different places and go different ways.
+  useEffect(() => {
+    lanes.current = els().map((el, i) => ({ y: room(el) * [0, 0.34, 0.08, 0.5, 0.2, 0.42][i]!, v: 0, way: i % 2 ? -1 : 1, held: false }));
+    els().forEach((el, i) => { el.style.transform = `translateY(${-lanes.current[i]!.y}px)`; });
+  }, [count, els]);
+
+  useEffect(() => {
+    if (!count || !playing || !here) return;
+    const list = els();
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      list.forEach((el, i) => {
+        const l = lanes.current[i];
+        if (!l) return;
+        const max = room(el);
+        if (l.y >= max - 1) l.way = -1;
+        else if (l.y <= 1) l.way = 1;
+        l.v += ((l.held ? 0 : l.way * SPEED) - l.v) * Math.min(1, dt * (l.held ? 14 : 2));
+        if (Math.abs(l.v) < 0.3 && l.held) return;
+        l.y = Math.max(0, Math.min(max, l.y + l.v * dt));
+        el.style.transform = `translateY(${-l.y.toFixed(2)}px)`;
+      });
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [count, playing, here, els]);
+
+  const hold = (i: number, held: boolean) => { const l = lanes.current[i]; if (l) l.held = held; };
+  // Reached with the keyboard: bring it into view.
+  const show = (i: number, target: HTMLElement) => {
+    hold(i, true);
+    const tile = target.closest<HTMLElement>("[data-tile]");
+    const lane = els()[i];
+    const l = lanes.current[i];
+    if (!tile || !lane || !l || !target.matches(":focus-visible")) return;
+    requestAnimationFrame(() => {
+      clip.current!.scrollTop = 0;
+      const top = tile.offsetTop - l.y;
+      if (top < 80 || top + tile.offsetHeight > clip.current!.clientHeight) l.y = Math.max(0, Math.min(room(lane), tile.offsetTop - 80));
+      lane.style.transform = `translateY(${-l.y}px)`;
+    });
+  };
+
   return (
-    <>
-      <ul className="mt-12 grid auto-rows-[20px] gap-3 [grid-auto-flow:dense] sm:grid-cols-2 xl:grid-cols-3">
-        {TILES.map((t, i) => <TileBox key={t.slug} tile={t} playing={playing} lag={i % 5} extra={i > 8} />)}
-      </ul>
-      <div className="mt-10 flex flex-wrap items-center gap-3">
-        <Link href="/components/" className="inline-flex h-12 items-center rounded-full bg-white px-6 font-semibold text-black hover:bg-neutral-300">See all {total}</Link>
-        <button type="button" onClick={() => setPlaying(!playing)} className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 font-semibold hover:bg-white/10">{playing ? "Pause the wall" : "Play the wall"}</button>
+    <section aria-label="Components, running" className="flex h-dvh min-h-[620px] flex-col">
+      <div ref={clip} className="relative min-h-0 flex-1 overflow-hidden px-3">
+        <div className={`flex items-start gap-3 transition-opacity duration-700 ${count ? "opacity-100" : "opacity-0"}`}>
+          {count ? deal(count).map((tiles, i) => (
+            <ul
+              key={`${count}-${i}`}
+              data-lane={i}
+              onPointerEnter={() => hold(i, true)}
+              onPointerLeave={(e) => { if (e.pointerType === "mouse") hold(i, false); }}
+              onFocus={(e) => show(i, e.target)}
+              onBlur={() => hold(i, false)}
+              className="relative flex min-w-0 flex-1 flex-col gap-3 pt-3 pb-3 will-change-transform"
+            >
+              {tiles.map((t, j) => <TileBox key={t.slug} tile={t} clip={clip} playing={playing && here} lag={(i * 2 + j) % 5} />)}
+            </ul>
+          )) : null}
+        </div>
       </div>
-    </>
+
+      <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-x-10 gap-y-5 bg-black px-5 py-6 sm:px-8">
+        <div>
+          <h1 className="text-[clamp(1.75rem,2.5vw,2.5rem)] leading-[1.05] font-extrabold tracking-[-0.045em]">{total} React components that move.</h1>
+          <p className="mt-1.5 text-[17px] leading-[1.4] text-neutral-400">These are the real ones, so go on and use them. All free, one command each.</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <BrowseButton href="/components/">Browse components</BrowseButton>
+          <a href={REPO} className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/25 px-5 font-semibold transition-colors hover:bg-white/10 max-sm:hidden"><GitHubIcon className="size-5" />GitHub</a>
+          <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause the components" : "Let the components play"} className="grid size-12 place-items-center rounded-full border border-white/25 transition-colors hover:bg-white/10">
+            <svg viewBox="0 0 20 20" className="size-5" fill="currentColor" aria-hidden>{playing ? <path d="M5 3.500h3.500v13H5zM11.500 3.500H15v13h-3.500z" /> : <path d="M6 3l11 7-11 7z" />}</svg>
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }
