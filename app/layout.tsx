@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
+import { Visits } from "@/components/visits";
 import { SITE } from "@/lib/catalog";
 
 import { mono, sans } from "./fonts";
@@ -23,7 +24,10 @@ export const viewport: Viewport = { themeColor: "#000000" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Visits />
+      </body>
     </html>
   );
 }

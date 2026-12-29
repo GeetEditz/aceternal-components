@@ -110,7 +110,7 @@ function deal(n: number) {
   The first screen: real components, edge to edge, in lanes that drift past each other.
   Not pictures and not videos. A lane stops while you point at it, so that everything can be used.
 */
-export function LiveHero({ total }: { total: number }) {
+export function LiveHero({ total }: { total: string }) {
   const clip = useRef<HTMLDivElement>(null);
   const lanes = useRef<Lane[]>([]);
   const [count, setCount] = useState(0);
@@ -119,17 +119,18 @@ export function LiveHero({ total }: { total: number }) {
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-    const fit = () => setCount(Math.max(1, Math.min(5, Math.floor((clip.current!.clientWidth + 4) / 330))));
+    const box = clip.current!;
+    const fit = () => setCount(Math.max(1, Math.min(5, Math.floor((box.clientWidth + 4) / 330))));
     fit();
     const size = new ResizeObserver(fit);
-    size.observe(clip.current!);
+    size.observe(box);
     const io = new IntersectionObserver(([e]) => setHere(e!.isIntersecting));
-    io.observe(clip.current!);
+    io.observe(box);
     return () => { size.disconnect(); io.disconnect(); };
   }, []);
 
   const els = useCallback(() => [...(clip.current?.querySelectorAll<HTMLElement>("[data-lane]") ?? [])], []);
-  const room = (el: HTMLElement) => Math.max(0, el.offsetHeight - clip.current!.clientHeight);
+  const room = (el: HTMLElement) => Math.max(0, el.offsetHeight - (clip.current?.clientHeight ?? 0));
 
   // Neighbours start at different places and go different ways.
   useEffect(() => {

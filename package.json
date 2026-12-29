@@ -16,6 +16,7 @@
     "onlyBuiltDependencies": ["sharp", "unrs-resolver", "@tailwindcss/oxide"]
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "geist": "^1.9.2",
     "next": "15.5.29",
     "react": "19",

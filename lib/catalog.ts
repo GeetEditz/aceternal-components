@@ -14091,3 +14091,6 @@ export const CATEGORIES = [
 
 export const bySlug = (slug: string) => CATALOG.find((e) => e.slug === slug);
 export const installUrl = (slug: string) => `${SITE}/r/${slug}.json`;
+
+/** How many there are, as the site says it: "200+". Goes up by itself, fifty at a time. */
+export const HOW_MANY = `${Math.floor(CATALOG.length / 50) * 50}+`;

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 
 import { ChapterRail } from "@/registry/chapter-rail/chapter-rail";
 
-import { CATALOG, CATEGORIES, type Entry } from "@/lib/catalog";
+import { CATALOG, HOW_MANY, CATEGORIES, type Entry } from "@/lib/catalog";
 
 const NEW = 3;
 const SORTS = ["Newest", "Oldest", "A–Z"] as const;
@@ -93,7 +93,7 @@ export function Gallery() {
         <p className="font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">Library</p>
         <h1 className="mt-4 text-[clamp(2.6rem,6vw,4.4rem)] leading-[0.92] font-black tracking-[-0.055em] text-white">
           Components
-          <sup className="ml-2 align-top font-mono text-sm font-normal tracking-normal text-neutral-500">[{CATALOG.length}]</sup>
+          <sup className="ml-2 align-top font-mono text-sm font-normal tracking-normal text-neutral-500">[{HOW_MANY}]</sup>
         </h1>
         <p className="mt-5 max-w-[52ch] text-neutral-400">
           Every component, live. All free and open source: open one for its docs, examples and the command to install it.

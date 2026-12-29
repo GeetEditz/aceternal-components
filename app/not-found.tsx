@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BrowseButton } from "@/components/browse-button";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { CATALOG } from "@/lib/catalog";
+import { CATALOG, HOW_MANY } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Not found", robots: { index: false } };
 
@@ -37,7 +37,7 @@ export default function NotFound() {
           <div className="animate-fade-up [animation-delay:320ms]">
             <p className="flex items-baseline justify-between border-b-2 border-white pb-3 font-mono text-xs tracking-[0.15em] text-neutral-500 uppercase">
               <span>Latest</span>
-              <span>{CATALOG.length} components</span>
+              <span>{HOW_MANY} components</span>
             </p>
             <ol>
               {latest.map((e) => (
