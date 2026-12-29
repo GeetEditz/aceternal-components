@@ -13910,6 +13910,95 @@ export function Example() {
       { q: "Are the actions needed?", a: "No. Without them, pulling further out picks the tool itself." },
     ],
   },
+  {
+    slug: "pocket",
+    title: "Pocket",
+    category: "Interface",
+    summary: "A card you pull out of a sewn pocket.",
+    description:
+      "A card in a sewn denim pocket. Tap it or pull it out by hand, and the cloth gives way and folds down into its seam. The eye rolls the hidden part of the card into view. The idea comes from Card Folder on beUI.",
+    file: "registry/pocket/pocket.tsx",
+    importFrom: "@/components/pocket",
+    demo: "/demos/pocket/",
+    added: "2026-12-29",
+    tags: ["card","ticket","pocket","gesture","reveal"],
+    usage: `import { Pocket, Secret } from "@/components/pocket";
+
+function Ticket({ shown }: { shown: boolean }) {
+  return (
+    <span style={{ position: "absolute", inset: 0, padding: 24, background: "#1d2a6b", color: "#fff1d6" }}>
+      <b style={{ display: "block", fontSize: 26 }}>Hamburg to Vienna</b>
+      <Secret shown={shown} keep={2}>K7R 4PM 92</Secret>
+    </span>
+  );
+}
+
+export function Example() {
+  return (
+    <Pocket title="Night train to Vienna" note="Coach 12, bed 35">
+      {(shown) => <Ticket shown={shown} />}
+    </Pocket>
+  );
+}`,
+    notes: [
+      "Three kinds of cloth: denim, leather and corduroy, in any colour, with any thread.",
+      "The card is whatever you put inside: a ticket, a membership, a gift card.",
+      "Use Secret inside your card for text that should roll in when the eye is pressed.",
+      "Only show real codes to the person they belong to. The eye hides them on the screen, not in the page.",
+      "The idea comes from Card Folder on beUI. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode | ((shown: boolean) => ReactNode)", default: "-", description: "The card. A function is told whether the secret is showing." },
+      { name: "title", type: "string", default: "-", description: "Sewn on the label, and used for screen readers." },
+      { name: "note", type: "ReactNode | ((shown: boolean) => ReactNode)", default: "-", description: "Second line on the label. A function is told whether the secret is showing." },
+      { name: "weave", type: "\"denim\" | \"leather\" | \"cord\"", default: "\"denim\"", description: "What the pocket is made of." },
+      { name: "cloth", type: "string", default: "\"#2f4f86\"", description: "Colour of the cloth." },
+      { name: "thread", type: "string", default: "\"#f0a23c\"", description: "Colour of the thread." },
+      { name: "tag", type: "string", default: "\"#fbf3e2\"", description: "Colour of the sewn-on label, and of the text on it." },
+      { name: "ink", type: "string", default: "\"#1c1a17\"", description: "Colour of the text on the label." },
+      { name: "open", type: "boolean", default: "-", description: "Whether the card is out. Leave it out and the pocket remembers." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Start with the card out." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "Called when the card goes out or back in." },
+      { name: "shown", type: "boolean", default: "-", description: "Whether the secret shows. Leave it out and the pocket remembers." },
+      { name: "defaultShown", type: "boolean", default: "false", description: "Start with the secret showing." },
+      { name: "onShownChange", type: "(shown: boolean) => void", default: "-", description: "Called when the eye is pressed." },
+      { name: "words", type: "{ open: string; close: string; show: string; hide: string }", default: "English", description: "The words for the two buttons, for other languages." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Pocket title="Night train to Vienna" note="Coach 12, bed 35">
+  {(shown) => <Ticket shown={shown} />}
+</Pocket>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Pocket title="Night train to Vienna" note="Coach 12, bed 35" weave="cord" cloth="#1f7a55" thread="#f7d06a">
+  {(shown) => <Ticket shown={shown} />}
+</Pocket>` },
+      { id: "leather", title: "Leather", description: "A brown leather pocket with pale thread.", code: `<Pocket title="Night train to Vienna" note="Coach 12, bed 35" weave="leather" cloth="#a9592b" thread="#ffe3b8">
+  {(shown) => <Ticket shown={shown} />}
+</Pocket>` },
+      { id: "warm", title: "On cream", description: "Canvas with dark red thread.", code: `<Pocket title="Night train to Vienna" note="Coach 12, bed 35" cloth="#c39a5e" thread="#7d2f1c">
+  {(shown) => <Ticket shown={shown} />}
+</Pocket>` },
+    ],
+    howItWorks: [
+      { title: "Two springs", body: "The card has one, and the cloth follows with a looser one. That is why the pocket still wobbles a little after the card has left." },
+      { title: "Cloth that is drawn", body: "The outline, the stitches and the folds are drawn again for every frame, so the thread follows the edge while the pocket folds." },
+      { title: "Pull or tap", body: "With a mouse the card follows your hand, and a quick flick is enough. A finger taps, so the page still scrolls." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Enter or Space takes the card out and puts it back, and it says which card and whether it is out.",
+      "The eye is a button of its own, 44 pixels wide, that says whether the code is showing.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it hold any card?", a: "Yes. What you put inside fills the card. Sizes in var(--u) grow with the pocket." },
+      { q: "Can I control it?", a: "Yes. Use open with onOpenChange, and shown with onShownChange." },
+      { q: "Can I hide the label?", a: "The title is always there, because it names the button too. The second line is optional." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

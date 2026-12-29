@@ -2802,6 +2802,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pocket",
+      "type": "registry:component",
+      "title": "Pocket",
+      "description": "A card in a sewn denim pocket. Tap it or pull it out by hand, and the cloth gives way and folds down into its seam. The eye rolls the hidden part of the card into view.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/pocket/pocket.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
