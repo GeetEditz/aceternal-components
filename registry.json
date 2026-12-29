@@ -2788,6 +2788,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "compass",
+      "type": "registry:component",
+      "title": "Compass",
+      "description": "A button that opens into a ring. Pull towards a place and let go, all in one movement. Keep pulling, and what you can do there comes out behind it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/compass/compass.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

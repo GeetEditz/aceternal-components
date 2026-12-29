@@ -168,6 +168,7 @@ Free and open source under MIT. Published one at a time.
 | [**Controls**](https://components.aceternal.in/components/controls/) | Switches and tall sliders you push with a thumb. Push past the end and they stretch. | `npx shadcn@latest add https://components.aceternal.in/r/controls.json` |
 | [**NowPlaying**](https://components.aceternal.in/components/nowplaying/) | A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. | `npx shadcn@latest add https://components.aceternal.in/r/nowplaying.json` |
 | [**CoverFlow**](https://components.aceternal.in/components/coverflow/) | Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. | `npx shadcn@latest add https://components.aceternal.in/r/coverflow.json` |
+| [**Compass**](https://components.aceternal.in/components/compass/) | A button that opens into a ring. Pull towards a place and let go, all in one movement. Keep pulling, and what you can do there comes out behind it. | `npx shadcn@latest add https://components.aceternal.in/r/compass.json` |
 | [**Genie**](https://components.aceternal.in/components/genie/) | Windows that pour into the dock. Press the yellow button and the window is drawn down into its icon like water into a drain. Press the icon and it pours back out. | `npx shadcn@latest add https://components.aceternal.in/r/genie.json` |
 | [**Snap**](https://components.aceternal.in/components/snap/) | Windows that fit themselves together. Pull one to an edge for a half or a corner, or up to the top to choose from layouts, and it shows where it will land. | `npx shadcn@latest add https://components.aceternal.in/r/snap.json` |
 | [**Fan**](https://components.aceternal.in/components/fan/) | Press and hold a picture, and its buttons fan out around your finger. Slide onto one and let go, all in a single movement. | `npx shadcn@latest add https://components.aceternal.in/r/fan.json` |
@@ -270,6 +271,8 @@ from its source.
 Wheel, Controls, SwipeRow, SlideConfirm, NowPlaying and CoverFlow follow ideas from Apple, Stories from Instagram, Ride from Uber, Reactions
 from Facebook and LinkedIn, and Departures from the Solari boards in old stations. None of these makers is connected to this project, and the
 code, icons and pictures are our own.
+
+Compass follows an idea from Volvelle on beUI. No connection to the makers, and no code of theirs in it.
 
 Genie follows an idea from macOS, Snap from Windows 11, Fan from Pinterest, Eyedropper from Figma, Sums from Soulver,
 Exchange from Wise, TypeTest from Monkeytype, and Minimap from Visual Studio Code. No connection to the makers, and nothing copied.

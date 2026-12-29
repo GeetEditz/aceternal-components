@@ -101,12 +101,13 @@ export function PhotoZoom({ groups, levels = LEVELS, defaultLevel = 1, onOpen, h
   const draw = useCallback(() => {
     const q = s.current;
     if (!q.plans.length) return;
-    const el = view.current!;
+    const el = view.current;
+    if (!el || !all.current) return;
     const { A, B, t } = between(q.z);
     const size = mix(A.size, B.size, t);
     const k = size / 200;
     const high = mix(A.high, B.high, t);
-    const box = all.current!;
+    const box = all.current;
     box.style.height = `${high}px`;
     const tall = el.clientHeight;
     if (q.anchor) {

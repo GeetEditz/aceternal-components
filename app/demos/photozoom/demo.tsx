@@ -1,7 +1,10 @@
 "use client";
 
+import { useContext } from "react";
+
 import { useVariant } from "@/lib/use-variant";
 import { PhotoZoom, type PhotoGroup, type PhotoZoomProps } from "@/registry/photozoom/photozoom";
+import { DemoMain, DemoTile } from "@/lib/demo-tile";
 
 const SANS = "var(--font-geist-sans), system-ui, sans-serif";
 
@@ -30,12 +33,13 @@ const LIBRARY: PhotoGroup[] = MONTHS.map(([label, n], m) => ({
 
 const VARIANTS = ["default", "dark", "far", "two"] as const;
 export function PhotoZoomDemo() {
+  const tile = useContext(DemoTile);
   const v = useVariant(VARIANTS);
   if (!v) return null;
   const look: Partial<PhotoZoomProps> = v === "dark" ? { ink: "#ffffff", paper: "#0c0c0e", defaultLevel: 0 } : v === "far" ? { defaultLevel: 3 } : v === "two" ? { gap: 0, defaultLevel: 1, levels: [{ label: "Large", columns: 5, narrow: 3 }, { label: "Small", columns: 14, narrow: 8 }] } : {};
   return (
-    <main style={{ fontFamily: SANS }}>
-      <PhotoZoom key={v} groups={LIBRARY} label="Library" height="100svh" {...look} />
-    </main>
+    <DemoMain style={{ fontFamily: SANS }}>
+      <PhotoZoom key={v} groups={LIBRARY} label="Library" height={tile ? "var(--tile)" : "100svh"} {...look} />
+    </DemoMain>
   );
 }

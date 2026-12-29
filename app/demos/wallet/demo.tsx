@@ -2,6 +2,7 @@
 
 import { useVariant } from "@/lib/use-variant";
 import { Wallet } from "@/registry/wallet/wallet";
+import { DemoMain } from "@/lib/demo-tile";
 
 const VARIANTS = ["default", "two", "ink", "loyalty"] as const;
 const SANS = "var(--font-geist-sans), system-ui, sans-serif";
@@ -24,11 +25,11 @@ export function WalletDemo() {
   const v = useVariant(VARIANTS);
   if (!v) return null;
   return (
-    <main style={{ minHeight: "100vh", boxSizing: "border-box", display: "grid", placeItems: "center", padding: "clamp(16px, 5vh, 56px) clamp(12px, 4vw, 40px)", background: "#f4f4f5", color: "#111113", fontFamily: SANS }}>
+    <DemoMain style={{ minHeight: "100vh", boxSizing: "border-box", display: "grid", placeItems: "center", padding: "clamp(16px, 5vh, 56px) clamp(12px, 4vw, 40px)", background: "#f4f4f5", color: "#111113", fontFamily: SANS }}>
       {v === "default" ? <Wallet cards={CARDS} /> : null}
       {v === "two" ? <Wallet cards={CARDS.slice(0, 2)} /> : null}
       {v === "ink" ? <Wallet cards={DARK} /> : null}
       {v === "loyalty" ? <Wallet label="Loyalty cards" hint="Tap to switch" cards={SHOPS} /> : null}
-    </main>
+    </DemoMain>
   );
 }

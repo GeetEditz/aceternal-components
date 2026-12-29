@@ -3,6 +3,7 @@
 import { useVariant } from "@/lib/use-variant";
 import { SmartStack, type StackTile } from "@/registry/smartstack/smartstack";
 import { Batteries, Calendar, Clock, Music, Rings, Weather, type Sky } from "@/registry/widgets/widgets";
+import { DemoMain } from "@/lib/demo-tile";
 
 const SANS = "var(--font-geist-sans), system-ui, sans-serif";
 const H = (label: string, sky: Sky, value: number) => ({ label, sky, value });
@@ -23,10 +24,10 @@ export function SmartStackDemo() {
   if (!v) return null;
   const [w, h] = v === "wide" ? [402, 190] : v === "words" ? [340, 340] : [210, 210];
   return (
-    <main style={{ minHeight: "100vh", boxSizing: "border-box", display: "grid", alignContent: "center", gridTemplateColumns: "100%", justifyItems: "center", padding: 40, background: v === "dark" ? "#0c0c0e" : v === "words" ? "#f1f1f3" : "#ffd23f", fontFamily: SANS }}>
+    <DemoMain style={{ minHeight: "100vh", boxSizing: "border-box", display: "grid", alignContent: "center", gridTemplateColumns: "100%", justifyItems: "center", padding: 40, background: v === "dark" ? "#0c0c0e" : v === "words" ? "#f1f1f3" : "#ffd23f", fontFamily: SANS }}>
       <div style={{ width: `min(${w}px, 100% - 20px)`, aspectRatio: `${w} / ${h}` }}>
         {v === "default" ? <SmartStack label="Small stack" seconds={4} tiles={SMALL} /> : v === "wide" ? <SmartStack label="Wide stack" tiles={WIDE} /> : v === "dark" ? <SmartStack label="Small stack" ink="#ffffff" tiles={SMALL.map((t) => (t.id === "k" || t.id === "r" ? { ...t, content: t.id === "k" ? <Clock city="Lisbon" timeZone="Europe/Lisbon" paper="#ff5a2e" ink="#ffffff" accent="#ff5a2e" /> : music, label: t.id === "k" ? "Clock" : "Music" } : t))} /> : <SmartStack label="What people say" seconds={6} radius={18} tiles={WORDS} />}
       </div>
-    </main>
+    </DemoMain>
   );
 }

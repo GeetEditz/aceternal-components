@@ -3,6 +3,7 @@ import { HeroTitle } from "@/components/hero-title";
 import { GitHubIcon } from "@/components/icons";
 import { InstallSteps } from "@/components/install-steps";
 import { LibraryIndex } from "@/components/library-index";
+import { LiveWall } from "@/components/live-wall";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { CATALOG, CATEGORIES, MAIN_SITE, REPO } from "@/lib/catalog";
@@ -55,6 +56,20 @@ export default function Home() {
             <p className="animate-fade-up mt-16 hidden font-mono text-xs text-neutral-500 [animation-delay:320ms] lg:block">
               ↘ Scroll, and watch the right edge. That&apos;s {first.title}, our first component.
             </p>
+          </div>
+        </section>
+
+        {/* ---------- live wall ---------- */}
+        <section id="live" data-chapter="Live" className={SECTION}>
+          <div className="mx-auto max-w-[1200px]">
+            <h2 className={H2}>
+              Go on, touch them.
+              <br />
+              <span className="text-neutral-500">Every tile is the real thing.</span>
+            </h2>
+            <div className="lg:pr-16 2xl:pr-0">
+              <LiveWall total={CATALOG.length} />
+            </div>
           </div>
         </section>
 

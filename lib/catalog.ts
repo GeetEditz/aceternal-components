@@ -13839,6 +13839,77 @@ export function Example() {
       { q: "Is it slow with heavy content?", a: "Everything is drawn twice, so avoid videos and maps in it." },
     ],
   },
+  {
+    slug: "compass",
+    title: "Compass",
+    category: "Interface",
+    summary: "A button that opens into a ring of choices.",
+    description:
+      "A button that opens into a ring. Pull towards a place and let go, all in one movement. Keep pulling, and what you can do there comes out behind it. The idea comes from Volvelle on beUI (beui.dev).",
+    file: "registry/compass/compass.tsx",
+    importFrom: "@/components/compass",
+    demo: "/demos/compass/",
+    added: "2026-12-29",
+    tags: ["menu","radial","navigation","gesture"],
+    usage: `import { useState } from "react";
+import { Compass } from "@/components/compass";
+
+const dot = <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8" /></svg>;
+const places = [
+  { id: "lisbon", label: "Lisbon", color: "#c2410c", icon: dot, value: "24°", note: "sunny all week", actions: [{ id: "fly", label: "Fly", value: "2h 50", note: "from 89 €" }] },
+  { id: "oslo", label: "Oslo", color: "#1f4fd8", icon: dot, value: "9°", note: "clear and cold" },
+  { id: "tokyo", label: "Tokyo", color: "#c8193c", icon: dot, value: "18°", note: "cherry blossom" },
+];
+
+export function Example() {
+  const [place, setPlace] = useState("lisbon");
+  return <Compass tools={places} value={place} onPick={(id, action) => setPlace(id)} ask="Where to?" />;
+}`,
+    notes: [
+      "Each tool can have its own colour, and the highlight changes as you move around.",
+      "It moves in from the edge of the screen when it opens, and gets smaller on phones.",
+      "On a computer, hold the space bar over the button, point, and let go.",
+      "The idea comes from Volvelle on beUI (beui.dev). This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "tools", type: "CompassTool[]", default: "-", description: "The tools, clockwise from the top. Each has id; label; icon: an svg, 24 by 24. Its parent gets data-on while the tool is chosen, and var(--cut) is the colour behind it; color (optional): colour of the highlight while this tool is chosen. White has to be readable on it; hotkey (optional): one letter that picks this tool while the ring is open; value (optional): the large text in the middle; note (optional): the small text below it; actions (optional): up to four, shown when you pull further out." },
+      { name: "value", type: "string", default: "-", description: "The id of the tool shown on the button. Leave it out and the button remembers the last one itself." },
+      { name: "defaultValue", type: "string", default: "-", description: "The tool shown at first when value is left out." },
+      { name: "onPick", type: "(tool: string, action?: string) => void", default: "-", description: "Called with the tool, and with the action if one was chosen." },
+      { name: "ask", type: "string", default: "\"Where to?\"", description: "Shown in the middle before anything is chosen." },
+      { name: "label", type: "string", default: "\"Tools\"", description: "Name of the button, read out by screen readers." },
+      { name: "anywhere", type: "boolean", default: "false", description: "Lets the space bar open it from anywhere on the page, not only while it is focused or pointed at." },
+      { name: "ink", type: "string", default: "\"#141416\"", description: "Colour of the text, the icons and the marks." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "-", description: "Colour of the highlight, for tools without a colour of their own." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Compass tools={places} value={place} onPick={setPlace} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Compass tools={places} value={place} onPick={setPlace} ink="#f4f4f5" paper="#121214" />` },
+      { id: "plain", title: "Five, one colour", description: "No actions, and no colours of their own.", code: `<Compass tools={places} value={place} onPick={setPlace} accent="#1f4fd8" />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Compass tools={places} value={place} onPick={setPlace} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Direction counts", body: "You do not have to hit anything exactly. A quick flick towards a tool is enough, before the ring has even opened." },
+      { title: "Room for the one you want", body: "The tool you are on grows around its own place, and the others move closer together." },
+      { title: "The highlight", body: "Its front edge runs ahead and its back edge follows, so it seems to flow from one tool to the next." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Enter or Space opens it, left and right move between tools, down and up go through the actions, and Escape closes. A letter picks its tool at once. Screen readers get a normal menu with every tool and action.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How many tools can it have?", a: "Three to eight. With more, they get hard to hit." },
+      { q: "Can I use my own icons?", a: "Yes, any svg. Its parent gets data-on while the tool is chosen, so it can move." },
+      { q: "Are the actions needed?", a: "No. Without them, pulling further out picks the tool itself." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

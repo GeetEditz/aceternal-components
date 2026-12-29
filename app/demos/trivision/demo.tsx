@@ -3,6 +3,7 @@
 import { Poster } from "@/lib/demo-art";
 import { useVariant } from "@/lib/use-variant";
 import { Trivision } from "@/registry/trivision/trivision";
+import { DemoMain } from "@/lib/demo-tile";
 
 const VARIANTS = ["default", "fine", "manual", "type"] as const;
 
@@ -23,11 +24,11 @@ export function TrivisionDemo() {
   const v = useVariant(VARIANTS);
   if (!v) return null;
   return (
-    <main style={{ minHeight: "100vh", display: "grid", alignContent: "center", padding: "24px 6vw", background: "#000", color: "#fff", fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}>
+    <DemoMain style={{ minHeight: "100vh", display: "grid", alignContent: "center", padding: "24px 6vw", background: "#000", color: "#fff", fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}>
       {v === "default" ? <Trivision faces={POSTERS} labels={NAMES} /> : null}
       {v === "fine" ? <Trivision faces={POSTERS} labels={NAMES} slats={34} duration={650} stagger={24} interval={3000} /> : null}
       {v === "manual" ? <Trivision faces={POSTERS} labels={NAMES} slats={9} interval={0} duration={1100} stagger={90} /> : null}
       {v === "type" ? <Trivision faces={WORDS} labels={["Design", "Build", "Ship"]} ratio={21 / 9} interval={2600} controls={false} /> : null}
-    </main>
+    </DemoMain>
   );
 }

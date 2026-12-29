@@ -2,6 +2,7 @@
 
 import { useVariant } from "@/lib/use-variant";
 import { Overpass } from "@/registry/overpass/overpass";
+import { DemoMain } from "@/lib/demo-tile";
 
 const WORDS = ["MADE WITH CARE", "OPEN ALL SUMMER"];
 
@@ -12,5 +13,5 @@ const LOOK = { default: {}, dark: { band: "#f4f4f5", ink: "#121214" }, flat: { b
 export function OverpassDemo() {
   const v = useVariant(VARIANTS);
   if (!v) return null;
-  return <main style={{ minHeight: "100vh", background: PAGE[v], fontFamily: "var(--font-geist-sans), system-ui, sans-serif", display: "grid", alignContent: "center", overflow: "hidden" }}><Overpass key={v} items={WORDS} {...LOOK[v]} /></main>;
+  return <DemoMain style={{ minHeight: "100vh", background: PAGE[v], fontFamily: "var(--font-geist-sans), system-ui, sans-serif", display: "grid", alignContent: "center", overflow: "hidden" }}><Overpass key={v} items={WORDS} {...LOOK[v]} /></DemoMain>;
 }

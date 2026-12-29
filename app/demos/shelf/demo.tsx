@@ -2,6 +2,7 @@
 
 import { useVariant } from "@/lib/use-variant";
 import { Shelf, type ShelfItem } from "@/registry/shelf/shelf";
+import { DemoMain } from "@/lib/demo-tile";
 
 const VARIANTS = ["default", "middle", "low", "dark"] as const;
 const SANS = "var(--font-geist-sans), system-ui, sans-serif";
@@ -28,11 +29,11 @@ export function ShelfDemo() {
   const v = useVariant(VARIANTS);
   if (!v) return null;
   return (
-    <main style={{ minHeight: "100vh", boxSizing: "border-box", display: "grid", placeItems: "center", padding: "clamp(16px, 5vh, 56px) clamp(12px, 4vw, 40px)", background: v === "dark" ? "#09090b" : "#ffffff", color: "#111113", fontFamily: SANS }}>
+    <DemoMain style={{ minHeight: "100vh", boxSizing: "border-box", display: "grid", placeItems: "center", padding: "clamp(16px, 5vh, 56px) clamp(12px, 4vw, 40px)", background: v === "dark" ? "#09090b" : "#ffffff", color: "#111113", fontFamily: SANS }}>
       {v === "default" ? <Shelf label="What we do" items={ITEMS} style={WIDE} /> : null}
       {v === "middle" ? <Shelf defaultOpen={2} label="What we do" items={ITEMS} style={WIDE} /> : null}
       {v === "low" ? <Shelf height={300} radius={12} gap={4} label="What we do" items={ITEMS.map((t) => ({ ...t, back: undefined }))} style={WIDE} /> : null}
       {v === "dark" ? <Shelf label="What we do" items={DARK} style={WIDE} /> : null}
-    </main>
+    </DemoMain>
   );
 }
