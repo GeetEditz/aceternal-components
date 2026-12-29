@@ -2676,6 +2676,118 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "genie",
+      "type": "registry:component",
+      "title": "Genie",
+      "description": "Windows that pour into the dock. Press the yellow button and the window is drawn down into its icon like water into a drain. Press the icon and it pours back out.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/genie/genie.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "snap",
+      "type": "registry:component",
+      "title": "Snap",
+      "description": "Windows that fit themselves together. Pull one to an edge for a half or a corner, or up to the top to choose from layouts, and it shows where it will land.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/snap/snap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fan",
+      "type": "registry:component",
+      "title": "Fan",
+      "description": "Press and hold a picture, and its buttons fan out around your finger. Slide onto one and let go, all in a single movement.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/fan/fan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "eyedropper",
+      "type": "registry:component",
+      "title": "Eyedropper",
+      "description": "Take colours out of a picture. A round glass shows every pixel around the pointer and names the colour in the middle.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/eyedropper/eyedropper.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sums",
+      "type": "registry:component",
+      "title": "Sums",
+      "description": "A note that does the maths. Write what things cost in your own words, and the answer stands beside every line.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sums/sums.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "exchange",
+      "type": "registry:component",
+      "title": "Exchange",
+      "description": "Send money to another currency. Write what you send or what should arrive, and the other side, the fee and the rate follow at once.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/exchange/exchange.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "typetest",
+      "type": "registry:component",
+      "title": "TypeTest",
+      "description": "A typing test with a cursor that glides. Mistakes turn red as you go, and at the end you see how fast you were, second by second.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/typetest/typetest.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "minimap",
+      "type": "registry:component",
+      "title": "Minimap",
+      "description": "A long text with a small picture of itself beside it. Take hold of the window on the small one to run through the whole thing.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/minimap/minimap.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

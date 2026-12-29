@@ -168,6 +168,14 @@ Free and open source under MIT. Published one at a time.
 | [**Controls**](https://components.aceternal.in/components/controls/) | Switches and tall sliders you push with a thumb. Push past the end and they stretch. | `npx shadcn@latest add https://components.aceternal.in/r/controls.json` |
 | [**NowPlaying**](https://components.aceternal.in/components/nowplaying/) | A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. | `npx shadcn@latest add https://components.aceternal.in/r/nowplaying.json` |
 | [**CoverFlow**](https://components.aceternal.in/components/coverflow/) | Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. | `npx shadcn@latest add https://components.aceternal.in/r/coverflow.json` |
+| [**Genie**](https://components.aceternal.in/components/genie/) | Windows that pour into the dock. Press the yellow button and the window is drawn down into its icon like water into a drain. Press the icon and it pours back out. | `npx shadcn@latest add https://components.aceternal.in/r/genie.json` |
+| [**Snap**](https://components.aceternal.in/components/snap/) | Windows that fit themselves together. Pull one to an edge for a half or a corner, or up to the top to choose from layouts, and it shows where it will land. | `npx shadcn@latest add https://components.aceternal.in/r/snap.json` |
+| [**Fan**](https://components.aceternal.in/components/fan/) | Press and hold a picture, and its buttons fan out around your finger. Slide onto one and let go, all in a single movement. | `npx shadcn@latest add https://components.aceternal.in/r/fan.json` |
+| [**Eyedropper**](https://components.aceternal.in/components/eyedropper/) | Take colours out of a picture. A round glass shows every pixel around the pointer and names the colour in the middle. | `npx shadcn@latest add https://components.aceternal.in/r/eyedropper.json` |
+| [**Sums**](https://components.aceternal.in/components/sums/) | A note that does the maths. Write what things cost in your own words, and the answer stands beside every line. | `npx shadcn@latest add https://components.aceternal.in/r/sums.json` |
+| [**Exchange**](https://components.aceternal.in/components/exchange/) | Send money to another currency. Write what you send or what should arrive, and the other side, the fee and the rate follow at once. | `npx shadcn@latest add https://components.aceternal.in/r/exchange.json` |
+| [**TypeTest**](https://components.aceternal.in/components/typetest/) | A typing test with a cursor that glides. Mistakes turn red as you go, and at the end you see how fast you were, second by second. | `npx shadcn@latest add https://components.aceternal.in/r/typetest.json` |
+| [**Minimap**](https://components.aceternal.in/components/minimap/) | A long text with a small picture of itself beside it. Take hold of the window on the small one to run through the whole thing. | `npx shadcn@latest add https://components.aceternal.in/r/minimap.json` |
 | [**BottomSheet**](https://components.aceternal.in/components/bottomsheet/) | A sheet you pull up from below. One flick carries it from a small strip to full height and straight on into the list, without a break. | `npx shadcn@latest add https://components.aceternal.in/r/bottomsheet.json` |
 | [**Gradient**](https://components.aceternal.in/components/gradient/) | An editor for colour gradients. Press the bar to add a colour, pull it along, or pull it off to throw it away, and turn the arrow on the picture. | `npx shadcn@latest add https://components.aceternal.in/r/gradient.json` |
 | [**Trim**](https://components.aceternal.in/components/trim/) | Cut a video to its best part. Pull the ends or slide the whole window, and the picture is always the frame under your finger. | `npx shadcn@latest add https://components.aceternal.in/r/trim.json` |
@@ -262,6 +270,9 @@ from its source.
 Wheel, Controls, SwipeRow, SlideConfirm, NowPlaying and CoverFlow follow ideas from Apple, Stories from Instagram, Ride from Uber, Reactions
 from Facebook and LinkedIn, and Departures from the Solari boards in old stations. None of these makers is connected to this project, and the
 code, icons and pictures are our own.
+
+Genie follows an idea from macOS, Snap from Windows 11, Fan from Pinterest, Eyedropper from Figma, Sums from Soulver,
+Exchange from Wise, TypeTest from Monkeytype, and Minimap from Visual Studio Code. No connection to the makers, and nothing copied.
 
 BottomSheet, Trim, Develop, Bedtime and BeatGrid follow ideas from Apple, Gradient from Figma, Wires from n8n, SlashMenu from Notion,
 EmojiPicker from Slack, Guess from Wordle, and Trail from two26. No connection to the makers, and nothing copied.

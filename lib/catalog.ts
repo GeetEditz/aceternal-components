@@ -13340,6 +13340,505 @@ export function Example() {
       { q: "Does it run backwards?", a: "Yes. Scroll up and the line goes back, and the titles close again." },
     ],
   },
+  {
+    slug: "genie",
+    title: "Genie",
+    category: "Interface",
+    summary: "Windows that pour into the dock.",
+    description:
+      "Windows that pour into the dock. Press the yellow button and the window is drawn down into its icon like water into a drain. Press the icon and it pours back out. The idea comes from macOS.",
+    file: "registry/genie/genie.tsx",
+    importFrom: "@/components/genie",
+    demo: "/demos/genie/",
+    added: "2026-12-29",
+    tags: ["window","dock","transition","animation"],
+    usage: `import { useState } from "react";
+import { Genie } from "@/components/genie";
+
+export function Example() {
+  const [open, setOpen] = useState(["photo"]);
+  return <Genie value={open} onChange={setOpen} windows={[{ id: "photo", title: "Low Tide", at: [0.1, 0.1, 0.5, 0.6], icon: <img src="/icon.png" alt="" />, content: <img src="/photo.jpg" alt="" /> }]} />;
+}`,
+    notes: [
+      "Hold Shift to see it five times slower.",
+      "You keep the list of open windows, so a menu or a key can open them too.",
+      "A window that moves is a picture of itself. Videos in it stand still for that moment.",
+      "The idea comes from macOS. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "windows", type: "GenieWindow[]", default: "-", description: "The windows, with their icons. Each has id; title; icon: picture in the dock. It fills its square; content; at: place and size, as parts of the area from 0 to 1: left, top, width, height." },
+      { name: "value", type: "string[]", default: "-", description: "The open windows. The last one lies on top." },
+      { name: "onChange", type: "(open: string[]) => void", default: "-", description: "Called with the open windows when one is opened, closed or brought to the front." },
+      { name: "height", type: "number | string", default: "560", description: "Height of the whole area." },
+      { name: "duration", type: "number", default: "620", description: "How long the way takes, in milliseconds. Holding Shift makes it five times slower." },
+      { name: "background", type: "string", default: "\"#9fc4ea\"", description: "What lies behind the windows: any CSS background." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the windows." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Genie windows={windows} value={open} onChange={setOpen} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Genie windows={windows} value={open} onChange={setOpen} ink="#f4f4f5" paper="#121214" />` },
+      { id: "one", title: "One window", description: "Lower, with another colour behind it.", code: `<Genie windows={windows} value={open} onChange={setOpen} height={420} background="#f0b7c4" />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Genie windows={windows} value={open} onChange={setOpen} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Strips", body: "The window is cut into thin strips. Each gets its own place and width, and together they make the curve." },
+      { title: "Two steps", body: "The foot is drawn into the icon first, then the rest follows it down." },
+      { title: "Turning round", body: "Press the icon halfway and it goes back from where it is." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Windows and icons are buttons with names. For people who prefer less motion, windows open and close at once.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can the windows be moved?", a: "No. For that there is Snap." },
+      { q: "Can I put anything in a window?", a: "Yes, whatever React can draw." },
+    ],
+  },
+  {
+    slug: "snap",
+    title: "Snap",
+    category: "Interface",
+    summary: "Windows that snap into place.",
+    description:
+      "Windows that fit themselves together. Pull one to an edge for a half or a corner, or up to the top to choose from layouts, and it shows where it will land. The idea comes from Windows 11.",
+    file: "registry/snap/snap.tsx",
+    importFrom: "@/components/snap",
+    demo: "/demos/snap/",
+    added: "2026-12-29",
+    tags: ["window","drag","layout","dashboard"],
+    usage: `import { useState } from "react";
+import { Snap, type SnapPlace } from "@/components/snap";
+
+export function Example() {
+  const [places, setPlaces] = useState<SnapPlace[]>([{ id: "a", at: [0.1, 0.1, 0.4, 0.5] }]);
+  return <Snap value={places} onChange={setPlaces} windows={[{ id: "a", title: "Notes", content: <p>Call the framer</p> }]} />;
+}`,
+    notes: [
+      "Places are parts of the area, so it keeps its shape when the page gets narrower.",
+      "Pull a fitted window away and it gets its old size back.",
+      "Press a bar twice to fill the whole area.",
+      "The idea comes from Windows 11. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "windows", type: "SnapWindow[]", default: "-", description: "The windows. Each has id, title, content." },
+      { name: "value", type: "SnapPlace[]", default: "-", description: "Where each window is. The last one lies on top. Each has id; at; free (optional): the size it had before it was fitted in. Empty while it floats." },
+      { name: "onChange", type: "(v: SnapPlace[]) => void", default: "-", description: "Called when a window has moved." },
+      { name: "layouts", type: "SnapRect[][]", default: "LAYOUTS", description: "The layouts offered at the top." },
+      { name: "height", type: "number | string", default: "560", description: "Height of the whole area." },
+      { name: "background", type: "string", default: "\"#274690\"", description: "What lies behind the windows: any CSS background." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the windows." },
+      { name: "accent", type: "string", default: "\"#2f7bff\"", description: "Colour of the place where a window will land." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Snap windows={windows} value={places} onChange={setPlaces} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Snap windows={windows} value={places} onChange={setPlaces} ink="#f4f4f5" paper="#121214" />` },
+      { id: "set", title: "Fitted together", description: "Three windows in one layout of its own.", code: `<Snap windows={windows} value={places} onChange={setPlaces} layouts={[[[0, 0, 0.64, 1], [0.64, 0, 0.36, 0.5], [0.64, 0.5, 0.36, 0.5]]]} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Snap windows={windows} value={places} onChange={setPlaces} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "Where it lands", body: "Near an edge you get a half, near a corner a quarter. The blue field shows it before you let go." },
+      { title: "The layouts", body: "They come down from the top while you pull. Move onto a field to choose it." },
+      { title: "Your hand", body: "When a large window shrinks back, your hand stays at the same point of its bar." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "Every bar can be reached with Tab. The arrow keys put its window to the left, to the right, or everywhere, and the down arrow brings back its old size.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I keep the arrangement?", a: "Yes. value is a plain list you can save." },
+      { q: "Can I offer my own layouts?", a: "Yes, with layouts." },
+    ],
+  },
+  {
+    slug: "fan",
+    title: "Fan",
+    category: "Interface",
+    summary: "A menu that opens around your finger.",
+    description:
+      "Press and hold a picture, and its buttons fan out around your finger. Slide onto one and let go, all in a single movement. The idea comes from Pinterest.",
+    file: "registry/fan/fan.tsx",
+    importFrom: "@/components/fan",
+    demo: "/demos/fan/",
+    added: "2026-12-29",
+    tags: ["menu","touch","images","gesture"],
+    usage: `import { Fan } from "@/components/fan";
+
+export function Example() {
+  const actions = [{ id: "save", label: "Save", icon: <span>+</span> }, { id: "like", label: "Like", icon: <span>♥</span> }];
+  return (
+    <Fan actions={actions} onPick={(id) => console.log(id)} label="Low Tide">
+      <img src="/photo.jpg" alt="Low Tide" />
+    </Fan>
+  );
+}`,
+    notes: [
+      "A right click opens it as well.",
+      "Let go without moving and the buttons stay, to be pressed one by one.",
+      "Scrolling still works: moving before it opens is never taken for a hold.",
+      "The idea comes from Pinterest. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "actions", type: "FanAction[]", default: "-", description: "Three to five work best. Each has id, label, icon." },
+      { name: "onPick", type: "(id: string) => void", default: "-", description: "Called with the id of the button." },
+      { name: "label", type: "string", default: "-", description: "What this is a menu for, read out by screen readers." },
+      { name: "children", type: "ReactNode", default: "-", description: "What you hold: a picture, a card, a row." },
+      { name: "hold", type: "number", default: "320", description: "How long to hold, in milliseconds." },
+      { name: "reach", type: "number", default: "88", description: "Distance of the buttons from the finger." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the buttons, and of the veil over the rest of the page." },
+      { name: "accent", type: "string", default: "\"#e0002d\"", description: "Colour of the button you are on." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Fan actions={actions} onPick={pick} label="Low Tide"><Photo /></Fan>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Fan actions={actions} onPick={pick} label="Low Tide" ink="#f4f4f5" paper="#121214" accent="#ff2f55"><Photo /></Fan>` },
+      { id: "three", title: "Three buttons", description: "A shorter menu.", code: `<Fan actions={actions.slice(0, 3)} onPick={pick} label="Low Tide"><Photo /></Fan>` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Fan actions={actions} onPick={pick} label="Low Tide" ink="#1d1a14" paper="#f4ecdc"><Photo /></Fan>` },
+    ],
+    howItWorks: [
+      { title: "Which way", body: "The buttons open towards the middle of the screen, so none ends up outside or under your hand." },
+      { title: "Choosing", body: "The direction counts, not hitting the button exactly, so quick movements work." },
+      { title: "The rest", body: "Everything around it fades until you are done." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "Enter opens it, the arrow keys move and Escape closes. Each button has its name.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How many buttons can it have?", a: "Three to five are easy to hit." },
+      { q: "What does a short press do?", a: "Nothing by itself. It is free for you to use inside." },
+    ],
+  },
+  {
+    slug: "eyedropper",
+    title: "Eyedropper",
+    category: "Interface",
+    summary: "Pick colours from a picture.",
+    description:
+      "Take colours out of a picture. A round glass shows every pixel around the pointer and names the colour in the middle. The idea comes from Figma.",
+    file: "registry/eyedropper/eyedropper.tsx",
+    importFrom: "@/components/eyedropper",
+    demo: "/demos/eyedropper/",
+    added: "2026-12-29",
+    tags: ["color","images","picker","design"],
+    usage: `import { useState } from "react";
+import { Eyedropper } from "@/components/eyedropper";
+
+export function Example() {
+  const [colours, setColours] = useState<string[]>([]);
+  return <Eyedropper src="/photo.jpg" alt="A pier at sunset" value={colours} onChange={setColours} />;
+}`,
+    notes: [
+      "Press a colour below the picture to copy it.",
+      "On a touch screen the glass looks a little above your finger, so you see what you take.",
+      "A picture from another site only works if that site allows it (CORS).",
+      "The idea comes from Figma. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "src", type: "string", default: "-", description: "The picture. From another site, that site has to allow it (CORS)." },
+      { name: "alt", type: "string", default: "-", description: "What the picture shows." },
+      { name: "value", type: "string[]", default: "-", description: "The colours taken so far, such as #ff3d2e." },
+      { name: "onChange", type: "(v: string[]) => void", default: "-", description: "Called with the new value." },
+      { name: "max", type: "number", default: "6", description: "The most colours to keep. The oldest goes first." },
+      { name: "ratio", type: "number", default: "3 / 2", description: "Width of the picture for a height of 1." },
+      { name: "glass", type: "number", default: "150", description: "Width of the glass in pixels." },
+      { name: "words", type: "{ copy: string; copied: string; remove: string; empty: string }", default: "WORDS", description: "What it says." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Eyedropper src="/photo.jpg" alt="Low Tide" value={colours} onChange={setColours} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Eyedropper src="/photo.jpg" alt="Low Tide" value={colours} onChange={setColours} ink="#f4f4f5" paper="#121214" />` },
+      { id: "empty", title: "Nothing taken yet", description: "A wide picture, and a row that waits.", code: `<Eyedropper src="/photo.jpg" alt="Low Tide" value={colours} onChange={setColours} ratio={2} />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Eyedropper src="/photo.jpg" alt="Low Tide" value={colours} onChange={setColours} ink="#1d1a14" paper="#f4ecdc" />` },
+    ],
+    howItWorks: [
+      { title: "The glass", body: "It shows 13 by 13 pixels, each drawn as a square." },
+      { title: "The ring", body: "It takes the colour under the middle, so you can judge it at full size." },
+      { title: "The row", body: "New colours push in from the right. When it is full, the oldest one leaves." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can people use their own picture?", a: "Yes. Pass the address of the chosen file as src." },
+      { q: "Does it send the picture anywhere?", a: "No. Everything happens in the browser." },
+    ],
+  },
+  {
+    slug: "sums",
+    title: "Sums",
+    category: "Interface",
+    summary: "A note that does the maths.",
+    description:
+      "A note that does the maths. Write what things cost in your own words, and the answer stands beside every line. The idea comes from Soulver.",
+    file: "registry/sums/sums.tsx",
+    importFrom: "@/components/sums",
+    demo: "/demos/sums/",
+    added: "2026-12-29",
+    tags: ["calculator","text","input","money"],
+    usage: `import { useState } from "react";
+import { Sums } from "@/components/sums";
+
+export function Example() {
+  const [note, setNote] = useState("Dinner: 64 €\\nTip: 10% of dinner\\ntotal");
+  return <Sums value={note} onChange={setNote} />;
+}`,
+    notes: [
+      "Give a line a name, such as Dinner: 45 €, and use the name further down.",
+      "total adds up the lines above, back to the last empty one.",
+      "It knows lengths, weights, volumes and times. Try 7.5 km in miles.",
+      "The idea comes from Soulver. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "string", default: "-", description: "The whole note, one line after another." },
+      { name: "onChange", type: "(v: string) => void", default: "-", description: "Called with the new value." },
+      { name: "label", type: "string", default: "\"Your sums\"", description: "Name of the text field, read out by screen readers." },
+      { name: "placeholder", type: "string", default: "\"Dinner 64 € / 4\"", description: "Shown while the note is empty." },
+      { name: "onAnswer", type: "(answer: string) => void", default: "-", description: "Called with an answer when it is pressed. Without it, the answer is copied." },
+      { name: "words", type: "{ copied: string }", default: "{ copied: \"Copied\" }", description: "What it says." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f5bff\"", description: "Colour of the cursor, the names and the signs." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Sums value={note} onChange={setNote} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Sums value={note} onChange={setNote} ink="#f4f4f5" paper="#121214" accent="#7c9bff" />` },
+      { id: "bike", title: "A bicycle", description: "Another note, with weights and tax.", code: `<Sums value={note} onChange={setNote} label="A bicycle" />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Sums value={note} onChange={setNote} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "Words are fine", body: "Words it does not know are skipped, so 3 nights × 112 € simply works." },
+      { title: "Per cent", body: "100 € + 19% adds a share of the 100. 10% of dinner takes one." },
+      { title: "Order", body: "Multiplying comes before adding, and brackets come first." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "The note is one ordinary text field. Each answer is a button that says which line it belongs to.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it change euros into dollars?", a: "No. Rates change every day. Put your own rate on a line and multiply." },
+      { q: "Can I read the answers?", a: "onAnswer gives you the one that is pressed. By default it is copied." },
+    ],
+  },
+  {
+    slug: "exchange",
+    title: "Exchange",
+    category: "Interface",
+    summary: "What you send and what arrives.",
+    description:
+      "Send money to another currency. Write what you send or what should arrive, and the other side, the fee and the rate follow at once. The idea comes from Wise.",
+    file: "registry/exchange/exchange.tsx",
+    importFrom: "@/components/exchange",
+    demo: "/demos/exchange/",
+    added: "2026-12-29",
+    tags: ["money","form","input","payment"],
+    usage: `import { useState } from "react";
+import { Exchange } from "@/components/exchange";
+
+const money = [
+  { code: "EUR", name: "Euro", sign: "€", rate: 1, color: "#1f4fd8" },
+  { code: "USD", name: "US dollar", sign: "$", rate: 1.09, color: "#1d7a46" },
+];
+
+export function Example() {
+  const [value, setValue] = useState({ from: "EUR", to: "USD", amount: 1000 });
+  return <Exchange money={money} value={value} onChange={setValue} note="Arrives today" />;
+}`,
+    notes: [
+      "You bring the rates. The ones in the demo are only examples.",
+      "Each rate says how much one unit of your base currency buys.",
+      "It shows amounts and tells you what was chosen. It does not send any money.",
+      "The idea comes from Wise. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "money", type: "ExchangeMoney[]", default: "-", description: "The currencies that can be chosen. Each has code: three letters, such as EUR; name; sign; rate: how much of it one unit of your base currency buys; color: colour of its coin; digits (optional): places after the point." },
+      { name: "value", type: "ExchangeValue", default: "-", description: "The currencies, and the amount that is sent. Each has from, to, amount." },
+      { name: "onChange", type: "(v: ExchangeValue) => void", default: "-", description: "Called with the new value." },
+      { name: "fee", type: "{ fixed: number; share: number }", default: "{ fixed: 0.4, share: 0.0045 }", description: "The fee, as a fixed amount in your base currency and a part of what is sent." },
+      { name: "note", type: "string", default: "-", description: "Text under the numbers, such as when it arrives." },
+      { name: "onSend", type: "(v: ExchangeValue) => void", default: "-", description: "Called when the button is pressed. Without it there is no button." },
+      { name: "words", type: "object", default: "WORDS", description: "What it says." },
+      { name: "ink", type: "string", default: "\"#13210c\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#9fe870\"", description: "Colour of the button." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Exchange money={money} value={value} onChange={setValue} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Exchange money={money} value={value} onChange={setValue} ink="#f4f4f5" paper="#121214" />` },
+      { id: "free", title: "Without a fee", description: "Only the two amounts, and no button.", code: `<Exchange money={money} value={value} onChange={setValue} fee={{ fixed: 0, share: 0 }} />` },
+      { id: "warm", title: "Rust on cream", description: "A quieter page with a strong button.", code: `<Exchange money={money} value={value} onChange={setValue} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "Both ways", body: "Write in the lower field and it works backwards, with the fee, to what has to be sent." },
+      { title: "The steps", body: "Fee, amount and rate stand between the two sides, in the order they are used." },
+      { title: "Choosing the same one", body: "Pick the currency of the other side and the two trade places." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "Both fields have their label, and the currency is a normal select.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Where do I get rates?", a: "From your bank or a rate service, on your server. Pass them in as money." },
+      { q: "Can the fee be free?", a: "Yes. Set both parts of fee to 0." },
+    ],
+  },
+  {
+    slug: "typetest",
+    title: "TypeTest",
+    category: "Interface",
+    summary: "How fast can you type?",
+    description:
+      "A typing test with a cursor that glides. Mistakes turn red as you go, and at the end you see how fast you were, second by second. The idea comes from Monkeytype.",
+    file: "registry/typetest/typetest.tsx",
+    importFrom: "@/components/typetest",
+    demo: "/demos/typetest/",
+    added: "2026-12-29",
+    tags: ["game","text","keyboard","play"],
+    usage: `import { TypeTest } from "@/components/typetest";
+
+export function Example() {
+  return <TypeTest text="The ferry left at six and we stood outside." onDone={(r) => console.log(r.wpm)} />;
+}`,
+    notes: [
+      "Five letters count as one word, as in other tests.",
+      "The clock starts with your first letter.",
+      "You can go back and correct, but the mistake still counts for the accuracy.",
+      "The idea comes from Monkeytype. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "text", type: "string", default: "-", description: "What has to be typed." },
+      { name: "onDone", type: "(r: TypeResult) => void", default: "-", description: "Called at the end with the speed, the accuracy and the time." },
+      { name: "onAgain", type: "() => void", default: "-", description: "Called by the button at the end. Give a new text, or keep the old one." },
+      { name: "words", type: "{ start: string; wpm: string; right: string; time: string; again: string; focus: string }", default: "WORDS", description: "What it says." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#f0332b\"", description: "Colour of the cursor and of mistakes." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<TypeTest text={text} />` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<TypeTest text={text} ink="#f4f4f5" paper="#121214" accent="#ffc53d" />` },
+      { id: "short", title: "One line", description: "Over in a few seconds.", code: `<TypeTest text="Six small boats, one long rope." />` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<TypeTest text={text} ink="#1d1a14" paper="#f4ecdc" accent="#b8380e" />` },
+    ],
+    howItWorks: [
+      { title: "The cursor", body: "It glides from letter to letter instead of jumping, which makes fast typing look calm." },
+      { title: "The graph", body: "Each point is your speed over three seconds around it." },
+      { title: "Phones", body: "It is a real text field, so the keyboard of the phone comes up." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The text to type is the name of the field, so it is read out. The result is announced.",
+      "What you press is a real button with a name.",
+      "Changes are read out by screen readers.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I use my own text?", a: "Yes, any text. One of 20 to 40 words works well." },
+      { q: "Can people paste the text?", a: "No, pasting is off." },
+    ],
+  },
+  {
+    slug: "minimap",
+    title: "Minimap",
+    category: "Scroll & navigation",
+    summary: "A long text, small, beside itself.",
+    description:
+      "A long text with a small picture of itself beside it. Take hold of the window on the small one to run through the whole thing. The idea comes from Visual Studio Code.",
+    file: "registry/minimap/minimap.tsx",
+    importFrom: "@/components/minimap",
+    demo: "/demos/minimap/",
+    added: "2026-12-29",
+    tags: ["scroll","navigation","reading","docs"],
+    usage: `import { Minimap } from "@/components/minimap";
+
+export function Example() {
+  return (
+    <Minimap height={600} mark="h2">
+      <article>
+        <h2>Leaving</h2>
+        <p>We cast off a little after five, with the tide and no wind at all.</p>
+      </article>
+    </Minimap>
+  );
+}`,
+    notes: [
+      "Pass a selector as mark, and those places stand out on the small one.",
+      "Press anywhere on it to go there.",
+      "The content is drawn twice. The small one is hidden from screen readers and cannot be reached with Tab.",
+      "The idea comes from Visual Studio Code. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The text. It is drawn twice, so avoid ids in it." },
+      { name: "height", type: "number | string", default: "560", description: "Height of the whole thing." },
+      { name: "map", type: "number", default: "128", description: "Width of the small one in pixels. On a narrow screen it takes less." },
+      { name: "mark", type: "string", default: "-", description: "Finds what should stand out on the small one, as a CSS selector, such as \"mark\"." },
+      { name: "label", type: "string", default: "\"Text\"", description: "Name of the text, read out by screen readers." },
+      { name: "ink", type: "string", default: "\"#111113\"", description: "Colour of the text and lines." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Background colour." },
+      { name: "accent", type: "string", default: "\"#1f5bff\"", description: "Colour of the window and of the marks." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "With its own colours.", code: `<Minimap mark="mark"><Article /></Minimap>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Minimap mark="mark" ink="#f4f4f5" paper="#121214" accent="#ffc53d"><Article /></Minimap>` },
+      { id: "plain", title: "Narrow, no marks", description: "It takes less room.", code: `<Minimap map={90}><Article /></Minimap>` },
+      { id: "warm", title: "On cream", description: "Dark brown on a warm background.", code: `<Minimap mark="mark" ink="#1d1a14" paper="#f4ecdc" accent="#b8380e"><Article /></Minimap>` },
+    ],
+    howItWorks: [
+      { title: "The same thing twice", body: "The small one is the real content, scaled down, so pictures and headings are where you expect them." },
+      { title: "Very long texts", body: "If the small one does not fit, it moves along, so both reach their ends together." },
+      { title: "The marks", body: "They run across the full width, so that they can be seen from the corner of your eye." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "What you drag is a slider with a value that is read out, and the arrow keys move it.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it be used for a whole page?", a: "It scrolls inside its own area. Give that the height of the screen." },
+      { q: "Is it slow with heavy content?", a: "Everything is drawn twice, so avoid videos and maps in it." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
