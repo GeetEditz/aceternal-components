@@ -2998,6 +2998,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "textswap",
+      "type": "registry:component",
+      "title": "TextSwap",
+      "description": "One word in a sentence that keeps changing. The old one drops away, the next comes down into its place, and the rest of the line glides along to make room.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/textswap/textswap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bifold",
+      "type": "registry:component",
+      "title": "Bifold",
+      "description": "A printed card, folded once. Pull the cover over, flick it or press it, and it opens on a sheet two pages wide. While it turns, the print goes out of focus and dark, more so the further it is from the fold.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/bifold/bifold.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

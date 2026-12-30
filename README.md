@@ -168,6 +168,8 @@ Free and open source under MIT. Published one at a time.
 | [**Controls**](https://components.aceternal.in/components/controls/) | Switches and tall sliders you push with a thumb. Push past the end and they stretch. | `npx shadcn@latest add https://components.aceternal.in/r/controls.json` |
 | [**NowPlaying**](https://components.aceternal.in/components/nowplaying/) | A small player at the bottom of a page that grows into a big one, cover and all. Pull it down to put it away. | `npx shadcn@latest add https://components.aceternal.in/r/nowplaying.json` |
 | [**CoverFlow**](https://components.aceternal.in/components/coverflow/) | Covers stood in a row like records in a shop. Flick through them and the one in front turns to face you. | `npx shadcn@latest add https://components.aceternal.in/r/coverflow.json` |
+| [**Bifold**](https://components.aceternal.in/components/bifold/) | A printed card, folded once. Pull the cover over, flick it or press it, and it opens on a sheet two pages wide. While it turns, the print goes out of focus and dark, more so the further it is from the fold. | `npx shadcn@latest add https://components.aceternal.in/r/bifold.json` |
+| [**TextSwap**](https://components.aceternal.in/components/textswap/) | One word in a sentence that keeps changing. The old one drops away, the next comes down into its place, and the rest of the line glides along to make room. | `npx shadcn@latest add https://components.aceternal.in/r/textswap.json` |
 | [**LineNav**](https://components.aceternal.in/components/linenav/) | A list of links along a ruler. The line of the page you are on, or point at, springs out, turns solid and pushes its name along. Quiet marks between the names keep the rhythm. | `npx shadcn@latest add https://components.aceternal.in/r/linenav.json` |
 | [**CodeMap**](https://components.aceternal.in/components/codemap/) | A whole repository from above, with the agents at work in it. Every file is there, line by line, and what was just written is blue. Follow an agent and the map comes closer until you can read what it types. | `npx shadcn@latest add https://components.aceternal.in/r/codemap.json` |
 | [**Nudge**](https://components.aceternal.in/components/nudge/) | A word as wide as the page that gives way to the pointer. Under it lies a grid you cannot see; every square is pushed along by the hand going past, takes its piece of the letters with it, and eases back. | `npx shadcn@latest add https://components.aceternal.in/r/nudge.json` |
@@ -293,6 +295,8 @@ Pocket follows an idea from Card Folder on beUI. No connection to the makers, an
 Swell follows an idea from a pill-to-tile morph by craft_120. No connection to the maker, and no code of theirs in it.
 
 LineNav follows [Line Nav](https://chanhdai.com/components/line-nav) by ncdai, which is under the MIT License. Our version has its own code.
+TextSwap follows [Text Swap](https://chanhdai.com/components/text-swap) and Bifold follows [Foldable](https://chanhdai.com/components/foldable), also by ncdai and MIT, in
+code of our own too.
 
 CodeMap follows an idea from Codebase Map by Interior Pro. No connection to the makers, and no code of theirs in it.
 

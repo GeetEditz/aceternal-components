@@ -14926,6 +14926,143 @@ export function Example() {
       { q: "Can it follow the scroll position?", a: "Yes. Give it the id of the section in view as active, such as #soups." },
     ],
   },
+  {
+    slug: "textswap",
+    title: "TextSwap",
+    category: "Type & editorial",
+    summary: "A word that keeps changing, in a line that makes room.",
+    description:
+      "One word in a sentence that keeps changing. The old one drops away, the next comes down into its place, and the rest of the line glides along to make room. The idea comes from Text Swap by ncdai.",
+    file: "registry/textswap/textswap.tsx",
+    importFrom: "@/components/textswap",
+    demo: "/demos/textswap/",
+    added: "2026-12-30",
+    tags: ["text","headline","rotate","words","loop"],
+    usage: `import { TextSwap } from "@/components/textswap";
+
+export function Example() {
+  return (
+    <h1>
+      A table for{" "}
+      <TextSwap>
+        <span>two</span>
+        <span>the family</span>
+        <span>twelve</span>
+      </TextSwap>
+      , tonight
+    </h1>
+  );
+}`,
+    notes: [
+      "Give it two or more elements. Plain strings beside each other are read as one.",
+      "It takes the font and colour around it, or its own through style.",
+      "The original was made by ncdai and is under the MIT License. See chanhdai.com/components/text-swap.",
+      "The idea comes from Text Swap by ncdai. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "What to go through: words, or small elements, one after the other." },
+      { name: "interval", type: "number", default: "2", description: "Seconds each one stays." },
+      { name: "play", type: "boolean", default: "true", description: "Turn it off to hold the one that is shown. It always rests off screen and in a hidden tab." },
+      { name: "label", type: "string", default: "-", description: "What screen readers say instead of every change. The first one, if left out." },
+      { name: "onChange", type: "(index: number) => void", default: "-", description: "Called with the number of the new one, from 0." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "In a headline", description: "The words after it move along.", code: `<h1>A table for <TextSwap style={{ color: "#e8421c" }}>{words}</TextSwap>, tonight</h1>` },
+      { id: "dark", title: "A line of status", description: "Small, on a dark page, a little quicker.", code: `<p>Your order is <TextSwap interval={1.6}>{words}</TextSwap></p>` },
+      { id: "parts", title: "More than words", description: "Each one can be a small element, here a dot and a name.", code: `<TextSwap label="Being made">{words}</TextSwap>` },
+      { id: "warm", title: "At the end", description: "Nothing after it, on yellow.", code: `<h1>Good in <TextSwap interval={1.2}>{words}</TextSwap></h1>` },
+    ],
+    howItWorks: [
+      { title: "Out, then in", body: "The old word leaves in a fifth of a second, downwards and out of focus. The next comes from above on a soft spring." },
+      { title: "The line makes room", body: "The width goes from one word to the next at the same pace, so there is never a gap or a jump." },
+      { title: "It rests", body: "It stops off screen and in a hidden tab, and goes on from the same word." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "Screen readers hear one steady text, the first one or label, and not every change.",
+      "With reduced motion the words fade in place. Use play to let people stop it.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I change it myself?", a: "Set play to false to hold a word. For a text that changes when your data does, use Rewrite." },
+      { q: "Does it move the layout?", a: "Only its own line. Leave room for the longest one, or the line may break in two." },
+    ],
+  },
+  {
+    slug: "bifold",
+    title: "Bifold",
+    category: "Tactile & product",
+    summary: "A folded card you pull, flick or press open.",
+    description:
+      "A printed card, folded once. Pull the cover over, flick it or press it, and it opens on a sheet two pages wide. While it turns, the print goes out of focus and dark, more so the further it is from the fold. The idea comes from Foldable by ncdai.",
+    file: "registry/bifold/bifold.tsx",
+    importFrom: "@/components/bifold",
+    demo: "/demos/bifold/",
+    added: "2026-12-30",
+    tags: ["card","fold","3d","drag","invitation","business card"],
+    usage: `import { Bifold } from "@/components/bifold";
+
+export function Example() {
+  return (
+    <Bifold
+      label="invitation"
+      cover={<h2 style={{ margin: "1em", fontSize: "2.4em" }}>You are invited</h2>}
+      inside={
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", height: "100%" }}>
+          <p style={{ margin: "1.5em" }}>21 June, from seven</p>
+          <p style={{ margin: "1.5em" }}><a href="/map">Pier 4, Harbour Road</a></p>
+        </div>
+      }
+    />
+  );
+}`,
+    notes: [
+      "inside is one sheet two pages wide, so a picture can run across the fold.",
+      "Use em for sizes on the card: 1em is a twentieth of a page, and everything grows with it.",
+      "It draws what you give it more than once, for the blur. Leave out ids and videos.",
+      "The original was made by ncdai and is under the MIT License. See chanhdai.com/components/foldable.",
+      "The idea comes from Foldable by ncdai. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "cover", type: "ReactNode", default: "-", description: "What is on the front. Sizes in em grow with the card: 1em is a twentieth of its width." },
+      { name: "inside", type: "ReactNode", default: "-", description: "What is inside, as one sheet two pages wide." },
+      { name: "width", type: "number", default: "320", description: "Width of one page in px. It gets smaller where there is no room for two." },
+      { name: "ratio", type: "number", default: "1.4", description: "Height of a page for each 1 of width." },
+      { name: "radius", type: "number", default: "14", description: "Roundness of the outer corners, in px." },
+      { name: "paper", type: "string", default: "\"#fff\"", description: "Colour of the paper behind both." },
+      { name: "open", type: "boolean", default: "-", description: "Open or closed, when you decide." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Open at first, when open is left out." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "Called when somebody opens or closes it." },
+      { name: "label", type: "string", default: "\"Folded card\"", description: "What the card is, for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A business card", description: "Ours. The links inside work.", code: `<Bifold cover={<Cover />} inside={<Inside />} radius={8} label="Aceternal card" />` },
+      { id: "dark", title: "Dark", description: "The same card on a dark page.", code: `<Bifold cover={<Cover />} inside={<Inside />} radius={8} paper="#f8f8f6" />` },
+      { id: "invite", title: "An invitation", description: "One picture across both pages.", code: `<Bifold cover={<Cover />} inside={<Inside />} label="invitation" />` },
+      { id: "open", title: "Open at first", description: "It starts open. Press it to close.", code: `<Bifold cover={<Cover />} inside={<Inside />} defaultOpen />` },
+    ],
+    howItWorks: [
+      { title: "Follows the hand", body: "The cover turns as far as you pull. Let go and it carries on the way it was going, and lands without a bounce." },
+      { title: "Out of focus", body: "Two soft copies of the print lie over the sharp one and fade in from the free edge, and shade does the same." },
+      { title: "An invitation", body: "Under a mouse the closed cover lifts a few degrees, so people see that it opens." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "It opens and closes with the keyboard, and what cannot be seen cannot be reached.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can there be links inside?", a: "Yes. A press on a link follows it, and a press anywhere else closes the card." },
+      { q: "How large is it on a phone?", a: "Both pages fit next to each other, so each is just under half of the width. Keep the text on it short." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
