@@ -5,8 +5,8 @@ import { useCallback, useId, useMemo, useRef, useState, type CSSProperties, type
 
 import { CheckIcon, CopyIcon } from "@/components/icons";
 import { LivePreview } from "@/components/live-preview";
-import { CATALOG, installUrl } from "@/lib/catalog";
 import { ZOOM, film } from "@/lib/film";
+import { installUrl } from "@/lib/site";
 
 const RUN = [
   { id: "npm", cmd: "npx shadcn@latest add" },
@@ -14,7 +14,8 @@ const RUN = [
   { id: "bun", cmd: "bunx --bun shadcn@latest add" },
   { id: "yarn", cmd: "yarn dlx shadcn@latest add" },
 ];
-const NEWEST = [...CATALOG].reverse();
+/** Only what the stage shows, so that the whole catalog is not sent along. */
+type Item = { slug: string; title: string; summary: string; demo: string; tags: string[]; examples: { id: string; title: string }[] };
 
 /** The first real colour behind the corner of a demo's page. */
 function paperOf(w: Window) {
@@ -29,7 +30,7 @@ function paperOf(w: Window) {
   One component on a stage as wide as the window, and the command that puts it in your project.
   The name inside the command is the picker, and the section takes the colours of whatever is on stage.
 */
-export function InstallStage() {
+export function InstallStage({ items: NEWEST }: { /** Newest first. */ items: Item[] }) {
   const id = useId();
   const field = useRef<HTMLInputElement>(null);
   const [run, setRun] = useState(RUN[0]!);
@@ -78,12 +79,12 @@ export function InstallStage() {
   const hits = useMemo(() => {
     const s = (text ?? "").trim().toLowerCase().replace(/\s+/g, "");
     if (!s) return NEWEST;
-    const rank = (c: (typeof NEWEST)[number]) => {
+    const rank = (c: Item) => {
       const t = c.title.toLowerCase().replace(/\s+/g, "");
       return t.startsWith(s) ? 0 : t.includes(s) || c.slug.includes(s) ? 1 : c.tags.some((g) => g.startsWith(s)) ? 2 : 3;
     };
     return NEWEST.map((c) => [rank(c), c] as const).filter((r) => r[0] < 3).sort((a, b) => a[0] - b[0]).map((r) => r[1]);
-  }, [text]);
+  }, [text, NEWEST]);
 
   const pick = (s: string) => {
     setSlug(s);

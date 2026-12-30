@@ -1,8 +1,6 @@
 /* Every published component, and what its docs page shows. Add an entry here (and in registry.json) per component. */
 
-export const SITE = "https://components.aceternal.in";
-export const REPO = "https://github.com/GeetEditz/aceternal-components";
-export const MAIN_SITE = "https://www.aceternal.in";
+export { SITE, REPO, MAIN_SITE, installUrl } from "@/lib/site";
 
 export type Prop = { name: string; type: string; default: string; description: string };
 export type Example = { id: string; title: string; description: string; code: string };
@@ -14778,6 +14776,86 @@ export function Example() {
       { q: "Does it work on a phone?", a: "Yes, under a finger that moves across it. The page still scrolls." },
     ],
   },
+  {
+    slug: "codemap",
+    title: "CodeMap",
+    category: "Interface",
+    summary: "A repository from above, with agents at work in it.",
+    description:
+      "A whole repository from above, with the agents at work in it. Every file is there, line by line, and what was just written is blue. Follow an agent and the map comes closer until you can read what it types. The idea comes from Codebase Map by Interior Pro.",
+    file: "registry/codemap/codemap.tsx",
+    importFrom: "@/components/codemap",
+    demo: "/demos/codemap/",
+    added: "2026-12-30",
+    tags: ["agents","code","map","canvas","zoom","ai"],
+    usage: `import { CodeMap, type CodeTask } from "@/components/codemap";
+
+const files = [
+  { path: "lib/money.ts", code: "export function money(n) {\\n  return n.toFixed(2);\\n}" },
+  { path: "lib/dates.ts", code: "export const today = () => new Date();" },
+];
+
+const work: CodeTask[] = [
+  { file: "lib/money.ts", kind: "read", line: 0, lines: 3 },
+  { file: "lib/dates.ts", kind: "write", line: 1, code: "export const year = 2026;" },
+];
+
+export function Example() {
+  return (
+    <CodeMap
+      name="acme/shop"
+      files={files}
+      agents={[{ id: "ada", name: "Ada" }]}
+      next={() => work.shift() ?? null}
+      warm={0}
+    />
+  );
+}`,
+    notes: [
+      "It shows work, it does not do any: next tells it what your agent is doing, in the order it happens.",
+      "Lines are cut off after 40 characters, so that columns stay even.",
+      "Only one agent writes in a file at a time. The others wait beside it.",
+      "Set warm to 0 to begin with files nobody has touched.",
+      "The idea comes from Codebase Map by Interior Pro. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "name", type: "string", default: "-", description: "Name of the repository." },
+      { name: "files", type: "CodeFile[]", default: "-", description: "Every file, as { path, code }. Read once. Give the map a new key to show another repository. Each has path, code." },
+      { name: "agents", type: "CodeAgent[]", default: "-", description: "Who is at work. A colour is optional. Read once. Each has id, name, color (optional)." },
+      { name: "next", type: "(agent: string) => CodeTask | null", default: "-", description: "Asked whenever an agent is free. Return null and it is asked again a little later." },
+      { name: "theme", type: "\"light\" | \"dark\"", default: "\"light\"", description: "Light or dark. It can change at any time." },
+      { name: "height", type: "number", default: "500", description: "Height of the map itself, in px." },
+      { name: "paused", type: "boolean", default: "false", description: "Stops the work. The map can still be moved." },
+      { name: "warm", type: "number", default: "30", description: "Seconds of work already done when it appears." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Light", description: "Three agents in 82 files. Press one to follow it.", code: `<CodeMap name="stemwork/shop" files={files} agents={agents} next={next} />` },
+      { id: "dark", title: "Dark", description: "The same map at night.", code: `<CodeMap name="stemwork/shop" files={files} agents={agents} next={next} theme="dark" />` },
+      { id: "solo", title: "One agent", description: "A small repository, on a lower map.", code: `<CodeMap name="stemwork/server" files={files} agents={[{ id: "ada", name: "Ada" }]} next={next} height={380} />` },
+      { id: "warm", title: "Own colours", description: "Two agents in colours of your own, on cream.", code: `<CodeMap name="stemwork/shop" files={files} agents={[{ id: "ada", name: "Ada", color: "#111113" }, { id: "bo", name: "Bo", color: "#e0531f" }]} next={next} />` },
+    ],
+    howItWorks: [
+      { title: "Near and far", body: "From far away every word is a small bar. As you come closer the bars fade into real letters, in the same place." },
+      { title: "Files that grow", body: "New lines push the rest of the file down, and the files under it move along. Blue lasts half a minute." },
+      { title: "Always in sight", body: "An agent outside the part you see waits at the edge, on the side where it is working." },
+    ],
+    internals:
+      "Everything is drawn on one canvas, and only what is in view. It stops while it is off screen or in a hidden tab.",
+    accessibility: [
+      "It works without a mouse: the arrow keys move the map, plus and minus zoom, Escape goes back.",
+      "The name of every file you point at, and what an agent does, is also written under the map.",
+      "Use paused to let people stop the movement.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I connect it to real agents?", a: "Yes. Keep a list of what they do and hand out the next item for that agent in next. Return null while there is nothing." },
+      { q: "How do I switch between light and dark?", a: "Pass theme. With next-themes that is the resolved theme. The map does not start again." },
+      { q: "How many files can it hold?", a: "It only draws what is in view, so a few hundred files are fine." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
@@ -14789,7 +14867,9 @@ export const CATEGORIES = [
 ];
 
 export const bySlug = (slug: string) => CATALOG.find((e) => e.slug === slug);
-export const installUrl = (slug: string) => `${SITE}/r/${slug}.json`;
 
 /** How many there are, as the site says it: "200+". Goes up by itself, fifty at a time. */
 export const HOW_MANY = `${Math.floor(CATALOG.length / 50) * 50}+`;
+
+/** How many of the latest are marked as new. */
+export const NEW = 3;

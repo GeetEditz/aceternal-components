@@ -1,41 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { LivePreview } from "@/components/live-preview";
 import { ChapterRail } from "@/registry/chapter-rail/chapter-rail";
 
-import { CATALOG, HOW_MANY, CATEGORIES, type Entry } from "@/lib/catalog";
+type Item = { slug: string; title: string; category: string; no: number; isNew: boolean; demo: string; words: string };
+type Category = { name: string; blurb: string };
 
-const NEW = 3;
 const SORTS = ["Newest", "Oldest", "A–Z"] as const;
 type Sort = (typeof SORTS)[number];
+const REST = 160; // ms the page and the pointer are still before a card starts
 
-const number = (e: Entry) => String(CATALOG.indexOf(e) + 1).padStart(3, "0");
-const isNew = (e: Entry) => CATALOG.indexOf(e) >= CATALOG.length - NEW;
-
-function Card({ e }: { e: Entry }) {
+/* A still picture. The component itself runs on top only while its card is the live one. */
+const Card = memo(function Card({ e, id, live, point }: { e: Item; id: string; live: boolean; point: (id: string | null) => void }) {
+  const router = useRouter();
+  // Fetched once somebody stops here, not for every card that passes under the pointer.
+  useEffect(() => { if (live) router.prefetch(`/components/${e.slug}/`); }, [live, router, e.slug]);
   return (
     <Link
       href={`/components/${e.slug}/`}
+      prefetch={false}
+      data-card={id}
+      onPointerEnter={(p) => { if (p.pointerType === "mouse") point(id) }}
+      onPointerLeave={(p) => p.pointerType === "mouse" && point(null)}
+      onFocus={(f) => f.currentTarget.matches(":focus-visible") && point(id)}
+      onBlur={() => point(null)}
       className="group block rounded-[18px] border border-white/[0.07] bg-white/[0.025] p-2 transition-colors hover:border-white/20 hover:bg-white/[0.045]"
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-[#f6f5f1] ring-1 ring-white/5">
-        <iframe
-          src={`${e.demo}?variant=${e.examples[0]?.id ?? "default"}`}
-          title={`${e.title} preview`}
-          loading="lazy"
-          tabIndex={-1}
-          aria-hidden
-          className="pointer-events-none absolute top-0 left-0 h-[200%] w-[200%] origin-top-left scale-[0.5] border-0 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[0.52]"
-        />
-        <span className="absolute inset-0" />
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-neutral-900 ring-1 ring-white/5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/previews/${e.slug}.webp`} alt="" width={720} height={450} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+        {live ? <LivePreview src={e.demo} title={e.title} zoom={0.5} className="absolute! inset-0"><></></LivePreview> : null}
       </div>
       <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1.5">
         <span className="truncate text-sm font-semibold tracking-[-0.01em] text-white">{e.title}</span>
         <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-neutral-500">
-          No. {number(e)}
-          {isNew(e) ? <span className="font-sans text-[11px] font-semibold text-sky-400">New</span> : null}
+          No. {String(e.no).padStart(3, "0")}
+          {e.isNew ? <span className="font-sans text-[11px] font-semibold text-sky-400">New</span> : null}
           <span aria-hidden className="text-neutral-600 transition-transform group-hover:translate-x-0.5 group-hover:text-white">
             →
           </span>
@@ -43,9 +47,53 @@ function Card({ e }: { e: Entry }) {
       </div>
     </Link>
   );
+});
+
+/** One card plays at a time: the one pointed at or, on a touch screen, the one nearest the middle. */
+function useLive() {
+  const [live, setLive] = useState<string | null>(null);
+  const want = useRef<string | null>(null);
+  const wait = useRef(0);
+  const shield = useRef<HTMLDivElement>(null);
+  const settle = useCallback(() => {
+    clearTimeout(wait.current);
+    wait.current = window.setTimeout(() => setLive(want.current), REST);
+  }, []);
+  const point = useCallback((id: string | null) => {
+    want.current = id;
+    setLive((l) => (l === id ? l : null));
+    settle();
+  }, [settle]);
+
+  useEffect(() => {
+    const touch = matchMedia("(hover: none)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const middle = () => {
+      let best: string | null = null, near = innerHeight * 0.35;
+      for (const c of document.querySelectorAll<HTMLElement>("[data-card]")) {
+        const r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight / 2);
+        if (d < near) { near = d; best = c.dataset.card!; }
+      }
+      want.current = best;
+      setLive(best);
+    };
+    // While the page moves, a clear sheet keeps the cards going past under the pointer from lighting up one after another.
+    let rest = 0;
+    const scroll = () => {
+      if (!rest && shield.current) shield.current.style.pointerEvents = "auto";
+      clearTimeout(rest);
+      rest = window.setTimeout(() => { rest = 0; if (shield.current) shield.current.style.pointerEvents = "none"; }, 90);
+      clearTimeout(wait.current);
+      wait.current = window.setTimeout(touch ? middle : () => setLive(want.current), REST * (touch ? 2 : 1));
+    };
+    addEventListener("scroll", scroll, { passive: true });
+    if (touch) wait.current = window.setTimeout(middle, 600);
+    return () => { removeEventListener("scroll", scroll); clearTimeout(wait.current); clearTimeout(rest); };
+  }, []);
+  return [live, point, shield] as const;
 }
 
-function Section({ title, blurb, items }: { title: string; blurb: string; items: Entry[] }) {
+type Playing = { live: string | null; point: (id: string | null) => void };
+function Section({ title, blurb, items, live, point }: { title: string; blurb: string; items: Item[] } & Playing) {
   if (!items.length) return null;
   return (
     <section data-chapter={title} className="mt-20 first:mt-0">
@@ -55,33 +103,35 @@ function Section({ title, blurb, items }: { title: string; blurb: string; items:
       </h2>
       <p className="mt-2 text-sm text-neutral-500">{blurb}</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((e) => (
-          <Card key={e.slug} e={e} />
-        ))}
+        {items.map((e) => {
+          const id = `${title}/${e.slug}`;
+          return <Card key={e.slug} e={e} id={id} live={live === id} point={point} />;
+        })}
       </div>
     </section>
   );
 }
 
-export function Gallery() {
+export function Gallery({ items: all, categories, total }: { /** Oldest first. */ items: Item[]; categories: Category[]; total: string }) {
+  const [live, point, shield] = useLive();
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("Newest");
   const [cat, setCat] = useState<string | null>(null);
   const filtering = q.trim() !== "" || cat !== null || sort !== "Newest";
 
   const ordered = useMemo(() => {
-    const list = [...CATALOG];
+    const list = [...all];
     if (sort === "Newest") list.reverse();
     if (sort === "A–Z") list.sort((a, b) => a.title.localeCompare(b.title));
     return list;
-  }, [sort]);
+  }, [sort, all]);
 
   const results = useMemo(() => {
     const s = q.trim().toLowerCase();
     return ordered.filter(
       (e) =>
         (!cat || e.category === cat) &&
-        (!s || [e.title, e.summary, e.category, ...e.tags].some((t) => t.toLowerCase().includes(s))),
+        (!s || e.words.includes(s)),
     );
   }, [ordered, q, cat]);
 
@@ -93,7 +143,7 @@ export function Gallery() {
         <p className="font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">Library</p>
         <h1 className="mt-4 text-[clamp(2.6rem,6vw,4.4rem)] leading-[0.92] font-black tracking-[-0.055em] text-white">
           Components
-          <sup className="ml-2 align-top font-mono text-sm font-normal tracking-normal text-neutral-500">[{HOW_MANY}]</sup>
+          <sup className="ml-2 align-top font-mono text-sm font-normal tracking-normal text-neutral-500">[{total}]</sup>
         </h1>
         <p className="mt-5 max-w-[52ch] text-neutral-400">
           Every component, live. All free and open source: open one for its docs, examples and the command to install it.
@@ -105,18 +155,22 @@ export function Gallery() {
           title={results.length ? "Results" : "Nothing found"}
           blurb={results.length ? `${cat ?? "All components"}${q.trim() ? `, matching "${q.trim()}"` : ""} · ${sort}` : "Try another word, or clear the filters."}
           items={results}
+          live={live}
+          point={point}
         />
       ) : (
         <>
-          <Section title="New releases" blurb="The latest additions." items={[...CATALOG].slice(-NEW).reverse()} />
-          {CATEGORIES.map((c) => (
-            <Section key={c.name} title={c.name} blurb={c.blurb} items={CATALOG.filter((e) => e.category === c.name)} />
+          <Section title="New releases" blurb="The latest additions." items={all.filter((e) => e.isNew).reverse()} live={live} point={point} />
+          {categories.map((c) => (
+            <Section key={c.name} title={c.name} blurb={c.blurb} items={all.filter((e) => e.category === c.name)} live={live} point={point} />
           ))}
         </>
       )}
       {filtering && !results.length ? (
         <div className="mt-6 rounded-[18px] border border-dashed border-white/10 px-6 py-16 text-center text-sm text-neutral-500">No components match.</div>
       ) : null}
+
+      <div ref={shield} aria-hidden className="pointer-events-none fixed inset-0 z-20" />
 
       {/* Floating search, sort and filter bar. */}
       <div className="fixed inset-x-0 bottom-5 z-40 flex justify-center px-4">
@@ -146,7 +200,7 @@ export function Gallery() {
             {sort}
           </button>
           <div className="flex h-9 shrink-0 items-center gap-0.5 rounded-xl bg-white/[0.06] p-1" role="group" aria-label="Filter by category">
-            {[null, ...CATEGORIES.map((c) => c.name)].map((c) => (
+            {[null, ...categories.map((c) => c.name)].map((c) => (
               <button
                 key={c ?? "all"}
                 type="button"

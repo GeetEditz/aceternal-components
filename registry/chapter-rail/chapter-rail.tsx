@@ -91,9 +91,8 @@ export function ChapterRail({
 }: ChapterRailProps) {
   const [titles, setTitles] = useState<string[]>([]);
   const stackRef = useRef<HTMLDivElement>(null);
-  const markerRef = useRef<HTMLDivElement>(null);
-  const markerLabelRef = useRef<HTMLSpanElement>(null);
-  const ticksRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const monoRef = useRef<HTMLSpanElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
   const hoverRef = useRef(-1);
   const kickRef = useRef<() => void>(() => {});
@@ -128,11 +127,27 @@ export function ChapterRail({
       });
       return { el, letters, widths };
     });
+    // Letters and ruler are drawn on one canvas: moving them as elements would cost the page a repaint on every frame.
+    const canvas = canvasRef.current!;
+    const ctx = canvas.getContext("2d")!;
+    const words = getComputedStyle(probe);
+    const face = { font: `${words.fontWeight} 100px ${words.fontFamily}`, color: words.color };
+    const mono = getComputedStyle(monoRef.current!).fontFamily;
+    const wide = Math.max(...chapters.map((c) => c.widths.reduce((a, b) => a + b, 0)), 0) + right + 80;
+    let room = 0; // the canvas covers only the right side of the screen
+    let scale = 0;
+    let lift = 0; // from the middle of a line to its baseline, for 1px type
+    const fit = () => {
+      room = Math.min(innerWidth, Math.ceil(wide));
+      scale = devicePixelRatio || 1;
+      canvas.width = Math.round(room * scale);
+      canvas.height = Math.round(innerHeight * scale);
+      canvas.style.width = `${room}px`;
+      ctx.font = face.font;
+      const m = ctx.measureText("H");
+      lift = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 200;
+    };
     probe.remove();
-
-    const spans = [...stack.querySelectorAll<HTMLSpanElement>("[data-ci]")];
-    const byChapter = chapters.map((_, i) => spans.filter((s) => s.dataset.ci === String(i)));
-    const ticks = [...(ticksRef.current?.children ?? [])] as HTMLElement[];
     const links = [...(linksRef.current?.children ?? [])] as HTMLElement[];
     const nudge: number[] = chapters.map(() => 0); // hover slide, eased
     const shown: number[] = chapters.map((_, i) => (i === 0 ? 1 : 0));
@@ -186,6 +201,11 @@ export function ChapterRail({
       // How far each chapter has landed in the top stack (the last 30% of its journey).
       const land = chapters.map((_, i) => smooth(clamp(((shown[i] ?? 0) - 0.7) / 0.3)));
       let y = top;
+      ctx.setTransform(scale, 0, 0, scale, (room - vw) * scale, 0);
+      ctx.clearRect(vw - room, 0, room, vh);
+      ctx.fillStyle = face.color;
+      ctx.textAlign = "left";
+      ctx.textRendering = "geometricPrecision"; // letters may stand between two pixels
 
       chapters.forEach((c, i) => {
         const ti = shown[i] ?? 0;
@@ -219,7 +239,8 @@ export function ChapterRail({
         let xB = edge - totalB - hover * 8;
         let cumV = 0;
 
-        byChapter[i]?.forEach((span, k) => {
+        ctx.font = face.font;
+        c.letters.forEach((letter, k) => {
           const w = c.widths[k] ?? 0;
           const tx = xT + (w * sT) / 2;
           xT += w * sT;
@@ -258,8 +279,12 @@ export function ChapterRail({
           const dim = 0.5;
           const rest = Math.max(lerp(0.45, 1, current), hover);
           const op = curl > 0 ? lerp(dim, rest, curl) : rise > 0 ? dim : Math.max(dim, hover);
-          span.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) rotate(${rot}deg) scale(${sc})`;
-          span.style.opacity = String(op);
+          const cos = Math.cos((rot * Math.PI) / 180) * sc;
+          const sin = Math.sin((rot * Math.PI) / 180) * sc;
+          const unit = BIG / 100; // the type is set at 100px
+          ctx.globalAlpha = clamp(op);
+          ctx.setTransform(scale * cos * unit, scale * sin * unit, -scale * sin * unit, scale * cos * unit, scale * (px - vw + room), scale * py);
+          ctx.fillText(letter, -w / 2 / unit, lift * 100);
         });
 
         // The clickable box: on the waiting list while waiting, on the stack once landed.
@@ -281,29 +306,55 @@ export function ChapterRail({
       });
 
       // Ruler: the marker follows the page; nearby ticks stretch toward it.
-      const p = shownProgress;
-      if (markerRef.current) markerRef.current.style.transform = `translateY(${p * (vh - 48) + 24}px)`;
-      if (markerLabelRef.current) markerLabelRef.current.textContent = `${String(Math.round(p * 100)).padStart(3, "0")}%`;
-      ticks.forEach((tick, i) => {
-        tick.style.setProperty("--k", String(clamp(1 - Math.abs(i / 100 - p) * 100 / 6)));
-      });
+      ctx.setTransform(scale, 0, 0, scale, (room - vw) * scale, 0);
+      if (ruler) {
+        const p = shownProgress;
+        const span = vh - 48;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        for (let i = 0; i <= 100; i++) {
+          const k = clamp(1 - Math.abs(i / 100 - p) * 100 / 6);
+          const at = 24 + (i / 100) * (span - 1);
+          const long = (i % 10 === 0 ? 18 : i % 5 === 0 ? 11 : 6) * (1 + k * 0.9);
+          ctx.globalAlpha = (i % 5 === 0 ? 0.55 : 0.25) + k * 0.45;
+          ctx.fillRect(vw - long, Math.round(at * scale) / scale, long, 1);
+          if (i % 10 === 0) {
+            ctx.globalAlpha = 0.5;
+            ctx.font = `400 9px ${mono}`;
+            ctx.fillText(String(i), vw - 24, at + 0.5);
+          }
+        }
+        const at = p * span + 24;
+        ctx.globalAlpha = 1;
+        ctx.fillRect(vw - 34, at - 1, 34, 2);
+        ctx.font = `500 10px ${mono}`;
+        ctx.fillText(`${String(Math.round(p * 100)).padStart(3, "0")}%`, vw - 38, at);
+        ctx.textBaseline = "alphabetic";
+      }
+      ctx.globalAlpha = 1;
     };
 
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(frame);
     };
+    const resize = () => {
+      fit();
+      draw();
+      kick();
+    };
     kickRef.current = kick;
+    fit();
     draw();
     kick();
     addEventListener("scroll", kick, { passive: true });
-    addEventListener("resize", kick);
-    document.fonts?.ready.then(kick);
+    addEventListener("resize", resize);
+    document.fonts?.ready.then(resize);
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener("scroll", kick);
-      removeEventListener("resize", kick);
+      removeEventListener("resize", resize);
     };
-  }, [titles, selector, sizeLarge, sizeSmall, sizeColumn, top, bottom, right, ease, uppercase]);
+  }, [titles, selector, sizeLarge, sizeSmall, sizeColumn, top, bottom, right, ease, uppercase, color, blend, fontFamily, fontWeight, monoFamily, ruler]);
 
   const goTo = (i: number) => {
     const el = document.querySelectorAll<HTMLElement>(selector)[i];
@@ -349,7 +400,7 @@ export function ChapterRail({
         .cr-root { display: none; }
         @media (min-width: ${minWidth}px) { .cr-root { display: block; } }
         .cr-letter { position: absolute; top: 0; left: 0; line-height: 1; white-space: pre; letter-spacing: -0.02em;
-          font-family: ${fontFamily}; font-weight: ${fontWeight}; color: ${color}; will-change: transform, opacity; }
+          font-family: ${fontFamily}; font-weight: ${fontWeight}; color: ${color}; }
         .cr-link { position: absolute; top: 0; left: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
         .cr-link:focus-visible { outline: 2px solid ${color}; outline-offset: 2px; }
       `}</style>
@@ -362,14 +413,9 @@ export function ChapterRail({
       ) : null}
 
       <div aria-hidden className="cr-root" style={{ ...layer, mixBlendMode: blend }}>
-        <div ref={stackRef} style={{ position: "absolute", inset: 0 }}>
-          {titles.map((title, ci) =>
-            [...(uppercase ? title.toUpperCase() : title)].map((ch, k) => (
-              <span key={`${ci}-${k}`} data-ci={ci} className="cr-letter" style={{ fontSize: sizeLarge, opacity: 0 }}>
-                {ch === " " ? NBSP : ch}
-              </span>
-            )),
-          )}
+        <canvas ref={canvasRef} style={{ position: "absolute", top: 0, right: 0, height: "100%" }} />
+        <div ref={stackRef} style={{ position: "absolute", inset: 0, visibility: "hidden" }}>
+          <span ref={monoRef} style={{ fontFamily: monoFamily }} />
         </div>
       </div>
 
@@ -394,7 +440,7 @@ export function ChapterRail({
       </nav>
 
       {ruler ? (
-        <div aria-hidden className="cr-root" style={{ ...layer, mixBlendMode: blend }}>
+        <div aria-hidden className="cr-root" style={layer}>
           <div
             style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: rulerWidth, pointerEvents: "auto", cursor: "crosshair" }}
             onPointerDown={(e) => {
@@ -404,54 +450,7 @@ export function ChapterRail({
             onPointerMove={(e) => {
               if (e.buttons) scrub(e);
             }}
-          >
-            <div
-              ref={ticksRef}
-              style={{ position: "absolute", left: 0, right: 0, top: 24, bottom: 24, display: "flex", flexDirection: "column", justifyContent: "space-between" }}
-            >
-              {Array.from({ length: 101 }, (_, i) => (
-                <div key={i} style={{ position: "relative", height: 1 }}>
-                  <span
-                    style={{
-                      position: "absolute",
-                      right: 0,
-                      height: 1,
-                      background: color,
-                      transformOrigin: "right center",
-                      width: i % 10 === 0 ? 18 : i % 5 === 0 ? 11 : 6,
-                      opacity: `calc(${i % 5 === 0 ? 0.55 : 0.25} + var(--k, 0) * 0.45)`,
-                      transform: "scaleX(calc(1 + var(--k, 0) * 0.9))",
-                    }}
-                  />
-                  {i % 10 === 0 ? (
-                    <span
-                      style={{
-                        position: "absolute",
-                        right: 24,
-                        transform: "translateY(-50%)",
-                        fontFamily: monoFamily,
-                        fontSize: 9,
-                        letterSpacing: "0.08em",
-                        color,
-                        opacity: 0.5,
-                      }}
-                    >
-                      {i}
-                    </span>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-            <div ref={markerRef} style={{ position: "absolute", left: 0, right: 0, top: 0, willChange: "transform" }}>
-              <span style={{ position: "absolute", right: 0, height: 2, width: 34, transform: "translateY(-50%)", background: color }} />
-              <span
-                ref={markerLabelRef}
-                style={{ position: "absolute", right: 38, transform: "translateY(-50%)", fontFamily: monoFamily, fontSize: 10, fontWeight: 500, color }}
-              >
-                000%
-              </span>
-            </div>
-          </div>
+          />
         </div>
       ) : null}
     </>

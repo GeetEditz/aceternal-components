@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /*
   A demo, running, behind glass. When src changes the old one stays until the new one is ready, so it never
   flashes. Demos that live on scrolling are scrolled for you, slowly down and back up.
 */
-export function LivePreview({ src, title, zoom = 0.5, className = "", onShow }: { src: string; title: string; zoom?: number; className?: string; /** Called with the page of the demo that is now in front. */ onShow?: (w: Window) => (() => void) | void }) {
+export function LivePreview({ src, title, zoom = 0.5, className = "", onShow, children }: { src: string; title: string; zoom?: number; className?: string; /** Called with the page of the demo that is now in front. */ onShow?: (w: Window) => (() => void) | void; /** Shown until the demo is running, instead of its name. */ children?: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [layers, setLayers] = useState<{ src: string; title: string; ready: boolean }[]>([]);
@@ -68,7 +68,7 @@ export function LivePreview({ src, title, zoom = 0.5, className = "", onShow }: 
   const size = `calc(${100 / zoom}% + 2px)`; // a little over the edge, so that no line shows there
   return (
     <div ref={box} aria-hidden className={`relative overflow-hidden ${className}`}>
-      {!ready ? <span className="absolute inset-0 grid place-items-center text-2xl font-extrabold tracking-[-0.035em] opacity-40">{title}</span> : null}
+      {children ?? (!ready ? <span className="absolute inset-0 grid place-items-center text-2xl font-extrabold tracking-[-0.035em] opacity-40">{title}</span> : null)}
       {layers.map((l) => (
         <iframe
           key={l.src}

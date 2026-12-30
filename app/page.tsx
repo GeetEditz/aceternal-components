@@ -12,6 +12,8 @@ const NEWEST = [...CATALOG].reverse().slice(0, 5).map((c) => ({
   demo: `${c.demo}?variant=${c.examples[0]?.id ?? "default"}`,
 }));
 
+const STAGE = [...CATALOG].reverse().map(({ slug, title, summary, demo, tags, examples }) => ({ slug, title, summary, demo, tags, examples: examples.map(({ id, title }) => ({ id, title })) }));
+
 export default function Home() {
   return (
     <>
@@ -21,7 +23,7 @@ export default function Home() {
         <LiveHero total={HOW_MANY} />
 
         {/* ---------- how to get one ---------- */}
-        <InstallStage />
+        <InstallStage items={STAGE} />
 
         {/* ---------- the newest, playing ---------- */}
         <section aria-label="The newest" className="mx-auto w-full max-w-[1600px] px-5 py-[clamp(88px,9vw,150px)] sm:px-8">

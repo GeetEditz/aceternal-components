@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentType, type CSSP
 
 import { BrowseButton } from "@/components/browse-button";
 import { GitHubIcon } from "@/components/icons";
-import { REPO } from "@/lib/catalog";
+import { REPO } from "@/lib/site";
 import { DemoTile } from "@/lib/demo-tile";
 
 /** How a tile plays by itself: keys sent to a part of it, buttons pressed in turn, or a pointer swept across. */
@@ -17,6 +17,7 @@ const TILES: Tile[] = [
   { slug: "thermostat", title: "Thermostat", Demo: dynamic(() => import("@/app/demos/thermostat/demo").then((m) => m.ThermostatDemo), { ssr: false }), rows: 15, bg: "#e4e4e9", at: {}, play: { on: "[role=slider]", keys: ["ArrowUp", "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowUp"] } },
   { slug: "lens", title: "Lens", Demo: dynamic(() => import("@/app/demos/lens/demo").then((m) => m.LensDemo), { ssr: false }), rows: 20, bg: "#ffb21a", at: {}, play: { click: [".lns-r button:nth-child(3)", ".lns-r button:nth-child(4)", ".lns-s", ".lns-r button:nth-child(2)"], every: 1900 } },
   { slug: "prints", title: "Prints", Demo: dynamic(() => import("@/app/demos/prints/demo").then((m) => m.PrintsDemo), { ssr: false }), rows: 15, bg: "#000000", at: { pad: "0" }, play: { on: ".pri", keys: ["ArrowRight"], every: 1900 } },
+  { slug: "codemap", title: "CodeMap", Demo: dynamic(() => import("@/app/demos/codemap/demo").then((m) => m.CodeMapDemo), { ssr: false }), rows: 15, bg: "#0c0c0e", at: { variant: "dark", pad: "0" }, play: { click: ["button[aria-pressed]:nth-of-type(1)", "button[aria-pressed]:nth-of-type(1)", "button[aria-pressed]:nth-of-type(2)", "button[aria-pressed]:nth-of-type(2)"], every: 3400 } },
   { slug: "photozoom", title: "PhotoZoom", Demo: dynamic(() => import("@/app/demos/photozoom/demo").then((m) => m.PhotoZoomDemo), { ssr: false }), rows: 15, bg: "#ffffff", at: { pad: "0" }, play: { click: [".phz-bar button:nth-child(1)", ".phz-bar button:nth-child(3)", ".phz-bar button:nth-child(4)", ".phz-bar button:nth-child(2)"], every: 2600 } },
   { slug: "nudge", title: "Nudge", Demo: dynamic(() => import("@/app/demos/nudge/demo").then((m) => m.NudgeDemo), { ssr: false }), rows: 7, bg: "#ebebeb", at: {}, play: { sweep: ".ndg", every: 2300 } },
   { slug: "moodslider", title: "MoodSlider", Demo: dynamic(() => import("@/app/demos/moodslider/demo").then((m) => m.MoodSliderDemo), { ssr: false }), rows: 13, bg: "#7a2bd0", at: {}, play: { on: "[role=slider]", keys: ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight"], every: 420 } },

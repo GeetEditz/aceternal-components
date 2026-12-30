@@ -1,5 +1,5 @@
 import { GitHubIcon } from "@/components/icons";
-import { MAIN_SITE, REPO } from "@/lib/catalog";
+import { MAIN_SITE, REPO } from "@/lib/site";
 
 export function SiteFooter() {
   return (

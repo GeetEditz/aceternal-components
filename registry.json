@@ -2970,6 +2970,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "codemap",
+      "type": "registry:component",
+      "title": "CodeMap",
+      "description": "A whole repository from above, with the agents at work in it. Every file is there, line by line, and what was just written is blue. Follow an agent and the map comes closer until you can read what it types.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/codemap/codemap.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
