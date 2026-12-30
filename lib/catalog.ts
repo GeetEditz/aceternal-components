@@ -14856,6 +14856,76 @@ export function Example() {
       { q: "How many files can it hold?", a: "It only draws what is in view, so a few hundred files are fine." },
     ],
   },
+  {
+    slug: "linenav",
+    title: "LineNav",
+    category: "Scroll & navigation",
+    summary: "Links along a ruler, with a line that springs out.",
+    description:
+      "A list of links along a ruler. The line of the page you are on, or point at, springs out, turns solid and pushes its name along. Quiet marks between the names keep the rhythm. The idea comes from Line Nav by ncdai.",
+    file: "registry/linenav/linenav.tsx",
+    importFrom: "@/components/linenav",
+    demo: "/demos/linenav/",
+    added: "2026-12-30",
+    tags: ["navigation","sidebar","links","hover","spring"],
+    usage: `import { LineNav } from "@/components/linenav";
+
+export function Example() {
+  return (
+    <LineNav
+      active="/noodles"
+      items={[
+        { title: "Soups", href: "/soups" },
+        { title: "Noodles", href: "/noodles" },
+        { title: "Pickles", href: "/pickles" },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "It uses the colour and font around it, so it follows light and dark by itself.",
+      "It is 240 px wide unless style says otherwise. Longer names end in three dots.",
+      "The original was made by ncdai and is under the MIT License. See chanhdai.com/components/line-nav.",
+      "The idea comes from Line Nav by ncdai. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "LineNavItem[]", default: "-", description: "The links, in order. Each has title, href." },
+      { name: "active", type: "string", default: "-", description: "The href of the current page. Leave it out and the last link pressed is current." },
+      { name: "defaultActive", type: "string", default: "-", description: "Which one is current at first, when active is left out." },
+      { name: "onPick", type: "(item: LineNavItem, event: MouseEvent<HTMLAnchorElement>) => void", default: "-", description: "Called when a link is pressed. Call event.preventDefault() to use your own router." },
+      { name: "ticks", type: "number", default: "2", description: "Small lines between two names." },
+      { name: "reveal", type: "boolean", default: "true", description: "In a list that scrolls, bring the current one into view." },
+      { name: "label", type: "string", default: "\"Pages\"", description: "Name of the list for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Light", description: "Point at a name, or press one.", code: `<LineNav items={chapters} defaultActive="#noodles" />` },
+      { id: "dark", title: "Dark", description: "It takes the text colour around it.", code: `<div style={{ color: "#fafafa" }}>
+  <LineNav items={chapters} defaultActive="#noodles" />
+</div>` },
+      { id: "long", title: "A long list", description: "It scrolls by itself, and opens at the current one.", code: `<div style={{ height: 300, overflowY: "auto" }}>
+  <LineNav items={herbs} defaultActive="#mint" />
+</div>` },
+      { id: "warm", title: "More marks", description: "Four small lines between two names, on orange.", code: `<LineNav items={trip} defaultActive="#walks" ticks={4} />` },
+    ],
+    howItWorks: [
+      { title: "A line that springs", body: "It goes from 24 to 40 px, a touch too far, and settles. The name moves by the same amount." },
+      { title: "Only transforms", body: "Nothing is measured and nothing around it shifts, so long lists stay smooth." },
+      { title: "Finds its place", body: "In a list that scrolls, the current link is brought to the middle. The page itself is never moved." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "It is a named nav with real links, and the current one is marked for screen readers.",
+      "Moving through it with the keyboard springs the lines out as well.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it work with Next.js links?", a: "Yes. In onPick call event.preventDefault() and then router.push(item.href). Pass the current path as active." },
+      { q: "Can it follow the scroll position?", a: "Yes. Give it the id of the section in view as active, such as #soups." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

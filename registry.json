@@ -2984,6 +2984,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "linenav",
+      "type": "registry:component",
+      "title": "LineNav",
+      "description": "A list of links along a ruler. The line of the page you are on, or point at, springs out, turns solid and pushes its name along. Quiet marks between the names keep the rhythm.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/linenav/linenav.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

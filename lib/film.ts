@@ -14,6 +14,9 @@ function put(el: HTMLInputElement | HTMLTextAreaElement, text: string) {
 }
 
 const REELS: Record<string, Reel> = {
+  linenav: async (doc, wait) => {
+    for (;;) for (const n of [4, 7, 8, 5, 1, 0, 2]) { await wait(900); doc.querySelectorAll<HTMLAnchorElement>(".lnn a")[n]?.click(); }
+  },
   codemap: async (doc, wait) => {
     // From above, then close to one agent, then the next.
     for (let n = 1; ; n++) for (const ms of [3200, 1500]) { doc.querySelectorAll<HTMLButtonElement>("button[aria-pressed]")[n % 3]?.click(); await wait(ms); }
@@ -106,7 +109,7 @@ const REELS: Record<string, Reel> = {
 };
 
 /** How large a demo is shown, so that small ones fill the frame too. */
-export const ZOOM: Record<string, number> = { codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
+export const ZOOM: Record<string, number> = { linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
 
 /** Starts the film of a demo, and gives back what stops it. */
 export function film(slug: string, doc: Document) {
