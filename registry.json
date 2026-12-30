@@ -3026,6 +3026,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "peek",
+      "type": "registry:component",
+      "title": "Peek",
+      "description": "An underlined word that shows where it goes. Point at it and its line drops off and opens into a small window with the real website in it, which you can scroll and use, or with a banner of your own. Press the word to go there.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/peek/peek.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

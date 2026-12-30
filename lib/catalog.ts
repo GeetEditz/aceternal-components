@@ -15063,6 +15063,73 @@ export function Example() {
       { q: "How large is it on a phone?", a: "Both pages fit next to each other, so each is just under half of the width. Keep the text on it short." },
     ],
   },
+  {
+    slug: "peek",
+    title: "Peek",
+    category: "Type & editorial",
+    summary: "Point at a link and the website opens in a small window.",
+    description:
+      "An underlined word that shows where it goes. Point at it and its line drops off and opens into a small window with the real website in it, which you can scroll and use, or with a banner of your own. Press the word to go there.",
+    file: "registry/peek/peek.tsx",
+    importFrom: "@/components/peek",
+    demo: "/demos/peek/",
+    added: "2026-12-31",
+    tags: ["link","preview","hover","website","iframe","text"],
+    usage: `import { Peek } from "@/components/peek";
+
+export function Example() {
+  return (
+    <p>
+      Our icons come from{" "}
+      <Peek href="https://persona.aceternal.in/" title="Persona">a site for faces</Peek>, and the code is{" "}
+      <Peek href="https://github.com/GeetEditz" title="GitHub" banner={<img src="/github.jpg" alt="" />}>on GitHub</Peek>.
+    </p>
+  );
+}`,
+    notes: [
+      "Some sites, GitHub for one, do not let themselves be shown inside another page, and the browser does not tell Peek about it. Give those a banner.",
+      "The website is a real page in a frame. It is only loaded when somebody points at the link.",
+      "Look at each site once in the window before you publish. Whether it can be shown is up to its owners.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "href", type: "string", default: "-", description: "Where it goes when it is pressed, and the site shown in the window." },
+      { name: "children", type: "ReactNode", default: "-", description: "The words in the text." },
+      { name: "title", type: "string", default: "-", description: "Name at the foot of the window. The address, if left out." },
+      { name: "banner", type: "ReactNode", default: "-", description: "Shown instead of the website: a picture or anything else. Use it for sites that refuse to be framed." },
+      { name: "color", type: "string", default: "\"#2563eb\"", description: "Colour of the line, and of the window while the website loads." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colours of the foot of the window: behind the name, and the name." },
+      { name: "ink", type: "string", default: "\"#17171a\"", description: "Colour of the name and the address." },
+      { name: "width", type: "number", default: "420", description: "Width of the window, in px. It gets smaller when there is less room." },
+      { name: "ratio", type: "number", default: "0.62", description: "Height of the picture, as a share of its width." },
+      { name: "screen", type: "number", default: "1280", description: "How wide the website thinks its own window is." },
+      { name: "delay", type: "number", default: "90", description: "How long the pointer has to rest on the words, in ms." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "Called when the window opens or closes." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Real websites", description: "The first three are live. The last one is a banner.", code: `<Peek href="https://persona.aceternal.in/" title="Persona" color="#7c3aed">faces for apps</Peek>` },
+      { id: "dark", title: "Dark", description: "A dark foot under the picture.", code: `<Peek href="https://persona.aceternal.in/" title="Persona" color="#a78bfa" paper="#222226" ink="#f4f4f5">faces for apps</Peek>` },
+      { id: "article", title: "In an article", description: "Small text, and a smaller window.", code: `<Peek href="https://persona.aceternal.in/" title="Persona" color="#17171a" width={360}>move on</Peek>` },
+      { id: "banner", title: "With banners", description: "Your own picture instead of the site.", code: `<Peek href="https://example.com/lido" title="Harbour lido" banner={<Banner />} color="#1f5fe0">a swim before eight</Peek>` },
+    ],
+    howItWorks: [
+      { title: "The line becomes the window", body: "The underline leaves the word and grows from its own width to the whole window, on a spring that does not bounce." },
+      { title: "Above the words", body: "It opens above, a little smaller if there is not quite enough room, and below only near the top of the screen." },
+      { title: "Room to walk over", body: "It waits a moment before it opens and before it closes, so passing over does nothing, and the pointer can cross into it." },
+    ],
+    internals:
+      "Movement is CSS transitions and transforms.",
+    accessibility: [
+      "It stays an ordinary link. It also opens when the link is reached with the keyboard, and Escape closes it.",
+      "Screen readers hear the link alone, and not the window.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "What happens on a phone?", a: "The first tap opens the window, the second one goes to the site. A tap beside it closes it." },
+      { q: "Can I use the site inside the window?", a: "Yes. It scrolls and its buttons work." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

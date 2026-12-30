@@ -14,6 +14,15 @@ function put(el: HTMLInputElement | HTMLTextAreaElement, text: string) {
 }
 
 const REELS: Record<string, Reel> = {
+  peek: async (doc, wait) => {
+    const at = (el: Element, type: string) => { const r = el.getClientRects()[0]!; el.dispatchEvent(new doc.defaultView!.PointerEvent(type, { bubbles: true, pointerType: "mouse", clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); };
+    for (;;) for (const n of [1, 3, 0]) {
+      await wait(700);
+      const el = doc.querySelectorAll(".pek")[n];
+      if (!el) continue;
+      at(el, "pointerover"); await wait(n === 3 ? 1900 : 3400); at(el, "pointerout"); await wait(500);
+    }
+  },
   bifold: async (doc, wait) => {
     for (;;) { await wait(900); doc.querySelector<HTMLButtonElement>(".bif-k")?.click(); await wait(1900); }
   },
@@ -112,7 +121,7 @@ const REELS: Record<string, Reel> = {
 };
 
 /** How large a demo is shown, so that small ones fill the frame too. */
-export const ZOOM: Record<string, number> = { bifold: 0.86, textswap: 0.8, linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
+export const ZOOM: Record<string, number> = { peek: 0.8, bifold: 0.86, textswap: 0.8, linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
 
 /** Starts the film of a demo, and gives back what stops it. */
 export function film(slug: string, doc: Document) {
