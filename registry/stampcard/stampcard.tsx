@@ -110,7 +110,7 @@ export function StampCard({ total = 10, count, defaultCount = 0, onCountChange, 
     timers.current.push(window.setTimeout(() => {
       const q = s.current;
       q.vx -= ((spot.top + spot.height / 2 - c.top) / c.height - 0.5) * 190; q.vy += ((spot.left + spot.width / 2 - c.left) / c.width - 0.5) * 190; q.vz -= 330;
-      navigator.vibrate?.(14);
+      if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(14);
       run();
     }, 130));
     if (n + 1 >= total) timers.current.push(window.setTimeout(() => { setOver(true); turn(180); onFull?.(); }, 900));

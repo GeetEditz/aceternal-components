@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { PHOTOS } from "@/lib/demo-prints";
+import { DemoMain } from "@/lib/demo-tile";
 import { useVariant } from "@/lib/use-variant";
 import { Prints, type PrintsProps } from "@/registry/prints/prints";
 
@@ -22,8 +23,8 @@ export function PrintsDemo() {
   if (!v) return null;
   return (
     // Inside a page the wheel belongs to that page, until the pointer is moved over the stack.
-    <main style={{ height: "100vh", fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }} onPointerMove={(e) => { if (!live && Math.abs(e.movementX) + Math.abs(e.movementY) > 0) setLive(true); }} onPointerLeave={() => setLive(self === top)}>
+    <DemoMain style={{ height: "var(--tile, 100vh)", fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}><div style={{ height: "100%" }} onPointerMove={(e) => { if (!live && Math.abs(e.movementX) + Math.abs(e.movementY) > 0) setLive(true); }} onPointerLeave={() => setLive(self === top)}>
       <Prints key={v} items={PHOTOS} defaultIndex={2} wheel={live} {...LOOK[v]} />
-    </main>
+    </div></DemoMain>
   );
 }

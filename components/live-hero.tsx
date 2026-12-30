@@ -9,23 +9,29 @@ import { GitHubIcon } from "@/components/icons";
 import { REPO } from "@/lib/catalog";
 import { DemoTile } from "@/lib/demo-tile";
 
-/** How a tile plays by itself: keys sent to a part of it, or buttons pressed in turn. */
-type Play = { on: string; keys: string[]; every?: number } | { click: string[]; every?: number };
+/** How a tile plays by itself: keys sent to a part of it, buttons pressed in turn, or a pointer swept across. */
+type Play = { on: string; keys: string[]; every?: number } | { click: string[]; every?: number } | { sweep: string; every?: number };
 type Tile = { slug: string; title: string; Demo: ComponentType; rows: number; bg: string; at: { variant?: string; pad?: string }; play?: Play };
 
 const TILES: Tile[] = [
   { slug: "thermostat", title: "Thermostat", Demo: dynamic(() => import("@/app/demos/thermostat/demo").then((m) => m.ThermostatDemo), { ssr: false }), rows: 15, bg: "#e4e4e9", at: {}, play: { on: "[role=slider]", keys: ["ArrowUp", "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowUp"] } },
+  { slug: "lens", title: "Lens", Demo: dynamic(() => import("@/app/demos/lens/demo").then((m) => m.LensDemo), { ssr: false }), rows: 20, bg: "#ffb21a", at: {}, play: { click: [".lns-r button:nth-child(3)", ".lns-r button:nth-child(4)", ".lns-s", ".lns-r button:nth-child(2)"], every: 1900 } },
+  { slug: "prints", title: "Prints", Demo: dynamic(() => import("@/app/demos/prints/demo").then((m) => m.PrintsDemo), { ssr: false }), rows: 15, bg: "#000000", at: { pad: "0" }, play: { on: ".pri", keys: ["ArrowRight"], every: 1900 } },
   { slug: "photozoom", title: "PhotoZoom", Demo: dynamic(() => import("@/app/demos/photozoom/demo").then((m) => m.PhotoZoomDemo), { ssr: false }), rows: 15, bg: "#ffffff", at: { pad: "0" }, play: { click: [".phz-bar button:nth-child(1)", ".phz-bar button:nth-child(3)", ".phz-bar button:nth-child(4)", ".phz-bar button:nth-child(2)"], every: 2600 } },
+  { slug: "nudge", title: "Nudge", Demo: dynamic(() => import("@/app/demos/nudge/demo").then((m) => m.NudgeDemo), { ssr: false }), rows: 7, bg: "#ebebeb", at: {}, play: { sweep: ".ndg", every: 2300 } },
   { slug: "moodslider", title: "MoodSlider", Demo: dynamic(() => import("@/app/demos/moodslider/demo").then((m) => m.MoodSliderDemo), { ssr: false }), rows: 13, bg: "#7a2bd0", at: {}, play: { on: "[role=slider]", keys: ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight"], every: 420 } },
   { slug: "overpass", title: "Overpass", Demo: dynamic(() => import("@/app/demos/overpass/demo").then((m) => m.OverpassDemo), { ssr: false }), rows: 8, bg: "#f6ebdf", at: {} },
   { slug: "shelf", title: "Shelf", Demo: dynamic(() => import("@/app/demos/shelf/demo").then((m) => m.ShelfDemo), { ssr: false }), rows: 18, bg: "#ffffff", at: {}, play: { click: [".shf-hit"], every: 2200 } },
+  { slug: "amount", title: "Amount", Demo: dynamic(() => import("@/app/demos/amount/demo").then((m) => m.AmountDemo), { ssr: false }), rows: 22, bg: "#d6f5e3", at: {}, play: { on: ".amt", keys: ["Backspace", "Backspace", "Backspace", "Backspace", "1", "2", "5", "0", "", "", "Backspace", "Backspace", "Backspace", "Backspace", "8", "6", ".", "4", "", ""], every: 340 } },
   { slug: "coverflow", title: "CoverFlow", Demo: dynamic(() => import("@/app/demos/coverflow/demo").then((m) => m.CoverFlowDemo), { ssr: false }), rows: 14, bg: "#ffffff", at: {}, play: { on: "[role=slider]", keys: ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowLeft", "ArrowLeft", "ArrowLeft"], every: 1300 } },
   { slug: "wallet", title: "Wallet", Demo: dynamic(() => import("@/app/demos/wallet/demo").then((m) => m.WalletDemo), { ssr: false }), rows: 15, bg: "#f4f4f5", at: {}, play: { click: ["[role=radio][aria-checked=true]", "[role=radio]:nth-of-type(2)", "[role=radio][aria-checked=true]", "[role=radio]:nth-of-type(3)", "[role=radio][aria-checked=true]", "[role=radio]:nth-of-type(1)"], every: 1500 } },
   { slug: "equalizer", title: "Equalizer", Demo: dynamic(() => import("@/app/demos/equalizer/demo").then((m) => m.EqualizerDemo), { ssr: false }), rows: 16, bg: "#ffffff", at: {}, play: { click: ["button:nth-of-type(2)", "button:nth-of-type(3)"], every: 1700 } },
+  { slug: "stampcard", title: "StampCard", Demo: dynamic(() => import("@/app/demos/stampcard/demo").then((m) => m.StampCardDemo), { ssr: false }), rows: 10, bg: "#2f7a4f", at: {}, play: { click: [".stc-1:not([inert]) .stc-o:not([disabled])", ".stc-1:not([inert]) .stc-o:not([disabled])", ".stc-2:not([inert]) .stc-b"], every: 1000 } },
   { slug: "trivision", title: "Trivision", Demo: dynamic(() => import("@/app/demos/trivision/demo").then((m) => m.TrivisionDemo), { ssr: false }), rows: 11, bg: "#000000", at: {} },
   { slug: "beatgrid", title: "BeatGrid", Demo: dynamic(() => import("@/app/demos/beatgrid/demo").then((m) => m.BeatGridDemo), { ssr: false }), rows: 20, bg: "#121214", at: { variant: "dark" } },
   { slug: "wheel", title: "Wheel", Demo: dynamic(() => import("@/app/demos/wheel/demo").then((m) => m.WheelDemo), { ssr: false }), rows: 11, bg: "#121214", at: { variant: "dark" }, play: { on: "[role=spinbutton]", keys: ["ArrowDown", "ArrowDown", "ArrowDown", "ArrowUp", "ArrowUp", "ArrowUp"], every: 900 } },
   { slug: "poll", title: "Poll", Demo: dynamic(() => import("@/app/demos/poll/demo").then((m) => m.PollDemo), { ssr: false }), rows: 19, bg: "#f4f4f5", at: {}, play: { click: ["li:nth-child(2) .pll-opt", "li:nth-child(1) .pll-opt", "li:nth-child(3) .pll-opt"], every: 2400 } },
+  { slug: "sleepstages", title: "SleepStages", Demo: dynamic(() => import("@/app/demos/sleepstages/demo").then((m) => m.SleepStagesDemo), { ssr: false }), rows: 22, bg: "#e6e0ff", at: {}, play: { click: [".slp-w button:nth-child(2)", ".slp-w button:nth-child(1)"], every: 3000 } },
   { slug: "honeycomb", title: "Honeycomb", Demo: dynamic(() => import("@/app/demos/honeycomb/demo").then((m) => m.HoneycombDemo), { ssr: false }), rows: 18, bg: "#121214", at: { variant: "dark" } },
   { slug: "stories", title: "Stories", Demo: dynamic(() => import("@/app/demos/stories/demo").then((m) => m.StoriesDemo), { ssr: false }), rows: 19, bg: "#ffffff", at: { pad: "22px 56px" } },
   { slug: "bedtime", title: "Bedtime", Demo: dynamic(() => import("@/app/demos/bedtime/demo").then((m) => m.BedtimeDemo), { ssr: false }), rows: 19, bg: "#121214", at: { variant: "dark" }, play: { on: "[role=slider]", keys: ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft"], every: 380 } },
@@ -54,11 +60,33 @@ function TileBox({ tile, playing, lag, clip }: { tile: Tile; playing: boolean; l
     return () => { load.disconnect(); run.disconnect(); el.removeEventListener("wheel", pass, { capture: true }); };
   }, [clip]);
 
+  // A finger does not leave the way a mouse does: a tap somewhere else gives it back.
+  useEffect(() => {
+    if (!yours) return;
+    const away = (e: PointerEvent) => { if (e.isTrusted && !box.current?.contains(e.target as Node)) setYours(false); };
+    document.addEventListener("pointerdown", away, true);
+    return () => document.removeEventListener("pointerdown", away, true);
+  }, [yours]);
+
   // It plays while nobody is using it, and is yours the moment you point at it.
   useEffect(() => {
     if (!play || !playing || !seen || yours) return;
-    const list = "keys" in play ? play.keys : play.click;
     let i = 0;
+    if ("sweep" in play) {
+      let raf = 0;
+      const t0 = performance.now() + lag * 260;
+      const sweep = (now: number) => {
+        raf = requestAnimationFrame(sweep);
+        const every = play.every ?? 2000, gone = now - t0, k = (gone % every) / 700; // each stroke takes 0.7 s
+        const el = box.current?.querySelector(play.sweep);
+        if (gone < 0 || k > 1 || !el) return;
+        const b = el.getBoundingClientRect(), x = Math.floor(gone / every) % 2 ? 1 - k : k;
+        el.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: b.left + b.width * x, clientY: b.top + b.height * (0.3 + 0.4 * k) }));
+      };
+      raf = requestAnimationFrame(sweep);
+      return () => cancelAnimationFrame(raf);
+    }
+    const list = "keys" in play ? play.keys : play.click;
     let t = 0;
     const step = () => {
       t = window.setTimeout(step, play.every ?? 1200);
@@ -162,6 +190,12 @@ export function LiveHero({ total }: { total: string }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [count, playing, here, els]);
+
+  useEffect(() => {
+    const away = (e: PointerEvent) => { if (e.isTrusted && e.pointerType !== "mouse") els().forEach((el, i) => { const l = lanes.current[i]; if (l && !el.contains(e.target as Node)) l.held = false; }); };
+    document.addEventListener("pointerdown", away, true);
+    return () => document.removeEventListener("pointerdown", away, true);
+  }, [els]);
 
   const hold = (i: number, held: boolean) => { const l = lanes.current[i]; if (l) l.held = held; };
   // Reached with the keyboard: bring it into view.
