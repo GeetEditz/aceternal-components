@@ -2830,6 +2830,146 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "drawarea",
+      "type": "registry:component",
+      "title": "DrawArea",
+      "description": "Circle the part of the map you like. The rough line tidies itself, the rest fades, and only the places inside stay. Pull the area somewhere else and the places change as it goes.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/drawarea/drawarea.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lens",
+      "type": "registry:component",
+      "title": "Lens",
+      "description": "A camera's zoom. Tap a lens, or pull the row sideways and it opens into a wheel you can turn as finely as you like. Take the picture and it drops into the corner.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lens/lens.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rooms",
+      "type": "registry:component",
+      "title": "Rooms",
+      "description": "Music all over the house. Drop one room on another and they flow together and play the same thing; pull one out to let it go. A group has one volume that keeps the rooms in balance, and one for each room.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/rooms/rooms.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "capture",
+      "type": "registry:component",
+      "title": "Capture",
+      "description": "Take a picture of a part of the page. Draw a box, let go, and that piece flies into the corner, where you can open it or flick it away. It copies the real elements, so it needs no permission and stays sharp.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/capture/capture.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "timednotes",
+      "type": "registry:component",
+      "title": "TimedNotes",
+      "description": "A track people can write on. Every note sits at its own second, and speaks up when the music gets there. Write one yourself and your face drops into the wave.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/timednotes/timednotes.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stampcard",
+      "type": "registry:component",
+      "title": "StampCard",
+      "description": "The card from the café around the corner. Press a place and the stamp comes down on it, a little crooked and never twice the same, and the card gives under it. The last one turns the card over.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/stampcard/stampcard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sleepstages",
+      "type": "registry:component",
+      "title": "SleepStages",
+      "description": "A night, minute by minute. Move along it to see when you were where. Ask for the totals and the night comes apart: every piece slides down its row and joins the others in one bar.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sleepstages/sleepstages.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "amount",
+      "type": "registry:component",
+      "title": "Amount",
+      "description": "A big number and its keys. Digits drop into place, the whole line makes room as it grows, commas slide along, and a number that is too high shakes its head. Then hold the button to send it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/amount/amount.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "prints",
+      "type": "registry:component",
+      "title": "Prints",
+      "description": "A stack of photographs fanned out into the dark, without an end. Each turn of the wheel deals the front one away and the next straightens up out of the fan, into focus. Press it and its story slides in from the side.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/prints/prints.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "nudge",
+      "type": "registry:component",
+      "title": "Nudge",
+      "description": "A word as wide as the page that gives way to the pointer. Under it lies a grid you cannot see; every square is pushed along by the hand going past, takes its piece of the letters with it, and eases back.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/nudge/nudge.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

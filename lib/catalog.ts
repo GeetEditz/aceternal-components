@@ -14079,6 +14079,705 @@ export function Example() {
       { q: "Can I pull it?", a: "With a mouse, yes: drag the pill up or push the tile down. A finger taps, so the page still scrolls." },
     ],
   },
+  {
+    slug: "drawarea",
+    title: "DrawArea",
+    category: "Interface",
+    summary: "Circle a part of the map and keep only what is inside.",
+    description:
+      "Circle the part of the map you like. The rough line tidies itself, the rest fades, and only the places inside stay. Pull the area somewhere else and the places change as it goes. The idea comes from drawing a search area on Zillow.",
+    file: "registry/drawarea/drawarea.tsx",
+    importFrom: "@/components/drawarea",
+    demo: "/demos/drawarea/",
+    added: "2026-12-30",
+    tags: ["map","search","draw","filter","property"],
+    usage: `import { DrawArea } from "@/components/drawarea";
+
+const homes = [
+  { id: "a", x: 0.33, y: 0.42, tag: "€540k" },
+  { id: "b", x: 0.51, y: 0.38, tag: "€690k" },
+];
+
+export function Example() {
+  return (
+    <DrawArea places={homes} onChange={(inside) => console.log(inside)} style={{ height: 560, borderRadius: 28 }}>
+      <img src="/map.png" alt="" style={{ objectFit: "cover" }} />
+    </DrawArea>
+  );
+}`,
+    notes: [
+      "The map is whatever you put inside: a picture, a drawing or a live map that you keep still.",
+      "Places are given from 0 to 1 across and down, so they stay put at any size.",
+      "Give it a height with style. onChange gives you the ids inside, so a list beside it can follow.",
+      "The idea comes from drawing a search area on Zillow. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The map: a picture, an SVG or a live map." },
+      { name: "places", type: "AreaPlace[]", default: "-", description: "What is on the map. Each has id, x, y, tag, label (optional)." },
+      { name: "defaultArea", type: "AreaPoint[]", default: "-", description: "An area to start with, as points from 0 to 1." },
+      { name: "onChange", type: "(inside: string[] | null) => void", default: "-", description: "Called with the ids inside, or with null when there is no area." },
+      { name: "active", type: "string | null", default: "-", description: "The place to point out." },
+      { name: "onActiveChange", type: "(id: string | null) => void", default: "-", description: "Called when the pointer is on a place, or has left it." },
+      { name: "onPick", type: "(id: string) => void", default: "-", description: "Called when a place is pressed." },
+      { name: "accent", type: "string", default: "\"#e5322d\"", description: "Colour of the line." },
+      { name: "fade", type: "string", default: "\"rgb(255 255 255/.66)\"", description: "Colour the rest of the map fades to." },
+      { name: "words", type: "{ hint: string; one: string; many: string; clear: string; none: string }", default: "built in", description: "The words it uses, to translate or change." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "An area is there already. Pull it or draw your own.", code: `<DrawArea places={homes} onChange={setInside} defaultArea={[[0.36, 0.16], [0.61, 0.2], [0.55, 0.64], [0.31, 0.42]]} style={{ height: 560 }}>
+  <Map />
+</DrawArea>` },
+      { id: "dark", title: "Dark", description: "On a dark page, with a blue line.", code: `<DrawArea places={homes} accent="#2b6bff" style={{ height: 560 }}>
+  <Map />
+</DrawArea>` },
+      { id: "empty", title: "Nothing drawn", description: "It starts empty and tells people what to do.", code: `<DrawArea places={homes} accent="#0b8f55" words={{ hint: "Draw around an area", one: "home here", many: "homes here", clear: "Clear", none: "No homes here" }} style={{ height: 560 }}>
+  <Map />
+</DrawArea>` },
+      { id: "warm", title: "On cream", description: "An orange line on a warm page.", code: `<DrawArea places={homes} accent="#e0531f" style={{ height: 560 }}>
+  <Map />
+</DrawArea>` },
+    ],
+    howItWorks: [
+      { title: "A line that tidies itself", body: "Your line is measured and spread into 72 even points. They ease into a smoother version of the same shape." },
+      { title: "Everything else steps back", body: "The map outside the line is covered with a pale layer that has a hole in the shape of your area." },
+      { title: "The area can be moved", body: "Press inside it and pull. Places are counted again on every move, and their tags pop up or fold away." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "It works without a mouse: Enter makes a circle, the arrow keys move it, plus and minus change its size, Escape clears it.",
+      "Every place is a button with a name, and the number inside the area is written out.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it work with Google Maps or Mapbox?", a: "Put the map inside and keep it still while people draw. You have to turn the position of each place into a number from 0 to 1 yourself." },
+      { q: "How do I read the result?", a: "onChange is called with the ids inside, or with null when the area is cleared." },
+    ],
+  },
+  {
+    slug: "lens",
+    title: "Lens",
+    category: "Interface",
+    summary: "A camera zoom: tap a lens or turn the wheel.",
+    description:
+      "A camera's zoom. Tap a lens, or pull the row sideways and it opens into a wheel you can turn as finely as you like. Take the picture and it drops into the corner. The idea comes from the Camera app on the iPhone.",
+    file: "registry/lens/lens.tsx",
+    importFrom: "@/components/lens",
+    demo: "/demos/lens/",
+    added: "2026-12-30",
+    tags: ["camera","zoom","dial","photo"],
+    usage: `import { Lens } from "@/components/lens";
+
+export function Example() {
+  return (
+    <Lens focus={[0.5, 0.48]} onShoot={(zoom) => console.log(zoom)}>
+      <img src="/view.jpg" alt="The harbour" />
+    </Lens>
+  );
+}`,
+    notes: [
+      "What it shows is up to you: a picture, a drawing in SVG or a video.",
+      "A drawing stays sharp however far you go in. A photograph needs enough pixels for its largest zoom.",
+      "focus is the point it goes towards, from 0 to 1 across and down.",
+      "The idea comes from the Camera app on the iPhone. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "What the camera sees, at its widest. A drawing in SVG stays sharp however far you go in." },
+      { name: "stops", type: "LensStop[]", default: "built in", description: "The lenses. The first is the widest. Each has value, note (optional)." },
+      { name: "max", type: "number", default: "10", description: "The furthest the wheel goes." },
+      { name: "zoom", type: "number", default: "-", description: "How far in. Leave it out and the camera remembers." },
+      { name: "defaultZoom", type: "number", default: "1", description: "Where the zoom starts." },
+      { name: "onZoomChange", type: "(zoom: number) => void", default: "-", description: "Called while the zoom changes." },
+      { name: "onShoot", type: "(zoom: number) => void", default: "-", description: "Called with the zoom when a picture is taken." },
+      { name: "focus", type: "[number, number]", default: "[0.5, 0.5]", description: "The point the camera zooms in on, from 0 to 1 across and down." },
+      { name: "accent", type: "string", default: "\"#ffd60a\"", description: "Colour of the chosen lens." },
+      { name: "label", type: "string", default: "\"Zoom\"", description: "Used for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "A drawing, so it stays sharp all the way in. Look at the top of the tower.", code: `<Lens focus={[0.5, 0.48]}>
+  <View />
+</Lens>` },
+      { id: "dark", title: "Dark", description: "On a dark page, already at 2×.", code: `<Lens accent="#ff8a5c" defaultZoom={2}>
+  <View />
+</Lens>` },
+      { id: "photo", title: "A photograph", description: "Three lenses of your own, and it stops at 4×.", code: `<Lens stops={[{ value: 1, note: "35 mm" }, { value: 2, note: "70 mm" }, { value: 3, note: "105 mm" }]} max={4} focus={[0.3, 0.42]}>
+  <img src="/view.jpg" alt="" />
+</Lens>` },
+      { id: "warm", title: "Close up", description: "On cream, already at 5×.", code: `<Lens accent="#ff6a4d" defaultZoom={5}>
+  <View />
+</Lens>` },
+    ],
+    howItWorks: [
+      { title: "A row that becomes a wheel", body: "A short tap picks a lens. Pull sideways and the row grows into a wheel under your finger, already at the right place." },
+      { title: "Even steps", body: "The wheel turns the same distance for every doubling, so 1× to 2× feels like 5× to 10×." },
+      { title: "The picture", body: "The view is copied as it is, flies into the corner and becomes the small one there." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The wheel is a slider: the arrow keys turn it and its value is read out.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can it use the real camera?", a: "Yes. Put a video inside that plays the stream of the camera. onShoot tells you when to save a frame." },
+      { q: "Can I control the zoom?", a: "Yes. Use zoom with onZoomChange, or leave them out." },
+    ],
+  },
+  {
+    slug: "rooms",
+    title: "Rooms",
+    category: "Interface",
+    summary: "Drag rooms together and they play the same music.",
+    description:
+      "Music all over the house. Drop one room on another and they flow together and play the same thing; pull one out to let it go. A group has one volume that keeps the rooms in balance, and one for each room. The idea comes from grouping speakers in Sonos.",
+    file: "registry/rooms/rooms.tsx",
+    importFrom: "@/components/rooms",
+    demo: "/demos/rooms/",
+    added: "2026-12-30",
+    tags: ["music","speakers","drag","group","volume"],
+    usage: `import { useState } from "react";
+import { Rooms } from "@/components/rooms";
+
+export function Example() {
+  const [rooms, setRooms] = useState([
+    { id: "kitchen", name: "Kitchen", volume: 62 },
+    { id: "bath", name: "Bathroom", volume: 24 },
+  ]);
+  const [groups, setGroups] = useState([
+    { id: "a", rooms: ["kitchen"], color: "#e8371f", title: "Sunday Bread", by: "Otto Field", playing: true },
+    { id: "b", rooms: ["bath"], color: "#1746d1", title: "News at Eight", playing: false },
+  ]);
+  return <Rooms rooms={rooms} groups={groups} onRoomsChange={setRooms} onGroupsChange={setGroups} />;
+}`,
+    notes: [
+      "You keep the rooms and the groups; it calls you with the new ones.",
+      "Every room has to be in one group. alone decides what a room looks like when it is pulled out.",
+      "The colour of a group can come from the cover of what is playing.",
+      "The idea comes from grouping speakers in Sonos. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "rooms", type: "Room[]", default: "-", description: "The rooms and their volumes. Each has id, name, volume." },
+      { name: "groups", type: "RoomGroup[]", default: "-", description: "Who plays together. Every room is in one group. Each has id, rooms, color, ink (optional), title, by (optional), playing." },
+      { name: "onRoomsChange", type: "(rooms: Room[]) => void", default: "-", description: "Called with all rooms when a volume changes." },
+      { name: "onGroupsChange", type: "(groups: RoomGroup[]) => void", default: "-", description: "Called with all groups when a room moves or something is played or paused." },
+      { name: "alone", type: "(room: Room) => Omit<RoomGroup, \"id\" | \"rooms\">", default: "built in", description: "Makes the group for a room that has been pulled out on its own." },
+      { name: "icon", type: "(room: Room) => ReactNode", default: "-", description: "Drawn before a room's name." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "Four rooms, three things playing.", code: `<Rooms rooms={rooms} groups={groups} onRoomsChange={setRooms} onGroupsChange={setGroups} />` },
+      { id: "dark", title: "Dark", description: "Only what matters has a colour.", code: `<Rooms rooms={rooms} groups={groups.map((g, i) => ({ ...g, color: i ? "#2a2c33" : "#ff5a36", ink: i ? "#fff" : "#1a0a05" }))} onRoomsChange={setRooms} onGroupsChange={setGroups} />` },
+      { id: "icons", title: "With icons", description: "A small drawing before each name.", code: `<Rooms rooms={rooms} groups={groups} icon={(room) => <Icon name={room.id} />} onRoomsChange={setRooms} onGroupsChange={setGroups} />` },
+      { id: "warm", title: "On cream", description: "Brick, moss and yellow.", code: `<Rooms rooms={rooms} groups={groups.map((g) => ({ ...g, color: "#8f2d14" }))} onRoomsChange={setRooms} onGroupsChange={setGroups} />` },
+    ],
+    howItWorks: [
+      { title: "Rows that make room", body: "Hold a room by its handle and the others step aside to show where it will go." },
+      { title: "Two that flow together", body: "Let go over another group and the room slides in, takes its colour and joins its volume." },
+      { title: "A balance that stays", body: "The big slider moves every room by its own share, so the quiet ones stay quieter." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The handles work with the keyboard too: up and down join a room with its neighbours or pull it out, and Escape pulls it out.",
+      "Volumes are sliders with a value that is read out.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it play sound?", a: "No. It is the controls. Connect it to your player with onGroupsChange and onRoomsChange." },
+      { q: "Can it be something other than rooms?", a: "Yes: screens in an office, lamps in a house or channels in a mix." },
+    ],
+  },
+  {
+    slug: "capture",
+    title: "Capture",
+    category: "Interface",
+    summary: "Draw a box on the page and keep that piece as a picture.",
+    description:
+      "Take a picture of a part of the page. Draw a box, let go, and that piece flies into the corner, where you can open it or flick it away. It copies the real elements, so it needs no permission and stays sharp. The idea comes from screenshots on the Mac.",
+    file: "registry/capture/capture.tsx",
+    importFrom: "@/components/capture",
+    demo: "/demos/capture/",
+    added: "2026-12-30",
+    tags: ["screenshot","feedback","bug report","select"],
+    usage: `import { useRef } from "react";
+import { Capture, type CaptureHandle } from "@/components/capture";
+
+export function Example() {
+  const ref = useRef<CaptureHandle>(null);
+  return (
+    <>
+      <Capture ref={ref} footer={(shot, close) => <button onClick={close}>Send</button>}>
+        <p style={{ height: 320, padding: 40 }}>Anything on your page.</p>
+      </Capture>
+      <button onClick={() => ref.current?.start()}>Report a problem</button>
+    </>
+  );
+}`,
+    notes: [
+      "Start it from your own button with ref.current.start().",
+      "footer is what people see under an opened picture, such as a field for a note.",
+      "It keeps a copy of the elements, not an image file. onCapture gives you the box in pixels, to make an image on your server if you need one.",
+      "The idea comes from screenshots on the Mac. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "What can be captured." },
+      { name: "ref", type: "Ref<CaptureHandle>", default: "-", description: "Use it to start from your own button." },
+      { name: "onCapture", type: "(shot: CaptureShot) => void", default: "-", description: "Called with each picture taken: where it is, in pixels." },
+      { name: "onRemove", type: "(id: number) => void", default: "-", description: "Called with what is left after one is thrown away." },
+      { name: "footer", type: "(shot: CaptureShot, close: () => void) => ReactNode", default: "-", description: "Under an opened picture, such as a field for a note." },
+      { name: "accent", type: "string", default: "\"#0a6cff\"", description: "Colour of the box." },
+      { name: "thumb", type: "number", default: "168", description: "How wide the small picture in the corner is." },
+      { name: "onActiveChange", type: "(active: boolean) => void", default: "-", description: "Called when choosing starts and stops." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "A shop with a mistake in it, and a field to say what is wrong.", code: `<Capture ref={ref} accent="#ff3d2e" footer={(shot, close) => <Note onSend={close} />}>
+  <Page />
+</Capture>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Capture ref={ref} accent="#ff5a3d" footer={(shot, close) => <Note onSend={close} />}>
+  <Page />
+</Capture>` },
+      { id: "plain", title: "Only the picture", description: "No field under it.", code: `<Capture ref={ref} accent="#1f5bff">
+  <Page />
+</Capture>` },
+      { id: "warm", title: "On cream", description: "A brick red box.", code: `<Capture ref={ref} accent="#b8371b" footer={(shot, close) => <Note onSend={close} />}>
+  <Page />
+</Capture>` },
+    ],
+    howItWorks: [
+      { title: "A copy, not a photo", body: "The part you chose is copied with everything on it. That is why no question about sharing your screen comes up, and why it stays sharp when it opens." },
+      { title: "Into the corner", body: "The piece shrinks on its way down and lands with a little bounce." },
+      { title: "Gone with a flick", body: "Push it to the side and it carries on in the direction you threw it." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "It works without a mouse: Enter makes a box, the arrow keys move it, Shift with the arrow keys changes its size, Enter takes the picture.",
+      "Escape stops choosing or closes an opened picture.",
+      "Pictures in the corner can be focused, opened with Enter and removed with Delete.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it make a PNG?", a: "No. It shows a copy of the elements and tells you where the box was." },
+      { q: "Can it capture pictures from other sites?", a: "Yes. Nothing is read from them, they are only shown again." },
+    ],
+  },
+  {
+    slug: "timednotes",
+    title: "TimedNotes",
+    category: "Light & sound",
+    summary: "A track with notes that speak up at their own second.",
+    description:
+      "A track people can write on. Every note sits at its own second, and speaks up when the music gets there. Write one yourself and your face drops into the wave. The idea comes from the comments on SoundCloud.",
+    file: "registry/timednotes/timednotes.tsx",
+    importFrom: "@/components/timednotes",
+    demo: "/demos/timednotes/",
+    added: "2026-12-30",
+    tags: ["audio","player","waveform","comments","music"],
+    usage: `import { useState } from "react";
+import { TimedNotes } from "@/components/timednotes";
+
+export function Example() {
+  const [notes, setNotes] = useState([{ id: "1", at: 10.6, name: "Theo", text: "Bass a touch lower?", color: "#0c9a63" }]);
+  return (
+    <TimedNotes
+      src="/track.mp3"
+      title="Slow Tram Home"
+      notes={notes}
+      onAdd={(text, at) => setNotes([...notes, { id: String(notes.length + 1), at, name: "You", text, color: "#ff4a1c" }])}
+    />
+  );
+}`,
+    notes: [
+      "Loudness is measured from the file in the browser. For long tracks work it out once and pass it as peaks.",
+      "A file on another site has to allow being read (CORS), or give it peaks.",
+      "On a page that is not white, set --tmn-g to the colour of the page and --tmn-n to the colour of the text.",
+      "onAdd gives you the words and the second. Add the note to notes and it drops in.",
+      "The idea comes from the comments on SoundCloud. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "src", type: "string", default: "-", description: "The sound file." },
+      { name: "peaks", type: "number[]", default: "-", description: "Loudness along the track, each from 0 to 1. Left out, it is measured from the file." },
+      { name: "title", type: "ReactNode", default: "-", description: "Name of the track." },
+      { name: "subtitle", type: "ReactNode", default: "-", description: "Under the name." },
+      { name: "notes", type: "TimedNote[]", default: "-", description: "Who wrote what, and when. Each has id, at, name, text, color (optional), avatar (optional)." },
+      { name: "onAdd", type: "(text: string, at: number) => void", default: "-", description: "Called with the words and the second when somebody writes. Add the note to `notes`. Without it there is no field." },
+      { name: "start", type: "number", default: "0", description: "Where the track stands at first, in seconds." },
+      { name: "accent", type: "string", default: "\"#ff4a1c\"", description: "Colour of what has been played." },
+      { name: "placeholder", type: "string", default: "\"Write a note\"", description: "In the empty field." },
+      { name: "post", type: "string", default: "\"Post\"", description: "On the button beside the field." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "Five notes on half a minute of music.", code: `<TimedNotes src="/track.mp3" title="Slow Tram Home" subtitle="Third mix" notes={notes} onAdd={add} />` },
+      { id: "dark", title: "Dark", description: "Two colours tell it what is behind it.", code: `<TimedNotes src="/track.mp3" title="Slow Tram Home" notes={notes} onAdd={add} style={{ "--tmn-g": "#121214", "--tmn-n": "#f4f4f5" } as CSSProperties} />` },
+      { id: "read", title: "Only to read", description: "Without onAdd there is no field.", code: `<TimedNotes src="/track.mp3" title="Slow Tram Home" notes={notes} accent="#2453ff" />` },
+      { id: "warm", title: "On cream", description: "Green on a warm page.", code: `<TimedNotes src="/track.mp3" title="Slow Tram Home" notes={notes} onAdd={add} accent="#0b8f55" style={{ "--tmn-g": "#f4ecdc", "--tmn-n": "#23160f" } as CSSProperties} />` },
+    ],
+    howItWorks: [
+      { title: "A wave from the file", body: "The sound is decoded once and cut into 220 pieces. Each bar is how loud its piece is." },
+      { title: "Notes take turns", body: "When the music reaches a note its bubble comes up, and leaves when the next one speaks." },
+      { title: "Yours lands", body: "A new note falls onto the wave, and the bars around it move." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The wave is a slider: arrow keys move through the track, and the time is read out.",
+      "Every note is a button that says who wrote it, when and what.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it start by itself?", a: "No. Sound starts when somebody presses play." },
+      { q: "Where are the notes kept?", a: "With you. It shows what is in notes and calls onAdd." },
+    ],
+  },
+  {
+    slug: "stampcard",
+    title: "StampCard",
+    category: "Tactile & product",
+    summary: "A loyalty card with real stamps. The last one turns it over.",
+    description:
+      "The card from the café around the corner. Press a place and the stamp comes down on it, a little crooked and never twice the same, and the card gives under it. The last one turns the card over. The idea comes from paper loyalty cards.",
+    file: "registry/stampcard/stampcard.tsx",
+    importFrom: "@/components/stampcard",
+    demo: "/demos/stampcard/",
+    added: "2026-12-30",
+    tags: ["loyalty","reward","card","stamp"],
+    usage: `import { StampCard } from "@/components/stampcard";
+
+export function Example() {
+  return <StampCard title="Corner Coffee" defaultCount={6} back="This one is on us." onFull={() => console.log("free coffee")} />;
+}`,
+    notes: [
+      "mark is the picture in the stamp, drawn in a box of 100 by 100. Use currentColor and it takes the colour of the ink.",
+      "In a real shop the count comes from you: use count with onCountChange and only raise it when somebody has paid.",
+      "The idea comes from paper loyalty cards. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "total", type: "number", default: "10", description: "How many stamps fill the card." },
+      { name: "count", type: "number", default: "-", description: "How many there are. Leave it out and the card remembers." },
+      { name: "defaultCount", type: "number", default: "0", description: "How many there are at the start." },
+      { name: "onCountChange", type: "(count: number) => void", default: "-", description: "Called when a stamp is added or a new card begins." },
+      { name: "onFull", type: "() => void", default: "-", description: "Called when the card is full." },
+      { name: "title", type: "ReactNode", default: "-", description: "At the top of the card." },
+      { name: "note", type: "ReactNode", default: "-", description: "Beside the title." },
+      { name: "prize", type: "string", default: "\"Free\"", description: "In the last place, such as \"Free\"." },
+      { name: "mark", type: "ReactNode", default: "built in", description: "The picture in the stamp, drawn in a box of 100 by 100." },
+      { name: "back", type: "ReactNode", default: "-", description: "The words on the back." },
+      { name: "again", type: "string", default: "\"New card\"", description: "On the button on the back." },
+      { name: "paper", type: "string", default: "\"#fff6e6\"", description: "Colour of the card." },
+      { name: "ink", type: "string", default: "\"#2a1712\"", description: "Colour of the text." },
+      { name: "stamp", type: "string", default: "\"#e0321c\"", description: "Colour of the stamps." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "Six of ten. Press the rest.", code: `<StampCard title="Corner Coffee" defaultCount={6} back="This one is on us." />` },
+      { id: "dark", title: "Dark", description: "Dark paper, orange ink.", code: `<StampCard title="Corner Coffee" defaultCount={6} back="This one is on us." paper="#24201d" ink="#fbeee0" stamp="#ff8a5c" />` },
+      { id: "bread", title: "A bakery", description: "Six places and a stamp of your own.", code: `<StampCard total={6} title="Rye & Co." defaultCount={3} mark={loaf} back="The next loaf is yours." paper="#f3f6ff" ink="#101a3a" stamp="#1f4fd8" />` },
+      { id: "warm", title: "On peach", description: "Green ink on white paper.", code: `<StampCard title="Corner Coffee" defaultCount={6} back="This one is on us." paper="#fffdf7" ink="#1b2a20" stamp="#0b6b45" />` },
+    ],
+    howItWorks: [
+      { title: "Ink on paper", body: "A little noise eats into every stamp and roughens its edge, as if the ink did not reach everywhere." },
+      { title: "Never twice the same", body: "Each place has its own small shift and turn, and keeps it." },
+      { title: "The card gives", body: "It dips on the side where it was struck, swings back, and turns over when it is full." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The number of stamps is read out when it changes.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can people cheat by pressing?", a: "In this demo, yes. Use count and change it from your server." },
+      { q: "Can it have fewer places?", a: "Yes, set total. They stand in two rows." },
+    ],
+  },
+  {
+    slug: "sleepstages",
+    title: "SleepStages",
+    category: "Interface",
+    summary: "A night of sleep that sorts itself into totals.",
+    description:
+      "A night, minute by minute. Move along it to see when you were where. Ask for the totals and the night comes apart: every piece slides down its row and joins the others in one bar. The idea comes from sleep in Apple Health.",
+    file: "registry/sleepstages/sleepstages.tsx",
+    importFrom: "@/components/sleepstages",
+    demo: "/demos/sleepstages/",
+    added: "2026-12-30",
+    tags: ["sleep","health","chart","timeline"],
+    usage: `import { SleepStages } from "@/components/sleepstages";
+
+const night = [
+  { stage: "awake", minutes: 9 },
+  { stage: "light", minutes: 18 },
+  { stage: "deep", minutes: 44 },
+  { stage: "light", minutes: 21 },
+  { stage: "rem", minutes: 33 },
+];
+
+export function Example() {
+  return <SleepStages night={night} title="Asleep, Tuesday" />;
+}`,
+    notes: [
+      "Give it the pieces in order, with a stage and how many minutes each lasted.",
+      "start is when the night begins, in minutes after midnight: 1395 is 23:15.",
+      "stages can be anything with a few rows: a shift, a machine, a day of meetings.",
+      "The idea comes from sleep in Apple Health. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "night", type: "SleepSpan[]", default: "-", description: "The night in order, from going to sleep to getting up. Each has stage, minutes." },
+      { name: "stages", type: "SleepStage[]", default: "built in", description: "The rows, from the top. Each has id, label, color, awake (optional)." },
+      { name: "start", type: "number", default: "1395", description: "When the night starts, in minutes after midnight: 1395 is 23:15." },
+      { name: "view", type: "\"night\" | \"totals\"", default: "-", description: "What to show. Leave it out and it has its own switch." },
+      { name: "defaultView", type: "\"night\" | \"totals\"", default: "\"night\"", description: "What it opens with." },
+      { name: "onViewChange", type: "(view: \"night\" | \"totals\") => void", default: "-", description: "Called when somebody uses the switch." },
+      { name: "title", type: "ReactNode", default: "-", description: "Goes at the top left, above the time asleep." },
+      { name: "words", type: "{ asleep: string; night: string; totals: string }", default: "{ asleep: \"Asleep\", night: \"Night\", totals: \"Totals\" }", description: "The words it uses, to translate or change." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "A whole night. Move along it, then press Totals.", code: `<SleepStages night={night} title="Asleep, Tuesday" />` },
+      { id: "dark", title: "Dark", description: "It takes the colour of the text around it.", code: `<div style={{ background: "#1c1a26", color: "#f4f4f5", padding: 40 }}>
+  <SleepStages night={night} title="Asleep, Tuesday" />
+</div>` },
+      { id: "totals", title: "Totals first", description: "It opens with the bars.", code: `<SleepStages night={night} defaultView="totals" title="Asleep, Tuesday" />` },
+      { id: "warm", title: "On cream", description: "On a warm page.", code: `<SleepStages night={night} title="Asleep, Tuesday" />` },
+    ],
+    howItWorks: [
+      { title: "One set of pieces", body: "The bars of the totals are the same pieces as the night. Nothing is swapped, they only move." },
+      { title: "One after another", body: "Each has its own spring and starts a moment after the one before, so the night empties from left to right." },
+      { title: "Steps between rows", body: "Thin lines join one stage to the next and take the colours of both." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Arrow keys move along the night, and the time and stage are read out.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Can I use other stages?", a: "Yes. Pass stages with your own ids, names and colours." },
+      { q: "Can I leave out the switch?", a: "Yes. Set view yourself and it goes away." },
+    ],
+  },
+  {
+    slug: "amount",
+    title: "Amount",
+    category: "Interface",
+    summary: "A big number, its keys, and a button you hold to send.",
+    description:
+      "A big number and its keys. Digits drop into place, the whole line makes room as it grows, commas slide along, and a number that is too high shakes its head. Then hold the button to send it. The idea comes from the money screen of Cash App.",
+    file: "registry/amount/amount.tsx",
+    importFrom: "@/components/amount",
+    demo: "/demos/amount/",
+    added: "2026-12-30",
+    tags: ["payment","keypad","number","input","hold"],
+    usage: `import { Amount } from "@/components/amount";
+
+export function Example() {
+  return (
+    <Amount action="Hold to send" done="Sent to Nora" max={5000} onSend={(amount) => console.log(amount)}>
+      <div style={{ textAlign: "center" }}>To Nora</div>
+    </Amount>
+  );
+}`,
+    notes: [
+      "onSend is called when the button has been held to the end. It moves no money: that is up to your code.",
+      "hold sets how long, in milliseconds.",
+      "The idea comes from the money screen of Cash App. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "string", default: "-", description: "The number as typed, such as \"24.50\". Leave it out and it remembers." },
+      { name: "defaultValue", type: "string", default: "\"\"", description: "What it starts with." },
+      { name: "onChange", type: "(value: string) => void", default: "-", description: "Called with the number as typed." },
+      { name: "max", type: "number", default: "10000", description: "The most it takes." },
+      { name: "sign", type: "string", default: "\"$\"", description: "Before the number." },
+      { name: "action", type: "ReactNode", default: "-", description: "On the button." },
+      { name: "onSend", type: "(amount: number) => void", default: "-", description: "Called when the button has been held to the end." },
+      { name: "done", type: "ReactNode", default: "\"Sent\"", description: "Shown once it is sent." },
+      { name: "children", type: "ReactNode", default: "-", description: "Above the number." },
+      { name: "tooMuch", type: "string", default: "-", description: "Shown when the number is too high." },
+      { name: "hold", type: "number", default: "700", description: "How long to hold, in milliseconds." },
+      { name: "background", type: "string", default: "\"#00b85c\"", description: "Behind everything, and on top of it." },
+      { name: "ink", type: "string", default: "\"#fff\"", description: "Colour of the number and the keys." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "Type with the keys or your keyboard.", code: `<Amount action="Hold to send" done="Sent to Nora" max={5000}>
+  <To />
+</Amount>` },
+      { id: "dark", title: "Dark", description: "On a dark page.", code: `<Amount action="Hold to send" done="Sent to Nora" background="#1d1d21">
+  <To />
+</Amount>` },
+      { id: "euro", title: "With a limit", description: "Go over 200 and it says why not.", code: `<Amount action="Hold to send" done="Moved to Holiday" sign="€" max={200} tooMuch="You have €200" background="#2340f0" />` },
+      { id: "warm", title: "Yellow", description: "Dark on yellow.", code: `<Amount action="Hold to send" done="Sent to Nora" background="#ffd33d" ink="#241a00">
+  <To />
+</Amount>` },
+    ],
+    howItWorks: [
+      { title: "Digits that stay themselves", body: "Every digit is its own piece. The ones that were there slide along, only the new one drops in." },
+      { title: "A line that fits", body: "As the number gets longer the whole line shrinks to fit, all in one movement." },
+      { title: "Hold, do not tap", body: "The button fills while you hold it and runs back when you let go early." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "The amount is read out as it changes, and so is the message when it is too high.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "Does it work with a keyboard?", a: "Yes: numbers, point, comma and Backspace. Hold Enter on the button to send." },
+      { q: "Is the amount safe to use as it is?", a: "Check it again on your server, as with any field." },
+    ],
+  },
+  {
+    slug: "prints",
+    title: "Prints",
+    category: "Scroll & navigation",
+    summary: "An endless stack of photographs, dealt by the wheel.",
+    description:
+      "A stack of photographs fanned out into the dark, without an end. Each turn of the wheel deals the front one away and the next straightens up out of the fan, into focus. Press it and its story slides in from the side. The idea comes from the Labs page of the photographer Daniel Korr.",
+    file: "registry/prints/prints.tsx",
+    importFrom: "@/components/prints",
+    demo: "/demos/prints/",
+    added: "2026-12-30",
+    tags: ["gallery","photos","stack","scroll","portfolio"],
+    usage: `import { Prints } from "@/components/prints";
+
+const photos = [
+  { id: "1", src: "/stairs.jpg", title: "Second Landing", note: "Architecture, 2026", text: "The sun reaches this stair for eleven minutes a day." },
+  { id: "2", src: "/pool.jpg", title: "Lane Four", note: "Sport, 2025", text: "Before the gates open." },
+];
+
+export default function Page() {
+  return (
+    <main style={{ height: "100vh" }}>
+      <Prints items={photos} />
+    </main>
+  );
+}`,
+    notes: [
+      "It fills the box it is in. Give that box a height, such as 100vh.",
+      "While it loops, the wheel belongs to it as long as the pointer is over it. In the middle of a longer page set loop={false} or wheel={false}.",
+      "On a phone people swipe sideways, and the page still scrolls up and down.",
+      "src can also be something else that fills its box, such as a video.",
+      "The idea comes from the Labs page of the photographer Daniel Korr. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "Print[]", default: "-", description: "The photographs. Each has id; src: the photograph, or anything that fills its box; title; note (optional): under the title, such as the kind of work and the year; facts (optional): pairs such as camera and place; text (optional): the story." },
+      { name: "index", type: "number", default: "-", description: "Which one is in front. Leave it out and the stack remembers." },
+      { name: "defaultIndex", type: "number", default: "0", description: "Which one is in front at the start." },
+      { name: "onIndexChange", type: "(index: number) => void", default: "-", description: "Called when another one comes to the front." },
+      { name: "loop", type: "boolean", default: "true", description: "Whether the stack starts again after the last one, for ever." },
+      { name: "wheel", type: "boolean", default: "true", description: "Whether the wheel deals the prints. Without `loop` the page scrolls on at either end." },
+      { name: "frame", type: "string", default: "\"#0a0a0b\"", description: "The frame around each photograph." },
+      { name: "background", type: "string", default: "\"#000\"", description: "Behind the stack." },
+      { name: "ink", type: "string", default: "\"#fff\"", description: "Colour of the text." },
+      { name: "panel", type: "string", default: "\"#e4e4e7\"", description: "Behind the story, and on it." },
+      { name: "panelInk", type: "string", default: "\"#000\"", description: "Colour of the text on the story." },
+      { name: "children", type: "ReactNode", default: "-", description: "Shown over the stack, such as a header." },
+      { name: "words", type: "{ hint: string; close: string; story: string }", default: "built in", description: "The words it uses, to translate or change." },
+      { name: "label", type: "string", default: "\"Photographs\"", description: "Name of the stack for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The usual one", description: "Nine photographs, round and round.", code: `<Prints items={photos} />` },
+      { id: "light", title: "Light", description: "A pale room and white frames.", code: `<Prints items={photos} background="#f1f1ef" ink="#141414" frame="#fff" panel="#141414" panelInk="#fff" />` },
+      { id: "once", title: "With an end", description: "It stops at the last one and the page scrolls on.", code: `<Prints items={photos} loop={false} />` },
+      { id: "warm", title: "On red", description: "Cream frames on red.", code: `<Prints items={photos} background="#e2401f" frame="#fff6e8" panel="#fff6e8" panelInk="#2a130c" />` },
+    ],
+    howItWorks: [
+      { title: "A fan", body: "Each photograph behind the front one stands a step to the right, is turned five degrees more, and is a little smaller, darker and further out of focus." },
+      { title: "Dealt away", body: "One turn of the wheel moves the whole fan by one place in eight tenths of a second." },
+      { title: "No end", body: "Only about fifteen are on the page. When one leaves at the front another joins at the back." },
+    ],
+    internals:
+      "One small loop moves it, and it stops as soon as everything is still.",
+    accessibility: [
+      "Arrow keys go through the stack, Enter opens the story and Escape closes it.",
+      "What you press is a real button with a name.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "How many photographs do I need?", a: "Any number. With fewer than eight or so you see the same one twice in the fan." },
+      { q: "Can I leave out the story?", a: "Yes. A photograph without text or facts does not open." },
+    ],
+  },
+  {
+    slug: "nudge",
+    title: "Nudge",
+    category: "Type & editorial",
+    summary: "A word as wide as the page that breaks up under the pointer.",
+    description:
+      "A word as wide as the page that gives way to the pointer. Under it lies a grid you cannot see; every square is pushed along by the hand going past, takes its piece of the letters with it, and eases back. The idea comes from the wordmark on zajno.com.",
+    file: "registry/nudge/nudge.tsx",
+    importFrom: "@/components/nudge",
+    demo: "/demos/nudge/",
+    added: "2026-12-30",
+    tags: ["shader","webgl","wordmark","type","hover"],
+    usage: `import { Nudge } from "@/components/nudge";
+
+export function Example() {
+  return <Nudge as="h1">Saturday</Nudge>;
+}`,
+    notes: [
+      "Short words work best: they are set as wide as there is room.",
+      "Without src the word is set in the font, weight and colour around it.",
+      "An SVG used as src needs a width and a height, or some browsers draw it at the wrong size.",
+      "It feels the pointer anywhere near it, so it can lie behind other things.",
+      "The idea comes from the wordmark on zajno.com. This is an independent version, not connected to its makers.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "string", default: "-", description: "The word. It is set in the font around it, as wide as there is room." },
+      { name: "src", type: "string", default: "-", description: "Or a logo instead of letters: the address of an SVG or a clear PNG. The word is then what screen readers say." },
+      { name: "cell", type: "number", default: "34.6", description: "Side of a square, in pixels, on a page 1440 wide. It grows and shrinks with the width." },
+      { name: "reach", type: "number", default: "0.1875", description: "How far from the pointer squares still feel it, as a part of the width." },
+      { name: "force", type: "number", default: "1", description: "How hard they are pushed." },
+      { name: "ease", type: "number", default: "200", description: "How long a square takes to come half way back, in milliseconds." },
+      { name: "room", type: "number", default: "0.02", description: "Space around the letters that they can be pushed into, as a part of the width." },
+      { name: "as", type: "\"h1\" | \"h2\" | \"div\"", default: "\"div\"", description: "The element: a heading, or not." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A logo", description: "Any SVG or clear PNG. Sweep across it.", code: `<Nudge src="/logo.svg">nudge</Nudge>` },
+      { id: "dark", title: "Dark", description: "A pale logo on a dark page.", code: `<Nudge src="/logo-pale.svg">nudge</Nudge>` },
+      { id: "letters", title: "Letters", description: "Set in the font around it.", code: `<Nudge style={{ color: "#fff" }}>Saturday</Nudge>` },
+      { id: "warm", title: "Bigger squares", description: "Coarser pieces, on a warm page.", code: `<Nudge src="/logo-red.svg" cell={60}>nudge</Nudge>` },
+    ],
+    howItWorks: [
+      { title: "Squares", body: "The word is cut into squares of about 35 pixels. Each one remembers how far it has been pushed." },
+      { title: "The nearer, the harder", body: "Squares under the pointer jump along with it. Those further off only lean, and past a fifth of the width nothing moves." },
+      { title: "Back again", body: "Half of the way back takes a fifth of a second, so a quick sweep leaves a trail that closes behind you." },
+    ],
+    internals:
+      "A small WebGL shader looks up, for every pixel, the square it is in and how far that square has moved. It stops drawing when everything is back in place.",
+    accessibility: [
+      "It is real text for screen readers and search engines, and as decides whether it is a heading.",
+      "With reduced motion things change place without gliding.",
+    ],
+    faq: [
+      { q: "What if there is no WebGL?", a: "The plain word is shown." },
+      { q: "Does it work on a phone?", a: "Yes, under a finger that moves across it. The page still scrolls." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

@@ -69,8 +69,9 @@ export function InstallStage() {
       w.addEventListener("wheel", wheel, { capture: true, passive: false });
     }
     const stop = matchMedia("(prefers-reduced-motion: reduce)").matches ? () => {} : film(slug, w.document);
-    w.addEventListener("pointermove", stop, { once: true });
-    return () => { stop(); clearInterval(eye); w.removeEventListener("pointermove", stop); w.removeEventListener("wheel", wheel, { capture: true }); };
+    const hand = (e: Event) => { if (e.isTrusted) stop(); }; // some films move a pointer of their own
+    w.addEventListener("pointermove", hand);
+    return () => { stop(); clearInterval(eye); w.removeEventListener("pointermove", hand); w.removeEventListener("wheel", wheel, { capture: true }); };
   }, [slug]);
 
   const open = text !== null;

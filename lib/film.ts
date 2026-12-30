@@ -14,6 +14,46 @@ function put(el: HTMLInputElement | HTMLTextAreaElement, text: string) {
 }
 
 const REELS: Record<string, Reel> = {
+  nudge: async (doc, wait) => {
+    const w = doc.defaultView as (Window & typeof globalThis) | null;
+    if (!w) return;
+    for (let t = 0; ; t += 0.045) {
+      const b = doc.querySelector(".ndg")?.getBoundingClientRect();
+      if (!b) return;
+      // Long strokes over the word, now and then a rest.
+      if (Math.sin(t * 0.5) < 0.82) w.dispatchEvent(new w.PointerEvent("pointermove", { clientX: b.left + b.width * (0.5 + 0.44 * Math.sin(t)), clientY: b.top + b.height * (0.5 + 0.3 * Math.sin(t * 2.3)) }));
+      await wait(16);
+    }
+  },
+  prints: async (doc, wait) => {
+    for (;;) {
+      await wait(1500);
+      doc.querySelector(".pri")?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    }
+  },
+  amount: async (doc, wait) => {
+    const press = (k: string) => doc.querySelector(".amt")?.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+    for (;;) {
+      for (const sum of ["1250", "86.4", "3999"]) {
+        for (let n = 0; n < 7; n++) { press("Backspace"); await wait(70); }
+        for (const k of sum) { press(k); await wait(230); }
+        await wait(1500);
+      }
+    }
+  },
+  sleepstages: async (doc, wait) => {
+    for (;;) for (const i of [1, 0]) { await wait(i ? 1200 : 2600); doc.querySelectorAll<HTMLButtonElement>(".slp-w button")[i]?.click(); }
+  },
+  stampcard: async (doc, wait) => {
+    for (;;) {
+      await wait(620);
+      const next = doc.querySelector<HTMLButtonElement>(".stc-1:not([inert]) .stc-o:not([disabled])");
+      if (next) { next.click(); continue; }
+      await wait(2400);
+      doc.querySelector<HTMLButtonElement>(".stc-b")?.click();
+      await wait(900);
+    }
+  },
   minimap: async (doc, wait) => {
     const view = doc.querySelector<HTMLElement>("[role=region]");
     if (!view) return;
@@ -62,7 +102,7 @@ const REELS: Record<string, Reel> = {
 };
 
 /** How large a demo is shown, so that small ones fill the frame too. */
-export const ZOOM: Record<string, number> = { swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
+export const ZOOM: Record<string, number> = { nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
 
 /** Starts the film of a demo, and gives back what stops it. */
 export function film(slug: string, doc: Document) {
