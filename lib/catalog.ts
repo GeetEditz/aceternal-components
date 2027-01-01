@@ -16108,6 +16108,63 @@ export function Example() {
       { q: "Can it be something other than time?", a: "Yes. format and unit write the numbers, so it can split money or a budget of hours." },
     ],
   },
+  {
+    slug: "zipup",
+    title: "Zipup",
+    category: "Tactile & product",
+    summary: "A folder that is really zipped.",
+    description:
+      "A folder with a zip in it. Press the button and the zip runs up: the papers slip back in, the size counts down, and many files become one. Press again and it runs open. Or take the zip and pull it yourself.",
+    file: "registry/zipup/zipup.tsx",
+    importFrom: "@/components/zipup",
+    demo: "/demos/zipup/",
+    added: "2027-01-01",
+    tags: ["zip", "files", "compress", "progress", "folder", "button"],
+    usage: `import { Zipup } from "@/components/zipup";
+
+export function Example() {
+  return <Zipup title="Brand kit" count={24} size={24.6} zipped={6.2} />;
+}`,
+    notes: [
+      "After a file card by Keshav (@kshvbgde on X). The code and the drawing here are from scratch.",
+      "It shows the work and does not do it. Start yours in onChange, and set seconds to about how long it takes.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "title", type: "string", default: "-", description: "Name of the folder." },
+      { name: "count", type: "number", default: "-", description: "How many files are in it." },
+      { name: "size, zipped", type: "number", default: "-", description: "Size before and after, in MB." },
+      { name: "files", type: "ZipupFile[]", default: "a page, a picture, shapes", description: "The first few as small squares: color and icon." },
+      { name: "zipName", type: "string", default: "from the title", description: "Name of the one file they become." },
+      { name: "defaultZipped", type: "boolean", default: "false", description: "Starts zipped." },
+      { name: "onChange", type: "(zipped: boolean) => void", default: "-", description: "It is shut, or open again." },
+      { name: "seconds", type: "number", default: "3.6", description: "How long it takes to zip. To open takes a third of it." },
+      { name: "words", type: "[string, string, string, string]", default: "\"Compress\", \"Compressing\", \"Compressed\", \"Unzipping\"", description: "Words on the button." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Brand kit", description: "Press the button, or pull the zip.", code: "<Zipup title=\"Brand kit\" count={24} size={24.6} zipped={6.2} />" },
+      { id: "zipped", title: "Zipped already", description: "Press to open it.", code: "<Zipup defaultZipped title=\"Receipts 2026\" zipName=\"receipts.zip\" count={118} size={61.4} zipped={9.8} />" },
+      { id: "quick", title: "Quick", description: "Done in a second and a half, with your colours.", code: "<Zipup title=\"Harbour photos\" count={42} size={88.2} zipped={71.5} seconds={1.6} files={files} />" },
+      { id: "words", title: "Your words", description: "On the button.", code: "<Zipup title=\"For the printer\" count={9} size={12.4} zipped={3.1} words={[\"Pack it up\", \"Packing\", \"Packed\", \"Unpacking\"]} />" },
+    ],
+    howItWorks: [
+      { title: "The zip is the progress", body: "It climbs as the button fills, and a paper slips in before the zip gets to it." },
+      { title: "The pull swings", body: "The tab hangs on the slider, lags behind when it starts and swings when it stops." },
+      { title: "Take it yourself", body: "Pull the slider by hand. Let go past the first bit, and it goes on by itself." },
+    ],
+    internals:
+      "A number from 0 to 1, a small loop, and CSS variables. The folder is an SVG.",
+    accessibility: [
+      "The slider and the button are both buttons and say what they will do.",
+      "When it is done, the new name and size are read out.",
+      "With reduced motion it is shut or open at once.",
+    ],
+    faq: [
+      { q: "Does it make a real zip?", a: "No. It shows it. Use onChange to start your own, in the browser or on your server." },
+      { q: "Can I tie it to real progress?", a: "Not step by step. Set seconds to what it usually takes." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

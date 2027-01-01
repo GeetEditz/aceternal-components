@@ -177,6 +177,7 @@ Free and open source under MIT. Published one at a time.
 | [**Treeline**](https://components.aceternal.in/components/treeline/) | The first screen of a page as a landscape in layers. A word as wide as the sky stands behind the trees with a piece of your product under it. Scroll, and both go down behind the treeline while the view comes up. At the end of the page it goes the other way round. | `npx shadcn@latest add https://components.aceternal.in/r/treeline.json` |
 | [**Platform**](https://components.aceternal.in/components/platform/) | A train that shows which door to get in by. Pull at the edge of the platform and it folds out with its exits. Choose one, the way to it is drawn, and the marked door walks along the train to the nearest. | `npx shadcn@latest add https://components.aceternal.in/r/platform.json` |
 | [**Handover**](https://components.aceternal.in/components/handover/) | Two things that share one stretch of time, with a handle between them. Pull it and one gives its minutes to the other. While you hold it you see where the border was and how much has changed sides. | `npx shadcn@latest add https://components.aceternal.in/r/handover.json` |
+| [**Zipup**](https://components.aceternal.in/components/zipup/) | A folder with a zip in it. Press the button and the zip runs up: the papers slip back in, the size counts down, and many files become one. Press again and it runs open. Or take the zip and pull it yourself. | `npx shadcn@latest add https://components.aceternal.in/r/zipup.json` |
 | [**Tearoff**](https://components.aceternal.in/components/tearoff/) | The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow. | `npx shadcn@latest add https://components.aceternal.in/r/tearoff.json` |
 | [**Sleeve**](https://components.aceternal.in/components/sleeve/) | A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it. | `npx shadcn@latest add https://components.aceternal.in/r/sleeve.json` |
 | [**Choice**](https://components.aceternal.in/components/choice/) | A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field. | `npx shadcn@latest add https://components.aceternal.in/r/choice.json` |
@@ -346,6 +347,8 @@ Treeline follows a landing page by [Ethan](https://x.com/Ethanm876). No connecti
 Platform follows a metro train by [Peter](https://x.com/peterdev934). No connection to the maker, and no code of theirs in it.
 
 Handover follows a meeting planner by [Peter](https://x.com/peterdev934). No connection to the maker, and no code of theirs in it.
+
+Zipup follows a file card by [Keshav](https://x.com/kshvbgde). No connection to the maker, and no code of theirs in it.
 
 ## License
 

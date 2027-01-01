@@ -3250,6 +3250,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "zipup",
+      "type": "registry:component",
+      "title": "Zipup",
+      "description": "A folder with a zip in it. Press the button and the zip runs up: the papers slip back in, the size counts down, and many files become one. Press again and it runs open. Or take the zip and pull it yourself.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/zipup/zipup.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
