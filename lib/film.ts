@@ -13,7 +13,38 @@ function put(el: HTMLInputElement | HTMLTextAreaElement, text: string) {
   el.dispatchEvent(new w.InputEvent("input", { bubbles: true }));
 }
 
+/** A mouse that comes over something, or leaves it. */
+const mouse = (el: Element | null | undefined, type: "pointerover" | "pointerout") => el?.dispatchEvent(new (el.ownerDocument.defaultView as Window & typeof globalThis).PointerEvent(type, { bubbles: true, pointerType: "mouse" }));
+const press = (el: Element | null | undefined, key: string) => el?.dispatchEvent(new (el.ownerDocument.defaultView as Window & typeof globalThis).KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+
 const REELS: Record<string, Reel> = {
+  tearoff: async (doc, wait) => {
+    for (;;) { await wait(700); press(doc.querySelector(".tof-b"), "ArrowRight"); await wait(1000); }
+  },
+  sleeve: async (doc, wait) => {
+    for (;;) { await wait(600); press(doc.querySelector(".slv-b"), "Enter"); await wait(3000); press(doc.querySelector(".slv-b"), "Enter"); await wait(900); }
+  },
+  choice: async (doc, wait) => {
+    for (;;) for (const way of ["ArrowDown", "ArrowUp"]) {
+      const el = doc.querySelectorAll(".chc")[1];
+      await wait(700); press(el, "Enter"); await wait(650);
+      for (let i = 0; i < 2; i++) { press(el, way); await wait(320); }
+      press(el, "Enter"); await wait(500);
+    }
+  },
+  hint: async (doc, wait) => {
+    for (;;) for (const n of [0, 2, 5, 7, 5, 4, 1]) { const el = doc.querySelectorAll(".hnt button")[n]; mouse(el, "pointerover"); await wait(900); }
+  },
+  copylink: async (doc, wait) => {
+    for (;;) { await wait(700); doc.querySelector<HTMLButtonElement>(".cpl")?.click(); await wait(3100); }
+  },
+  crumbs: async (doc, wait) => {
+    for (;;) {
+      for (const n of [1, 2, 4]) { mouse(doc.querySelectorAll(".crb li")[n], "pointerover"); await wait(1000); }
+      doc.querySelectorAll<HTMLButtonElement>(".crb button")[3]?.click(); await wait(1100);
+      for (let i = 0; i < 2; i++) { doc.querySelector<HTMLButtonElement>(".crd")?.click(); await wait(900); }
+    }
+  },
   peek: async (doc, wait) => {
     const at = (el: Element, type: string) => { const r = el.getClientRects()[0]!; el.dispatchEvent(new doc.defaultView!.PointerEvent(type, { bubbles: true, pointerType: "mouse", clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); };
     for (;;) for (const n of [1, 3, 0]) {
@@ -121,7 +152,7 @@ const REELS: Record<string, Reel> = {
 };
 
 /** How large a demo is shown, so that small ones fill the frame too. */
-export const ZOOM: Record<string, number> = { peek: 0.8, bifold: 0.86, textswap: 0.8, linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
+export const ZOOM: Record<string, number> = { tearoff: 0.8, sleeve: 0.95, choice: 0.95, hint: 1.15, copylink: 1.25, crumbs: 0.86, peek: 0.8, bifold: 0.86, textswap: 0.8, linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
 
 /** Starts the film of a demo, and gives back what stops it. */
 export function film(slug: string, doc: Document) {

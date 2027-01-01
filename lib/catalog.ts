@@ -15130,6 +15130,379 @@ export function Example() {
       { q: "Can I use the site inside the window?", a: "Yes. It scrolls and its buttons work." },
     ],
   },
+  {
+    slug: "tearoff",
+    title: "Tearoff",
+    category: "Tactile & product",
+    summary: "A paper calendar. Pull the page and it tears off.",
+    description:
+      "The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow.",
+    file: "registry/tearoff/tearoff.tsx",
+    importFrom: "@/components/tearoff",
+    demo: "/demos/tearoff/",
+    added: "2027-01-01",
+    tags: ["calendar", "date", "paper", "tear", "drag", "3d"],
+    usage: `import { Tearoff } from "@/components/tearoff";
+
+export function Example() {
+  return <Tearoff onChange={(day) => console.log(day)} note={(day) => (day.getDay() === 1 ? "Bins out" : "")} />;
+}`,
+    notes: [
+      "Without a day it starts at today, in the time of the reader.",
+      "Your own pages are measured in cqw: 100cqw is the width of the block, and a page is about 110cqw high.",
+      "A page is drawn in fourteen strips to bend it, so keep your own pages light.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "Date", default: "-", description: "The day on top. Leave it out and it remembers for itself." },
+      { name: "defaultValue", type: "Date", default: "today", description: "The day to start with." },
+      { name: "onChange", type: "(day: Date) => void", default: "-", description: "Called with the next day when a page comes off." },
+      { name: "page", type: "(day: Date) => ReactNode", default: "-", description: "Draws a page of your own." },
+      { name: "note", type: "(day: Date) => ReactNode", default: "-", description: "Small words at the foot of a page." },
+      { name: "locale", type: "string", default: "\"en-GB\"", description: "Language of the weekday and the month." },
+      { name: "size", type: "number", default: "300", description: "Width of the block, in px. It gets smaller when there is less room." },
+      { name: "paper", type: "string", default: "\"#fbfaf6\"", description: "Colour of the pages." },
+      { name: "ink", type: "string", default: "\"#17171a\"", description: "Colour of the words." },
+      { name: "red", type: "string", default: "\"#d3262f\"", description: "Colour of Sundays." },
+      { name: "bar", type: "string", default: "\"#1d1d20\"", description: "Colour of the bar that holds the pages." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Today", description: "Pull the page, or press it.", code: "<Tearoff note={(day) => `Day ${dayOfYear(day)}`} />" },
+      { id: "dark", title: "Dark", description: "Dark paper for a dark page.", code: "<Tearoff paper=\"#26262a\" ink=\"#f4f4f5\" red=\"#ff6b5e\" bar=\"#050506\" />" },
+      { id: "german", title: "Another language", description: "The words follow the locale.", code: "<Tearoff locale=\"de-DE\" bar=\"#1f4d3c\" />" },
+      { id: "page", title: "Your own pages", description: "A supper for every day.", code: "<Tearoff page={(day) => <Supper day={day} />} bar=\"#7a2f1d\" />" },
+    ],
+    howItWorks: [
+      { title: "It bends", body: "The page is fourteen strips hinged to each other. The further down, the more each one bends, so the paper curls from where you hold it." },
+      { title: "It gives", body: "Up to a point it springs back. Pulled further it comes off, with a rough edge that matches the one left under the bar." },
+      { title: "It falls", body: "In your hand it swings behind the pointer. Let go and it drops, keeping the speed you gave it." },
+    ],
+    internals:
+      "One spring and a little gravity, in requestAnimationFrame that stops when nothing moves. The bend itself is CSS 3D transforms.",
+    accessibility: [
+      "It is a button. Enter, Space and the right arrow take a page off, and the left arrow puts one back.",
+      "The new day is read out after each page.",
+      "With reduced motion the page changes at once.",
+    ],
+    faq: [
+      { q: "Can it go backwards?", a: "Yes. Set value to an earlier day, or press the left arrow, and that page comes down over the one on top." },
+      { q: "How do I react to a day?", a: "onChange gives you the new day as a Date when the page comes off." },
+    ],
+  },
+  {
+    slug: "sleeve",
+    title: "Sleeve",
+    category: "Tactile & product",
+    summary: "A record you pull out of its cover.",
+    description:
+      "A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it.",
+    file: "registry/sleeve/sleeve.tsx",
+    importFrom: "@/components/sleeve",
+    demo: "/demos/sleeve/",
+    added: "2027-01-01",
+    tags: ["record", "vinyl", "album", "music", "cover", "drag"],
+    usage: `import { Sleeve } from "@/components/sleeve";
+
+export function Example() {
+  return <Sleeve title="Slow Weather" cover={<img src="/cover.jpg" alt="" />} label={<img src="/label.jpg" alt="" />} onOpenChange={(out) => (out ? play() : pause())} />;
+}`,
+    notes: [
+      "It makes no sound. Start and stop your own player in onOpenChange.",
+      "The cover and the label take any element, and a picture fills them by itself.",
+      "It takes one and a half times the width of the cover, to leave room for the record.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "cover", type: "ReactNode", default: "-", description: "The front of the cover: a picture or anything else, square." },
+      { name: "label", type: "ReactNode", default: "-", description: "The round paper in the middle of the record." },
+      { name: "size", type: "number", default: "380", description: "Side of the cover, in px. It gets smaller when there is less room." },
+      { name: "vinyl", type: "string", default: "\"#141416\"", description: "Colour of the record." },
+      { name: "speed", type: "number", default: "33.3", description: "Turns per minute." },
+      { name: "open", type: "boolean", default: "-", description: "Out of its cover. Leave it out and it remembers for itself." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Starts out of its cover." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "Called when it comes out or goes back." },
+      { name: "title", type: "string", default: "\"Record\"", description: "Name of the record, for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "One record", description: "Pull it out, flick it or press it.", code: "<Sleeve cover={<Cover />} label={<Label />} title=\"Slow Weather\" />" },
+      { id: "dark", title: "Already out", description: "It starts out of its cover, and turning.", code: "<Sleeve cover={<Cover />} label={<Label />} vinyl=\"#232327\" defaultOpen />" },
+      { id: "colour", title: "Coloured vinyl", description: "Any colour, and 45 turns a minute.", code: "<Sleeve cover={<Cover />} label={<Label />} vinyl=\"#d2483a\" speed={45} />" },
+      { id: "crate", title: "Three of them", description: "One at a time: take one out and the other goes back.", code: "<Sleeve cover={<Cover />} open={out === 1} onOpenChange={(o) => setOut(o ? 1 : 0)} />" },
+    ],
+    howItWorks: [
+      { title: "It follows your hand", body: "The record moves with the pointer and gives a little past either end. A flick carries it the rest of the way." },
+      { title: "A heavy platter", body: "It takes a moment to come up to speed and a longer one to run down." },
+      { title: "The lamp stays put", body: "The grooves and the label turn. The shine is a layer above them that does not, which is what makes it look like vinyl." },
+    ],
+    internals:
+      "One spring for the slide and one value for the speed, drawn with transforms. The grooves and the shine are CSS gradients.",
+    accessibility: [
+      "It is a button that says whether the record is out.",
+      "Enter and Space take it out and put it back, and so do the right and left arrows.",
+      "With reduced motion it changes place at once and does not turn.",
+    ],
+    faq: [
+      { q: "Can it play music?", a: "Not by itself. onOpenChange tells you when to start and stop your own audio." },
+      { q: "Does it work by touch?", a: "Yes. Pull sideways with a finger, and up and down still scrolls the page." },
+    ],
+  },
+  {
+    slug: "choice",
+    title: "Choice",
+    category: "Interface",
+    summary: "A select that opens around the line you have.",
+    description:
+      "A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field.",
+    file: "registry/choice/choice.tsx",
+    importFrom: "@/components/choice",
+    demo: "/demos/choice/",
+    added: "2027-01-01",
+    tags: ["select", "dropdown", "form", "input", "listbox", "menu"],
+    usage: `import { Choice } from "@/components/choice";
+
+const bags = [
+  { value: "250", label: "250 g", note: "€9.50" },
+  { value: "500", label: "500 g", note: "€17" },
+];
+
+export function Example() {
+  return <Choice label="Bag" name="bag" options={bags} defaultValue="500" />;
+}`,
+    notes: [
+      "It fills the width it is given, and takes its font from around it.",
+      "Give it a name and it is sent along with a form.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "options", type: "ChoiceOption[]", default: "-", description: "{ value, label, note?, mark? } for each line. The note stands at the end, the mark in front." },
+      { name: "label", type: "string", default: "-", description: "What it is about, for screen readers." },
+      { name: "value", type: "string", default: "-", description: "The chosen one. Leave it out and it remembers for itself." },
+      { name: "defaultValue", type: "string", default: "the first", description: "The one to start with." },
+      { name: "onChange", type: "(value: string) => void", default: "-", description: "Called when another one is chosen." },
+      { name: "height", type: "number", default: "48", description: "Height of the field and of every line, in px." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the field and the list." },
+      { name: "ink", type: "string", default: "\"#17171a\"", description: "Colour of the words." },
+      { name: "accent", type: "string", default: "\"#2563eb\"", description: "Colour behind the line you point at." },
+      { name: "accentInk", type: "string", default: "\"#ffffff\"", description: "Words on that line." },
+      { name: "disabled", type: "boolean", default: "false", description: "Turns it off." },
+      { name: "name", type: "string", default: "-", description: "Its name in a form." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A bag of coffee", description: "With a mark in front, and with a note at the end.", code: "<Choice label=\"Roast\" options={roasts} defaultValue=\"medium\" accent=\"#6b3d1e\" />" },
+      { id: "dark", title: "Dark", description: "A light line on a dark list.", code: "<Choice label=\"Status\" options={states} paper=\"#1c1c20\" ink=\"#f4f4f5\" accent=\"#f4f4f5\" accentInk=\"#17171a\" />" },
+      { id: "long", title: "A long list", description: "It scrolls, and typing finds a city.", code: "<Choice label=\"City\" options={cities} defaultValue=\"Lisbon\" />" },
+      { id: "small", title: "Small", description: "For a toolbar.", code: "<Choice label=\"Sort by\" options={orders} height={38} accent=\"#ececef\" accentInk=\"#17171a\" />" },
+    ],
+    howItWorks: [
+      { title: "Nothing jumps", body: "The list is placed so that the chosen line covers the field to the pixel, and then opens from that line outwards." },
+      { title: "One movement", body: "Press, pull to another line and let go. Or press once to open and again to choose." },
+      { title: "It closes onto your choice", body: "The list shrinks to the line you took while that line slides into the field." },
+    ],
+    internals:
+      "The opening and the closing are two short animations of clip-path. The list is a portal, so nothing around it can cut it off.",
+    accessibility: [
+      "A combobox with a listbox. The focus stays on the field and the line is announced.",
+      "Arrows, Home and End move, Enter and Space choose, Escape closes, and typing jumps to a name.",
+      "With reduced motion it opens and closes at once.",
+    ],
+    faq: [
+      { q: "What if it is near the edge of the screen?", a: "The list moves or scrolls as little as it has to, and stays on the screen." },
+      { q: "Can I choose several?", a: "No, this one is for a single choice. Look at Picker for several." },
+    ],
+  },
+  {
+    slug: "hint",
+    title: "Hint",
+    category: "Interface",
+    summary: "One tooltip for a whole toolbar.",
+    description:
+      "A toolbar with one tooltip for all its buttons. The names stand side by side on one strip and the tooltip is a window onto it, so from button to button it slides, takes the width of the next name and lets the ones between run by.",
+    file: "registry/hint/hint.tsx",
+    importFrom: "@/components/hint",
+    demo: "/demos/hint/",
+    added: "2027-01-01",
+    tags: ["tooltip", "toolbar", "icons", "hover", "shortcut"],
+    usage: `import { Hint } from "@/components/hint";
+
+export function Example() {
+  return (
+    <Hint
+      defaultValue="pen"
+      items={[
+        { id: "move", label: "Move", keys: "V", icon: <MoveIcon /> },
+        { id: "pen", label: "Pen", keys: "P", icon: <PenIcon /> },
+        { id: "note", label: "Leave a comment", keys: "C", gap: true, icon: <NoteIcon /> },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "The keys are only shown. Listen for them yourself.",
+      "Set value to null for plain buttons, where none stays chosen.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "HintItem[]", default: "-", description: "{ id, label, icon, keys?, gap? } for each button." },
+      { name: "value", type: "string | null", default: "-", description: "The chosen tool. Leave it out and the bar remembers for itself. Null for plain buttons." },
+      { name: "defaultValue", type: "string | null", default: "null", description: "The tool to start with." },
+      { name: "onSelect", type: "(id: string) => void", default: "-", description: "Called when a button is pressed." },
+      { name: "side", type: "\"top\" | \"bottom\"", default: "\"top\"", description: "Which side the tooltip is on." },
+      { name: "size", type: "number", default: "44", description: "Size of a button, in px." },
+      { name: "delay", type: "number", default: "320", description: "How long the pointer has to rest before the first tooltip, in ms. The next ones follow at once." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the bar." },
+      { name: "ink", type: "string", default: "\"#17171a\"", description: "Colour of the icons." },
+      { name: "accent", type: "string", default: "\"#2563eb\"", description: "Colour behind the chosen tool." },
+      { name: "tip", type: "string", default: "\"#17171a\"", description: "Colour of the tooltip." },
+      { name: "tipInk", type: "string", default: "\"#ffffff\"", description: "Words in the tooltip." },
+      { name: "label", type: "string", default: "\"Tools\"", description: "Name of the bar, for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Drawing tools", description: "Run over them from left to right.", code: "<Hint items={tools} defaultValue=\"pen\" />" },
+      { id: "dark", title: "Dark", description: "A light tooltip over a dark bar.", code: "<Hint items={tools} paper=\"#1e1e22\" ink=\"#f4f4f5\" tip=\"#f4f4f5\" tipInk=\"#17171a\" accent=\"#7c5cff\" />" },
+      { id: "below", title: "Below the bar", description: "For a bar at the top of the page.", code: "<Hint items={words} value={null} side=\"bottom\" />" },
+      { id: "player", title: "A player", description: "Four large buttons.", code: "<Hint items={player} value={null} size={60} paper=\"#17171a\" ink=\"#ffffff\" />" },
+    ],
+    howItWorks: [
+      { title: "One strip", body: "All the names stand on one strip. The tooltip only shows the part that belongs to the button." },
+      { title: "It waits once", body: "The first tooltip takes a moment, so crossing the bar shows nothing. After that the next one is there at once." },
+      { title: "It stays on the screen", body: "Near the edge the tooltip stops, and the strip moves on under it." },
+    ],
+    internals:
+      "Two CSS transitions, a transform and a clip-path, with the same spring.",
+    accessibility: [
+      "A toolbar with one stop for Tab. The arrows, Home and End move between the buttons.",
+      "The tooltip also shows when a button is reached with the keyboard, and Escape puts it away.",
+      "Each button carries its name and its shortcut, so screen readers do not need the tooltip.",
+    ],
+    faq: [
+      { q: "And on a phone?", a: "A finger cannot point, so the buttons work and the tooltip stays away." },
+      { q: "Can I use my own icons?", a: "Yes, any svg of 20 to 24 px." },
+    ],
+  },
+  {
+    slug: "copylink",
+    title: "CopyLink",
+    category: "Interface",
+    summary: "A copy button that shows what it copied.",
+    description:
+      "A button that shows what it copied. Press it and it opens to the address, a selection runs over it from end to end, and it closes again with a tick.",
+    file: "registry/copylink/copylink.tsx",
+    importFrom: "@/components/copylink",
+    demo: "/demos/copylink/",
+    added: "2027-01-01",
+    tags: ["copy", "clipboard", "share", "button", "link"],
+    usage: `import { CopyLink } from "@/components/copylink";
+
+export function Example() {
+  return <CopyLink value="https://example.com/posts/hello" />;
+}`,
+    notes: [
+      "It copies anything, not only links: a command, a code, an address.",
+      "Where the browser keeps the clipboard shut it says so, and shows no tick.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "string", default: "-", description: "What goes to the clipboard." },
+      { name: "show", type: "string", default: "the address", description: "What is shown of it. Left out, it is the address without https:// and www." },
+      { name: "children", type: "string", default: "\"Copy link\"", description: "The words on the button." },
+      { name: "done", type: "string", default: "\"Copied\"", description: "Word at the end." },
+      { name: "failed", type: "string", default: "\"Could not copy\"", description: "Word if the browser does not allow it." },
+      { name: "size", type: "number", default: "52", description: "Height of the button, in px. Everything else follows." },
+      { name: "paper", type: "string", default: "\"#17171a\"", description: "Colour of the button." },
+      { name: "ink", type: "string", default: "\"#ffffff\"", description: "Colour of the words." },
+      { name: "accent", type: "string", default: "\"#2f6bff\"", description: "Colour of the selection." },
+      { name: "accentInk", type: "string", default: "\"#ffffff\"", description: "Words inside the selection." },
+      { name: "onCopy", type: "(value: string) => void", default: "-", description: "Called when it has been copied." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A link", description: "Press it.", code: "<CopyLink value=\"https://components.aceternal.in/components/peek/\" />" },
+      { id: "light", title: "Your colours", description: "A white button and a yellow selection.", code: "<CopyLink value=\"https://persona.aceternal.in/\" paper=\"#ffffff\" ink=\"#17171a\" accent=\"#ffd23f\" accentInk=\"#17171a\">Share this page</CopyLink>" },
+      { id: "code", title: "A command", description: "Shows something shorter than it copies.", code: "<CopyLink value=\"npx shadcn@latest add ...\" show=\"shadcn add copylink\" done=\"Now paste it\">Copy command</CopyLink>" },
+      { id: "small", title: "Small", description: "For the end of a line.", code: "<CopyLink value=\"https://components.aceternal.in/\" size={40} />" },
+    ],
+    howItWorks: [
+      { title: "It opens to fit", body: "The button takes the width of what it has to say, each time, on a spring that does not bounce." },
+      { title: "A selection", body: "The blue runs from the first letter to the last, as if you had dragged over the text yourself." },
+      { title: "Copied first", body: "The text is on the clipboard the moment you press. The rest only shows you." },
+    ],
+    internals:
+      "Three lines of text on top of each other, moved with CSS transitions.",
+    accessibility: [
+      "A real button, and its result is read out.",
+      "With reduced motion the words change without gliding.",
+    ],
+    faq: [
+      { q: "What about a long link?", a: "Give it a shorter one in show. The whole link is still copied." },
+      { q: "Does it work without https?", a: "Mostly. It falls back to the older way of copying, and tells you if that fails too." },
+    ],
+  },
+  {
+    slug: "crumbs",
+    title: "Crumbs",
+    category: "Scroll & navigation",
+    summary: "Breadcrumbs that never hide behind three dots.",
+    description:
+      "The way to where you are, always whole. When the room runs out no step is hidden behind three dots: the long names give up some of their width, and the one you point at takes it back from the others.",
+    file: "registry/crumbs/crumbs.tsx",
+    importFrom: "@/components/crumbs",
+    demo: "/demos/crumbs/",
+    added: "2027-01-01",
+    tags: ["breadcrumbs", "navigation", "path", "folders", "responsive"],
+    usage: `import { Crumbs } from "@/components/crumbs";
+
+export function Example() {
+  return (
+    <Crumbs
+      items={[
+        { id: "home", label: "Home", href: "/" },
+        { id: "guides", label: "Guides and tutorials", href: "/guides" },
+        { id: "start", label: "Getting started" },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "Give the steps an href for links, or use onSelect for buttons.",
+      "It takes its font and size from around it.",
+      "With very many steps on a very narrow screen, give them icons: those stay when the words have to go.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "Crumb[]", default: "-", description: "{ id, label, icon?, href? } from the top down. The last one is where you are." },
+      { name: "onSelect", type: "(id: string, index: number) => void", default: "-", description: "Called when a step above is pressed." },
+      { name: "ink", type: "string", default: "\"#17171a\"", description: "Colour of the words." },
+      { name: "wash", type: "string", default: "\"#17171a12\"", description: "Colour behind the step you point at." },
+      { name: "label", type: "string", default: "\"You are here\"", description: "Name of the list, for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Folders", description: "Point at a short one. Go up, and down again.", code: "<Crumbs items={path} onSelect={(id, i) => setPath(path.slice(0, i + 1))} />" },
+      { id: "dark", title: "Dark", description: "Light words on a dark panel.", code: "<Crumbs items={path} ink=\"#f4f4f5\" wash=\"#ffffff1a\" />" },
+      { id: "words", title: "Without icons", description: "In a narrow column.", code: "<Crumbs items={steps} style={{ fontSize: 16 }} />" },
+      { id: "large", title: "Large", description: "It follows the size of the text.", code: "<Crumbs items={steps} ink=\"#3b2a00\" wash=\"#3b2a0018\" style={{ fontSize: 26 }} />" },
+    ],
+    howItWorks: [
+      { title: "The longest give first", body: "Everybody gets what they need while there is room. Then the widest names shrink until all of them fit." },
+      { title: "Borrowed width", body: "The step you point at opens to its full name, and the others make room for it. Where you are is the last to give way." },
+      { title: "Steps come and go", body: "A new step grows at the end. Steps you leave close up." },
+    ],
+    internals:
+      "It measures the names once and shares out the width. CSS transitions do the rest.",
+    accessibility: [
+      "A nav with an ordered list, and the last step is marked as the current page.",
+      "Every step can be reached with Tab, and opens when it is.",
+      "With reduced motion the widths change at once.",
+    ],
+    faq: [
+      { q: "What happens on a phone?", a: "The steps above shrink to their icon or their first letter, so the name of where you are has the room." },
+      { q: "Does it work with Next.js links?", a: "The href makes a plain link. For a change of page without a reload, leave it out and use your router in onSelect." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
@@ -15146,4 +15519,4 @@ export const bySlug = (slug: string) => CATALOG.find((e) => e.slug === slug);
 export const HOW_MANY = `${Math.floor(CATALOG.length / 50) * 50}+`;
 
 /** How many of the latest are marked as new. */
-export const NEW = 3;
+export const NEW = 6;

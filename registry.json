@@ -3040,6 +3040,90 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "tearoff",
+      "type": "registry:component",
+      "title": "Tearoff",
+      "description": "The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/tearoff/tearoff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sleeve",
+      "type": "registry:component",
+      "title": "Sleeve",
+      "description": "A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/sleeve/sleeve.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "choice",
+      "type": "registry:component",
+      "title": "Choice",
+      "description": "A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/choice/choice.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hint",
+      "type": "registry:component",
+      "title": "Hint",
+      "description": "A toolbar with one tooltip for all its buttons. The names stand side by side on one strip and the tooltip is a window onto it, so from button to button it slides, takes the width of the next name and lets the ones between run by.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/hint/hint.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "copylink",
+      "type": "registry:component",
+      "title": "CopyLink",
+      "description": "A button that shows what it copied. Press it and it opens to the address, a selection runs over it from end to end, and it closes again with a tick.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/copylink/copylink.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "crumbs",
+      "type": "registry:component",
+      "title": "Crumbs",
+      "description": "The way to where you are, always whole. When the room runs out no step is hidden behind three dots: the long names give up some of their width, and the one you point at takes it back from the others.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/crumbs/crumbs.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
