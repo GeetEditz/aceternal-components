@@ -173,6 +173,7 @@ Free and open source under MIT. Published one at a time.
 | [**Pane**](https://components.aceternal.in/components/pane/) | A window for the inside of a page, with three lights in a metal capsule. Red closes it, yellow pours the window down into the capsule like a genie, and green lets it fill the room it is in. Take it by the top to move it. | `npx shadcn@latest add https://components.aceternal.in/r/pane.json` |
 | [**Pebbles**](https://components.aceternal.in/components/pebbles/) | Everything you have on one screen, as pebbles that fit together. What is in the middle is large, and towards the edges it all gets smaller but never ends. Search, and what matches rolls to the middle. Hold a pebble and carry it to another group. | `npx shadcn@latest add https://components.aceternal.in/r/pebbles.json` |
 | [**Admit**](https://components.aceternal.in/components/admit/) | A ticket that can be shown to friends without giving it away. Pinch it, pull it shut or press it, and the part with the code folds in on itself, as paper does. The button below then shares the evening and not the code. | `npx shadcn@latest add https://components.aceternal.in/r/admit.json` |
+| [**NewFolder**](https://components.aceternal.in/components/newfolder/) | Folders side by side, and after the last one the outline of the next. Press it and it becomes a folder there and then, with a field for its name on the front. What you put in rises from behind the frosted front, and looks out further when you point at it. | `npx shadcn@latest add https://components.aceternal.in/r/newfolder.json` |
 | [**Tearoff**](https://components.aceternal.in/components/tearoff/) | The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow. | `npx shadcn@latest add https://components.aceternal.in/r/tearoff.json` |
 | [**Sleeve**](https://components.aceternal.in/components/sleeve/) | A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it. | `npx shadcn@latest add https://components.aceternal.in/r/sleeve.json` |
 | [**Choice**](https://components.aceternal.in/components/choice/) | A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field. | `npx shadcn@latest add https://components.aceternal.in/r/choice.json` |
@@ -334,6 +335,8 @@ BusyTimes from Google Maps and MoodSlider from Instagram. The same goes for thes
 Pebbles follows "non-euclidean ui" by [Reed](https://x.com/reedgrenager). No connection to the maker, and no code of theirs in it.
 
 Admit follows a folding ticket by [Peter](https://x.com/peterdev934). No connection to the maker, and no code of theirs in it.
+
+NewFolder follows a folder by [Kadir](https://x.com/kadircalik). No connection to the maker, and no code of theirs in it.
 
 ## License
 

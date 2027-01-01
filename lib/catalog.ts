@@ -15840,6 +15840,71 @@ export function Example() {
       { q: "Can it share a picture?", a: "Not by itself. Use onShare, which tells you whether the code should be in it." },
     ],
   },
+  {
+    slug: "newfolder",
+    title: "NewFolder",
+    category: "Interface",
+    summary: "Making a folder, without a dialog.",
+    description:
+      "Folders side by side, and after the last one the outline of the next. Press it and it becomes a folder there and then, with a field for its name on the front. What you put in rises from behind the frosted front, and looks out further when you point at it.",
+    file: "registry/newfolder/newfolder.tsx",
+    importFrom: "@/components/newfolder",
+    demo: "/demos/newfolder/",
+    added: "2027-01-01",
+    tags: ["folder", "files", "create", "grid", "collection", "frosted"],
+    usage: `import { NewFolder } from "@/components/newfolder";
+
+export function Example() {
+  return (
+    <NewFolder
+      defaultFolders={[{ id: "coast", name: "Coast by bus", works: [<img key="1" src="/boat.jpg" alt="" />] }]}
+      onCreate={(name) => console.log(name)}
+    />
+  );
+}`,
+    notes: [
+      "Works are pictures or anything else that fills a small card. The last three look out.",
+      "Hold folders yourself and add the new one at the end when onCreate is called. Or leave it out and it remembers for itself.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "folders", type: "Folder[]", default: "-", description: "From first to last: id, name, works and count. Leave it out and it remembers for itself." },
+      { name: "defaultFolders", type: "Folder[]", default: "[]", description: "What is there at the start." },
+      { name: "onCreate", type: "(name: string) => void", default: "-", description: "A name was given." },
+      { name: "onOpen", type: "(folder: Folder) => void", default: "-", description: "A folder was pressed." },
+      { name: "label", type: "string", default: "\"New folder\"", description: "Words on the outline." },
+      { name: "placeholder", type: "string", default: "\"Name\"", description: "Words in the empty field." },
+      { name: "create, cancel", type: "string", default: "\"Create\", \"Cancel\"", description: "Words on the two buttons." },
+      { name: "count", type: "(n: number) => string", default: "-", description: "Words under the name." },
+      { name: "size", type: "number", default: "300", description: "Width of a folder, in px. It gets smaller when there is less room." },
+      { name: "paper, back", type: "string", default: "\"#f3f3f3\", \"#dfdfdf\"", description: "Colours of the front and the back." },
+      { name: "ink", type: "string", default: "\"#0b0b0c\"", description: "Colour of the words." },
+      { name: "accent, accentInk", type: "string", default: "\"#0b0b0c\", \"#ffffff\"", description: "Colours of the button." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Postcards", description: "Make a trip, and the postcards arrive.", code: "<NewFolder folders={trips} onCreate={make} label=\"New trip\" placeholder=\"Where to?\" />" },
+      { id: "dark", title: "Dark", description: "Dark card, light button.", code: "<NewFolder folders={trips} onCreate={make} paper=\"#2c2c31\" back=\"#45454c\" ink=\"#f5f5f6\" accent=\"#f5f5f6\" accentInk=\"#17171a\" />" },
+      { id: "colour", title: "Yellow card", description: "The colour of old paper folders.", code: "<NewFolder folders={trips} onCreate={make} paper=\"#ffe9b0\" back=\"#f5b93a\" ink=\"#3b2500\" accent=\"#3b2500\" accentInk=\"#ffe9b0\" />" },
+      { id: "small", title: "Small", description: "Several in a row.", code: "<NewFolder folders={trips} onCreate={make} size={200} />" },
+    ],
+    howItWorks: [
+      { title: "The outline is the folder", body: "Nothing opens over the page. The dashed outline fills in, and its front comes up with the field on it." },
+      { title: "The name goes to its place", body: "After you press Create, the name you typed glides from the field to where names stand, and a new outline appears." },
+      { title: "Things rise from behind", body: "Each work comes up behind the frosted front, which takes on a little of its colour." },
+    ],
+    internals:
+      "A list in a CSS grid, CSS transitions, and a backdrop blur for the front.",
+    accessibility: [
+      "A list of buttons, each with the name and what is in it.",
+      "Enter creates and Escape goes back. The focus moves into the field and on to the next outline.",
+      "With reduced motion everything is in its place at once.",
+    ],
+    faq: [
+      { q: "Can I save them?", a: "Yes. Hold folders yourself, and send the name from onCreate to your server." },
+      { q: "What if the name is empty?", a: "The field shakes and waits. Nothing is created." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

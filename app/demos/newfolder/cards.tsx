@@ -1,0 +1,16 @@
+import type { ReactNode } from "react";
+
+/* Postcards, drawn for this page. */
+const P = ({ bg, children }: { bg: string; children: ReactNode }) => <svg viewBox="0 0 272 206" preserveAspectRatio="xMidYMid slice" style={{ background: bg }} aria-hidden>{children}</svg>;
+
+export const CARDS: ReactNode[] = [
+  <P key={0} bg="#1f6fd6"><circle cx="206" cy="48" r="24" fill="#ffe08a" /><path d="M0 108c34-12 54 10 90 0s60-12 92 0 60 8 90-2v100H0z" fill="#0d3f93" /><path d="M0 146c40-14 60 8 100-2s70-8 100 2 50 4 72-4v64H0z" fill="#082a66" /><path d="m70 96 46-62v62zM122 96V44l30 52z" fill="#fff" /><path d="M58 102h104l-16 18H74z" fill="#ff5a3c" /></P>,
+  <P key={1} bg="#ffcf4a"><path d="M36 206V84h52v122zM100 206V54h60v152zM172 206V98h56v108z" fill="#e2432a" /><path d="M36 84 62 58l26 26zM100 54l30-30 30 30zM172 98l28-28 28 28z" fill="#8d1f16" /><path d="M54 104h16v22H54zM122 78h16v24h-16zM122 122h16v24h-16zM192 118h16v22h-16z" fill="#ffcf4a" /></P>,
+  <P key={2} bg="#f3efe4"><path d="M118 70h36l16 136h-68z" fill="#fff" /><path d="M115 96h42l4 30h-50zM108 152h56l4 30h-64z" fill="#d7322b" /><path d="M116 44h40v28h-40z" fill="#16324a" /><path d="M110 44l26-22 26 22z" fill="#d7322b" /><path d="M156 50l116-22v56L156 66z" fill="#ffd34d" opacity=".8" /><path d="M0 184h272v22H0z" fill="#1c6a8a" /></P>,
+  <P key={3} bg="#17332b"><circle cx="58" cy="50" r="19" fill="#fdf3d0" /><path d="m0 206 74-120 54 74 44-104 100 150z" fill="#2c6b52" /><path d="m172 56 30 46-20-8-14 14-16-10z" fill="#fff" /><path d="m0 206 30-44 30 44zM52 206l26-40 26 40zM200 206l34-52 38 52z" fill="#0c201a" /></P>,
+  <P key={4} bg="#ff8a5c"><circle cx="136" cy="104" r="56" fill="#ffe3b0" /><path d="M0 134h272v72H0z" fill="#a8324a" /><path d="M20 128h168v32H20z" fill="#fff" /><path d="M188 128h30c14 0 22 18 22 32h-52z" fill="#fff" /><path d="M32 136h20v12H32zM62 136h20v12H62zM92 136h20v12H92zM122 136h20v12h-20zM152 136h20v12h-20zM202 136h14l7 12h-21z" fill="#a8324a" /><path d="M0 166h272v4H0z" fill="#5c1830" /></P>,
+  <P key={5} bg="#8fd3c8"><path d="M136 206V92" stroke="#7a4a1e" strokeWidth="10" /><path d="M136 94c-40-34-76-22-88 8 34-14 60-10 88-8zM136 94c40-34 76-22 88 8-34-14-60-10-88-8zM136 94c-18-44-50-54-72-40 32 4 54 18 72 40zM136 94c18-44 50-54 72-40-32 4-54 18-72 40z" fill="#0f7a5a" /><path d="M0 186c60-22 200-22 272 0v20H0z" fill="#ffe2a3" /></P>,
+  <P key={6} bg="#2b1f66"><path d="M40 20h3M88 48h3M222 30h3M190 66h3M30 82h3M248 88h3" stroke="#fff" strokeWidth="4" strokeLinecap="round" /><path d="M84 206 136 84l52 122z" fill="#ff9f43" /><path d="M136 84 188 206h-30L136 130l-22 76H84z" fill="#d96f1d" /><path d="M0 190h272v16H0z" fill="#130d36" /></P>,
+  <P key={7} bg="#f6c8d8"><path d="M20 206V112c0-64 104-64 104 0v94zM148 206V112c0-64 104-64 104 0v94z" fill="#7d2248" /><path d="M36 206v-90c0-44 72-44 72 0v90zM164 206v-90c0-44 72-44 72 0v90z" fill="#f4769f" /><path d="M0 176h272v30H0z" fill="#2f7fb8" /></P>,
+  <P key={8} bg="#e8f1f6"><path d="M0 128 60 84l40 30 52-62 60 66 60-34v122H0z" fill="#9dc3da" /><path d="M0 160c60-30 110 18 160 0s80-20 112-6v52H0z" fill="#fff" /><path d="M118 128h52v38h-52z" fill="#b3261e" /><path d="m108 130 36-32 36 32z" fill="#40100c" /><path d="M138 142h14v24h-14z" fill="#ffd56a" /></P>,
+];

@@ -3194,6 +3194,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "newfolder",
+      "type": "registry:component",
+      "title": "NewFolder",
+      "description": "Folders side by side, and after the last one the outline of the next. Press it and it becomes a folder there and then, with a field for its name on the front. What you put in rises from behind the frosted front, and looks out further when you point at it.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/newfolder/newfolder.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

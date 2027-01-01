@@ -18,6 +18,17 @@ const mouse = (el: Element | null | undefined, type: "pointerover" | "pointerout
 const press = (el: Element | null | undefined, key: string) => el?.dispatchEvent(new (el.ownerDocument.defaultView as Window & typeof globalThis).KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
 
 const REELS: Record<string, Reel> = {
+  newfolder: async (doc, wait) => {
+    for (const name of ["Night trains", "By the lake"]) {
+      await wait(1000);
+      const all = doc.querySelectorAll<HTMLButtonElement>(".nfo-n"); all[all.length - 1]?.click();
+      await wait(700);
+      for (let i = 1; i <= name.length; i++) { const el = doc.querySelector<HTMLInputElement>(".nfo input"); if (el) put(el, name.slice(0, i)); await wait(55); }
+      await wait(350);
+      doc.querySelector<HTMLFormElement>(".nfo form")?.requestSubmit();
+      await wait(3600);
+    }
+  },
   admit: async (doc, wait) => {
     for (;;) { await wait(900); press(doc.querySelector(".adm-t"), "Enter"); await wait(1100); }
   },
@@ -183,7 +194,7 @@ const REELS: Record<string, Reel> = {
 };
 
 /** How large a demo is shown, so that small ones fill the frame too. */
-export const ZOOM: Record<string, number> = { admit: 0.82, pebbles: 0.8, pane: 0.8, daykeys: 1.05, savedate: 1.15, tearoff: 0.8, sleeve: 0.95, choice: 0.95, hint: 1.15, copylink: 1.25, crumbs: 0.86, peek: 0.8, bifold: 0.86, textswap: 0.8, linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
+export const ZOOM: Record<string, number> = { newfolder: 0.85, admit: 0.82, pebbles: 0.8, pane: 0.8, daykeys: 1.05, savedate: 1.15, tearoff: 0.8, sleeve: 0.95, choice: 0.95, hint: 1.15, copylink: 1.25, crumbs: 0.86, peek: 0.8, bifold: 0.86, textswap: 0.8, linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
 
 /** Starts the film of a demo, and gives back what stops it. */
 export function film(slug: string, doc: Document) {
