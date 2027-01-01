@@ -15629,7 +15629,7 @@ export function Example() {
     category: "Interface",
     summary: "A window with three lights that really work.",
     description:
-      "A window for the inside of a page, with three lights in a metal capsule. Red closes it, yellow folds the whole window into the capsule, and green lets it fill the room it is in. Take it by the top to move it.",
+      "A window for the inside of a page, with three lights in a metal capsule. Red closes it, yellow pours the window down into the capsule like a genie, and green lets it fill the room it is in. Take it by the top to move it.",
     file: "registry/pane/pane.tsx",
     importFrom: "@/components/pane",
     demo: "/demos/pane/",
@@ -15659,6 +15659,8 @@ export function Example() {
       { name: "state", type: "\"normal\" | \"small\" | \"full\"", default: "-", description: "Leave it out and it remembers for itself." },
       { name: "defaultState", type: "\"normal\" | \"small\" | \"full\"", default: "\"normal\"", description: "How it starts." },
       { name: "onStateChange", type: "(state: PaneState) => void", default: "-", description: "Called when it folds, fills or comes back." },
+      { name: "fold", type: "\"genie\" | \"capsule\"", default: "\"genie\"", description: "What yellow does: pour the window into a capsule at the foot of the room, or fold it up where it stands." },
+      { name: "duration", type: "number", default: "620", description: "How long the pouring takes, in ms." },
       { name: "size", type: "number", default: "44", description: "Height of the capsule, in px." },
       { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the window." },
       { name: "ink", type: "string", default: "\"#17171a\"", description: "Colour of the words." },
@@ -15668,15 +15670,15 @@ export function Example() {
       { id: "default", title: "A list", description: "Try all three lights, and move it by its top.", code: "<Pane title=\"Sunday\" width={500}><Songs /></Pane>" },
       { id: "dark", title: "Dark", description: "The capsule stays metal.", code: "<Pane title=\"Sunday\" paper=\"#1c1c20\" ink=\"#f4f4f5\"><Songs /></Pane>" },
       { id: "note", title: "A note", description: "Small, on yellowish paper.", code: "<Pane title=\"For Jonas\" width={380} height={300} size={36} paper=\"#fffdf4\">...</Pane>" },
-      { id: "folded", title: "Folded up", description: "It starts as a capsule. Yellow unfolds it.", code: "<Pane title=\"Sunday\" defaultState=\"small\"><Songs /></Pane>" },
+      { id: "folded", title: "Folded where it stands", description: "Without the genie. It starts as a capsule, and yellow unfolds it.", code: "<Pane title=\"Sunday\" fold=\"capsule\" defaultState=\"small\"><Songs /></Pane>" },
     ],
     howItWorks: [
-      { title: "Into the capsule", body: "The window shrinks around the capsule until nothing else is left, and grows out of it again in the same place." },
+      { title: "Into the capsule", body: "The window is drawn down to the foot of its room, narrow end first, and only the capsule is left there. Move the capsule where you like: the window comes back out of it to where it was." },
       { title: "It fills its room", body: "Green takes it from edge to edge, and back to where it was. Two presses on the top do the same." },
       { title: "It stays inside", body: "You can push it to any side, but not out. When the room gets smaller, it moves along." },
     ],
     internals:
-      "CSS transitions on size and place, and a few lines for the dragging.",
+      "CSS transitions on size and place. For the genie, the window is cut into thin strips that each go their own way.",
     accessibility: [
       "A dialog with its title as its name, which does not lock the page around it.",
       "The lights are buttons with names. With one of them in focus, the arrow keys move the window.",

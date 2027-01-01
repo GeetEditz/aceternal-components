@@ -32,7 +32,7 @@ export function PaneDemo() {
     <DemoMain style={{ height: "var(--tile, 100vh)", boxSizing: "border-box", padding: "clamp(16px, 4vw, 40px)", background: PAGE[v], color: dark ? "#f4f4f5" : "#17171a", fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}>
       <div style={{ position: "relative", height: "100%" }}>
         <button type="button" data-again onClick={() => { setState("normal"); setOpen(true); }} style={{ position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", height: 46, padding: "0 20px", border: 0, borderRadius: 23, background: dark ? "#f4f4f5" : "#17171a", color: dark ? "#17171a" : "#fff", font: "inherit", fontSize: 16, fontWeight: 560, whiteSpace: "nowrap", cursor: "pointer", opacity: open ? 0 : 1, visibility: open ? "hidden" : "visible", transition: "opacity .25s .1s" }}>Open it again</button>
-        {v === "default" || v === "folded" ? <Pane {...all} title="Sunday" width={500} height={340}><Songs line="#17171a14" /></Pane> : null}
+        {v === "default" || v === "folded" ? <Pane {...all} fold={v === "folded" ? "capsule" : "genie"} title="Sunday" width={500} height={340}><Songs line="#17171a14" /></Pane> : null}
         {v === "dark" ? <Pane {...all} title="Sunday" width={500} height={340} paper="#1c1c20" ink="#f4f4f5"><Songs line="#ffffff1a" /></Pane> : null}
         {v === "note" ? (
           <Pane {...all} title="For Jonas" width={380} height={300} size={36} paper="#fffdf4">

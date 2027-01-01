@@ -3157,7 +3157,7 @@
       "name": "pane",
       "type": "registry:component",
       "title": "Pane",
-      "description": "A window for the inside of a page, with three lights in a metal capsule. Red closes it, yellow folds the whole window into the capsule, and green lets it fill the room it is in. Take it by the top to move it.",
+      "description": "A window for the inside of a page, with three lights in a metal capsule. Red closes it, yellow pours the window down into the capsule like a genie, and green lets it fill the room it is in. Take it by the top to move it.",
       "author": "GeetEditz <https://components.aceternal.in>",
       "dependencies": [],
       "files": [
