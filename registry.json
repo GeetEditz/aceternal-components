@@ -3418,6 +3418,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "drip",
+      "type": "registry:component",
+      "title": "Drip",
+      "description": "A round button with a menu inside. Press it and a drop falls out, fills up and is the panel. Close it and everything runs back up into the button.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/drip/drip.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

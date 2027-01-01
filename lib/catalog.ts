@@ -16892,6 +16892,71 @@ export function Example() {
       { q: "Can it hold icons?", a: "Yes, a label can be anything. Icons take the colour of the words." },
     ],
   },
+  {
+    slug: "drip",
+    title: "Drip",
+    category: "Interface",
+    summary: "A button that drips open into a menu.",
+    description:
+      "A round button with a menu inside. Press it and a drop falls out, fills up and is the panel. Close it and everything runs back up into the button.",
+    file: "registry/drip/drip.tsx",
+    importFrom: "@/components/drip",
+    demo: "/demos/drip/",
+    added: "2027-01-02",
+    tags: ["menu", "button", "liquid", "gooey", "dropdown", "morph"],
+    usage: `import { Drip } from "@/components/drip";
+
+export function Example() {
+  return (
+    <Drip
+      title="Create"
+      items={[{ id: "page", label: "Page" }, { id: "board", label: "Board" }, { id: "upload", label: "Upload" }]}
+      onSelect={(item) => console.log(item.id)}
+    />
+  );
+}`,
+    notes: [
+      "After a liquid toggle by Yash Anand (@yashanand167 on X). The code here is written from scratch.",
+      "The panel lies over what is below it and moves nothing on your page.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "title", type: "string", default: "-", description: "Name of the button, and the heading of the panel." },
+      { name: "items", type: "DripItem[]", default: "-", description: "id, label, mark and disabled. The mark in front is a number if you give none." },
+      { name: "icon", type: "ReactNode", default: "a star", description: "What is on the button." },
+      { name: "onSelect", type: "(item: DripItem) => void", default: "-", description: "A line was chosen. The panel closes by itself." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Starts open." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "It was opened or closed." },
+      { name: "size, width", type: "number", default: "52, 276", description: "Across the button, and across the panel, in px." },
+      { name: "align", type: "string", default: "\"center\"", description: "center, left or right: the edge of the button the panel keeps to." },
+      { name: "ink, paper", type: "string", default: "black, white", description: "Colour of the liquid, and of what is on it." },
+      { name: "speed", type: "number", default: "1", description: "2 is twice as fast." },
+      { name: "dark", type: "boolean", default: "false", description: "For a dark page." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "In the middle", description: "Press the star.", code: "<Drip title=\"Random things\" items={items} />" },
+      { id: "dark", title: "Dark", description: "White ink on a dark page.", code: "<Drip dark title=\"Random things\" items={items} />" },
+      { id: "colour", title: "Colour", description: "With your own icon and ink.", code: "<Drip ink=\"#f0502a\" icon={<Plus />} title=\"Create\" items={items} />" },
+      { id: "side", title: "At the side", description: "Opens to the left, for the right corner of a page.", code: "<Drip align=\"right\" width={250} title=\"Random things\" items={items} />" },
+    ],
+    howItWorks: [
+      { title: "The drop goes first", body: "It falls ahead with a neck behind it. The body follows, gets wide and swallows it." },
+      { title: "Round before square", body: "While it grows it stays as round as it can. The corners come at the very end." },
+      { title: "It can turn round", body: "Close it half way and it goes back from there, without a jump." },
+    ],
+    internals:
+      "Three boxes under an SVG filter, moved frame by frame, and a panel cut to the same shape.",
+    accessibility: [
+      "A real menu button: Enter opens it, the arrow keys move, Escape closes.",
+      "Afterwards the focus is back on the button.",
+      "With reduced motion the panel opens at once.",
+    ],
+    faq: [
+      { q: "What closes it?", a: "Choosing something, the cross, Escape, or a press anywhere else." },
+      { q: "Can it open upwards?", a: "Not yet. It falls, as drops do." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

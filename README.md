@@ -189,6 +189,7 @@ Free and open source under MIT. Published one at a time.
 | [**Ditto**](https://components.aceternal.in/components/ditto/) | Copy cards, one for each tool. Point at one and pixels spread from under your hand. Press it and a ring runs out, and the loose pixels fly together into a tick. | `npx shadcn@latest add https://components.aceternal.in/r/ditto.json` |
 | [**Runway**](https://components.aceternal.in/components/runway/) | How long your agents still last. It says in one sentence which one runs out first and where there is room. Open one to see its limits, let it go on with extra usage, or switch to another. | `npx shadcn@latest add https://components.aceternal.in/r/runway.json` |
 | [**Meld**](https://components.aceternal.in/components/meld/) | Tabs with a drop of ink for a thumb. Press another tab and the drop stretches, gets thin in the middle and flows over. The words turn white exactly where the ink is. | `npx shadcn@latest add https://components.aceternal.in/r/meld.json` |
+| [**Drip**](https://components.aceternal.in/components/drip/) | A round button with a menu inside. Press it and a drop falls out, fills up and is the panel. Close it and everything runs back up into the button. | `npx shadcn@latest add https://components.aceternal.in/r/drip.json` |
 | [**Tearoff**](https://components.aceternal.in/components/tearoff/) | The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow. | `npx shadcn@latest add https://components.aceternal.in/r/tearoff.json` |
 | [**Sleeve**](https://components.aceternal.in/components/sleeve/) | A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it. | `npx shadcn@latest add https://components.aceternal.in/r/sleeve.json` |
 | [**Choice**](https://components.aceternal.in/components/choice/) | A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field. | `npx shadcn@latest add https://components.aceternal.in/r/choice.json` |
@@ -376,6 +377,8 @@ Ditto follows a copy card by [Soumyadip](https://x.com/soumyadipdzign). No conne
 Runway follows an agent usage card by [stoic](https://x.com/stoicdesignn). No connection to the maker, and no code of theirs in it.
 
 Meld follows liquid tabs by [Yash Anand](https://x.com/yashanand167). No connection to the maker, and no code of theirs in it.
+
+Drip follows a liquid toggle by [Yash Anand](https://x.com/yashanand167). No connection to the maker, and no code of theirs in it.
 
 ## License
 
