@@ -3278,6 +3278,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "vellum",
+      "type": "registry:component",
+      "title": "Vellum",
+      "description": "A letter in an envelope so thin that what is in it shows through. Press it: the string falls, the flap with the seal lifts, the card comes up, and the stamps and the tag land beside it. Then the pieces are yours to move.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/vellum/vellum.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

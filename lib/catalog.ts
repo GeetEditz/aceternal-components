@@ -16219,6 +16219,71 @@ export function Example() {
       { q: "Does it work on any background?", a: "Yes on light and dark plain ones. The glow is a tint and needs a little room around it." },
     ],
   },
+  {
+    slug: "vellum",
+    title: "Vellum",
+    category: "Tactile & product",
+    summary: "A letter you can almost read.",
+    description:
+      "A letter in an envelope so thin that what is in it shows through. Press it: the string falls, the flap with the seal lifts, the card comes up, and the stamps and the tag land beside it. Then the pieces are yours to move.",
+    file: "registry/vellum/vellum.tsx",
+    importFrom: "@/components/vellum",
+    demo: "/demos/vellum/",
+    added: "2027-01-01",
+    tags: ["envelope", "letter", "invitation", "card", "stamp", "wax seal"],
+    usage: `import { Vellum } from "@/components/vellum";
+
+export function Example() {
+  return (
+    <div style={{ maxWidth: 460, background: "#1b1d1a" }}>
+      <Vellum
+        seal="27"
+        card={<h2>First swim of the year</h2>}
+        pieces={[{ kind: "stamp", x: 24, y: 100, w: 32, h: 24, turn: -5, children: <img src="/pool.jpg" alt="" /> }]}
+      />
+    </div>
+  );
+}`,
+    notes: [
+      "After a New Year's card by hun (@hu_uu_un on X). The code here is written from scratch, and none of their drawings are in it.",
+      "It is made for a dark page. The paper is a thin white, and needs something dark behind it.",
+      "It is half as high again as it is wide. Sizes of pieces are hundredths of the width, so it looks the same on every screen. In your own content, use cqw for type.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "card", type: "ReactNode", default: "-", description: "What is on the card, 86 wide and 59 high in hundredths of the width." },
+      { name: "pieces", type: "VellumPiece[]", default: "[]", description: "What comes with it: kind (stamp or tag), x, y, w, h, turn, paper and children." },
+      { name: "seal", type: "ReactNode", default: "-", description: "Pressed into the wax. Two letters fit." },
+      { name: "color", type: "string", default: "\"#a8182a\"", description: "Colour of the wax and the string." },
+      { name: "paper", type: "string", default: "\"#f6f2e2\"", description: "Colour of the card and the pieces." },
+      { name: "label", type: "string", default: "\"A letter. Open it\"", description: "What it is, for screen readers." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Starts with everything out." },
+      { name: "onChange", type: "(open: boolean) => void", default: "-", description: "It is being opened, or put back." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "First swim", description: "A card, four stamps and a tag.", code: "<Vellum seal=\"27\" card={card} pieces={pieces} />" },
+      { id: "colour", title: "Orange wax", description: "Another seal, another journey.", code: "<Vellum seal=\"M\" color=\"#c8660f\" card={card} pieces={stamps} />" },
+      { id: "card", title: "Only a card", description: "An invitation, with nothing else in it.", code: "<Vellum seal=\"A\" color=\"#3557c8\" card={card} />" },
+      { id: "open", title: "Opened", description: "Everything is out from the start.", code: "<Vellum defaultOpen seal=\"27\" card={card} pieces={pieces} />" },
+    ],
+    howItWorks: [
+      { title: "One thing after the other", body: "String, flap, card, pieces. Each begins when the one before has got out of its way." },
+      { title: "You see through it", body: "The front blurs what is behind it. Where the flap is up, the card is sharp." },
+      { title: "It goes back", body: "Put it back and the same happens the other way round, down to the string." },
+    ],
+    internals:
+      "Steps in CSS, with a backdrop blur for the paper and a few lines for the falling string.",
+    accessibility: [
+      "The envelope is a button. Enter opens it, and a second button puts everything back.",
+      "What is on the card is hidden from screen readers until it is out.",
+      "With reduced motion it is open or shut at once.",
+    ],
+    faq: [
+      { q: "Can I send it to somebody?", a: "It is a component for your page. Put it on a page of its own and send the link." },
+      { q: "Can I have more pieces?", a: "Yes, as many as fit. Give each its place, its size and how it lies." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
