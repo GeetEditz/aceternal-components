@@ -3334,6 +3334,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "scratch",
+      "type": "registry:component",
+      "title": "Scratch",
+      "description": "Something under a layer of silver. Rub it off with a finger or the mouse: the foil comes away in crumbs, and once most of it is gone the rest lets go by itself.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/scratch/scratch.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

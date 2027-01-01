@@ -16481,6 +16481,67 @@ export function Example() {
       { q: "Can two shades have the same colour?", a: "Better not. A colour is how it knows which one is chosen." },
     ],
   },
+  {
+    slug: "scratch",
+    title: "Scratch",
+    category: "Tactile & product",
+    summary: "Something under a layer of silver.",
+    description:
+      "Something under a layer of silver. Rub it off with a finger or the mouse: the foil comes away in crumbs, and once most of it is gone the rest lets go by itself.",
+    file: "registry/scratch/scratch.tsx",
+    importFrom: "@/components/scratch",
+    demo: "/demos/scratch/",
+    added: "2027-01-01",
+    tags: ["scratch card", "reveal", "coupon", "foil", "canvas", "gift"],
+    usage: `import { Scratch } from "@/components/scratch";
+
+export function Example() {
+  return (
+    <Scratch style={{ borderRadius: 16 }} onReveal={() => console.log("revealed")}>
+      <div style={{ height: 150, background: "#1f7a4d", color: "#fff" }}>Sourdough</div>
+    </Scratch>
+  );
+}`,
+    notes: [
+      "The foil covers what you put in it, and takes its size and its corners.",
+      "What is under it is in your page all the time. If it is worth money, fetch it in onReveal and check it on your server.",
+      "To start again, give it a new key.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "What is under the foil." },
+      { name: "hint", type: "string", default: "\"Scratch here\"", description: "Words on the foil." },
+      { name: "enough", type: "number", default: "0.52", description: "How much has to be gone before the rest lets go, 0 to 1." },
+      { name: "onReveal", type: "() => void", default: "-", description: "The foil is gone." },
+      { name: "coin", type: "number", default: "42", description: "Width of the coin, in px." },
+      { name: "foil", type: "[string, string, string]", default: "\"#a9adb5\", \"#c9ccd2\", \"#eef0f3\"", description: "Colours of the foil, from dark to light." },
+      { name: "foilInk", type: "string", default: "\"#6d727b\"", description: "Colour of the words on it." },
+      { name: "label", type: "string", default: "\"Scratch to reveal\"", description: "What it is, for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The tenth loaf", description: "Rub the silver off.", code: "<Scratch onReveal={done}><Prize /></Scratch>" },
+      { id: "gold", title: "Gold", description: "Another foil.", code: "<Scratch foil={[\"#b98a2c\", \"#dcb353\", \"#f7e2a0\"]} foilInk=\"#7a5510\"><Prize /></Scratch>" },
+      { id: "code", title: "A code", description: "A narrow strip and a small coin.", code: "<Scratch hint=\"Scratch for the code\" coin={30}><Code /></Scratch>" },
+      { id: "coin", title: "A large coin", description: "Gone in a few strokes.", code: "<Scratch coin={78} enough={0.35}><Prize /></Scratch>" },
+    ],
+    howItWorks: [
+      { title: "A rough edge", body: "The coin does not leave a clean line. Its edge is torn, and a little different with every stroke." },
+      { title: "Crumbs", body: "What you scratch off falls down in flakes of the same foil." },
+      { title: "It knows when it is enough", body: "It measures how much is gone, and lets the rest go." },
+    ],
+    internals:
+      "Two canvases, one for the foil and one for the crumbs. They are gone when it is done.",
+    accessibility: [
+      "The foil is a button. Enter scratches it off for you.",
+      "What is under it is read out when it is free, and not before.",
+      "With reduced motion the foil goes without crumbs.",
+    ],
+    faq: [
+      { q: "Is it safe to hide a code under it?", a: "It is hidden from view, and not from people who open the source of your page. Fetch the real one in onReveal." },
+      { q: "Does it work on a phone?", a: "Yes. A finger on the foil scratches, and next to it the page scrolls as usual." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
