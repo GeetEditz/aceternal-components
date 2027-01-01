@@ -3376,6 +3376,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "ditto",
+      "type": "registry:component",
+      "title": "Ditto",
+      "description": "Copy cards, one for each tool. Point at one and pixels spread from under your hand. Press it and a ring runs out, and the loose pixels fly together into a tick.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/ditto/ditto.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

@@ -186,6 +186,7 @@ Free and open source under MIT. Published one at a time.
 | [**Scratch**](https://components.aceternal.in/components/scratch/) | Something under a layer of silver. Rub it off with a finger or the mouse: the foil comes away in crumbs, and once most of it is gone the rest lets go by itself. | `npx shadcn@latest add https://components.aceternal.in/r/scratch.json` |
 | [**Huddle**](https://components.aceternal.in/components/huddle/) | Several agents at work, in one pill. Press it and it opens into the whole team: who does what, how far they are and what was said between them. Under it, a chart of dots shows who was busy when. | `npx shadcn@latest add https://components.aceternal.in/r/huddle.json` |
 | [**Reach**](https://components.aceternal.in/components/reach/) | A map of everything your agents can touch: who let them in, which agent, which app, and what it can do there. Choose a line and it runs across the map, pale for what is allowed and strong for what is used. Turn off the rest and it gets thin. | `npx shadcn@latest add https://components.aceternal.in/r/reach.json` |
+| [**Ditto**](https://components.aceternal.in/components/ditto/) | Copy cards, one for each tool. Point at one and pixels spread from under your hand. Press it and a ring runs out, and the loose pixels fly together into a tick. | `npx shadcn@latest add https://components.aceternal.in/r/ditto.json` |
 | [**Tearoff**](https://components.aceternal.in/components/tearoff/) | The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow. | `npx shadcn@latest add https://components.aceternal.in/r/tearoff.json` |
 | [**Sleeve**](https://components.aceternal.in/components/sleeve/) | A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it. | `npx shadcn@latest add https://components.aceternal.in/r/sleeve.json` |
 | [**Choice**](https://components.aceternal.in/components/choice/) | A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field. | `npx shadcn@latest add https://components.aceternal.in/r/choice.json` |
@@ -367,6 +368,8 @@ Daystack follows "Event Stacking" by [sam](https://x.com/artntek). No connection
 Huddle follows an agent pill by [Elia](https://x.com/eliakuratli). No connection to the maker, and no code of theirs in it.
 
 Reach follows a permission map by [ozzy](https://x.com/ozzyxs1a). No connection to the maker, and no code of theirs in it.
+
+Ditto follows a copy card by [Soumyadip](https://x.com/soumyadipdzign). No connection to the maker, and no code of theirs in it.
 
 ## License
 

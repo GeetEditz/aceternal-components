@@ -16687,6 +16687,70 @@ export function Example() {
       { q: "How does it fit on a phone?", a: "The map comes first, then the list, then the chosen line. Short names help." },
     ],
   },
+  {
+    slug: "ditto",
+    title: "Ditto",
+    category: "Interface",
+    summary: "Copy cards whose pixels turn into a tick.",
+    description:
+      "Copy cards, one for each tool. Point at one and pixels spread from under your hand. Press it and a ring runs out, and the loose pixels fly together into a tick.",
+    file: "registry/ditto/ditto.tsx",
+    importFrom: "@/components/ditto",
+    demo: "/demos/ditto/",
+    added: "2027-01-02",
+    tags: ["copy", "clipboard", "pixels", "cards", "install", "mcp"],
+    usage: `import { Ditto } from "@/components/ditto";
+
+export function Example() {
+  return (
+    <Ditto
+      items={[
+        { id: "claude", name: "Claude Code", hint: "Copy, then run /mcp", copied: "Copied, now run /mcp", value: "claude mcp add --transport http acme https://mcp.acme.com/mcp", icon: <Crab /> },
+        { id: "codex", name: "Codex", hint: "Copy, then run /mcp", copied: "Copied, now run /mcp", value: "codex mcp add acme --url https://mcp.acme.com/mcp", icon: <Cloud /> },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "After a copy card by Soumyadip (@soumyadipdzign on X). The code here is written from scratch.",
+      "If the browser keeps the clipboard shut, the card says so and shows no tick.",
+      "The marks of agents and apps in the demo belong to their owners and are not part of the component. Bring your own icons.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "DittoItem[]", default: "-", description: "One card each: id, name, value, hint, copied, icon and color." },
+      { name: "color", type: "string", default: "\"#5b9ce8\"", description: "Colour of the pixels. An item can have its own." },
+      { name: "hold", type: "number", default: "1500", description: "How long the tick stays, in milliseconds." },
+      { name: "failed", type: "string", default: "\"Not copied, try again\"", description: "The line when copying did not work." },
+      { name: "min", type: "number", default: "168", description: "Narrowest a card may get before the row wraps, in px." },
+      { name: "dark", type: "boolean", default: "false", description: "For a dark page." },
+      { name: "onCopy", type: "(item: DittoItem) => void", default: "-", description: "Something was copied." },
+      { name: "copy", type: "(text: string) => boolean | Promise<boolean>", default: "the clipboard", description: "Your own way to copy. Give back false if it did not work." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Four tools", description: "Press a card. Then press it again, just to see it.", code: "<Ditto items={items} />" },
+      { id: "colors", title: "Own colours", description: "Every card has its own pixels.", code: "<Ditto items={items.map((i) => ({ ...i, color: COLOURS[i.id] }))} />" },
+      { id: "dark", title: "Dark", description: "For a dark page.", code: "<Ditto dark items={items} />" },
+      { id: "one", title: "One card", description: "It works alone as well.", code: "<Ditto items={[claude]} />" },
+    ],
+    howItWorks: [
+      { title: "It starts where you are", body: "The pixels spread from the spot where your pointer came in, and the ring from the spot you pressed." },
+      { title: "Never the same twice", body: "Each time the pixels lie in new drifts. They leave room for the words and the mark." },
+      { title: "The tick is made of them", body: "Loose pixels fade in all over the middle and fly to their places. Afterwards they fall apart again." },
+    ],
+    internals:
+      "One canvas for each card, drawn only while something moves, and CSS for the rest.",
+    accessibility: [
+      "Each card is one button, so the whole of it can be pressed.",
+      "A screen reader hears that it was copied, or that it was not.",
+      "With the keyboard the pixels start from the icon. With reduced motion the tick is there at once.",
+    ],
+    faq: [
+      { q: "Can I copy something other than commands?", a: "Yes, any text: a colour, a code, an address." },
+      { q: "How many cards fit in a row?", a: "As many as have room. They wrap when they would get narrower than min." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
