@@ -3404,6 +3404,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "meld",
+      "type": "registry:component",
+      "title": "Meld",
+      "description": "Tabs with a drop of ink for a thumb. Press another tab and the drop stretches, gets thin in the middle and flows over. The words turn white exactly where the ink is.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/meld/meld.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

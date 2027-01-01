@@ -16829,6 +16829,69 @@ export function Example() {
       { q: "What if an agent has one limit?", a: "Then there is one bar. Any number works." },
     ],
   },
+  {
+    slug: "meld",
+    title: "Meld",
+    category: "Interface",
+    summary: "Tabs with a drop of ink for a thumb.",
+    description:
+      "Tabs with a drop of ink for a thumb. Press another tab and the drop stretches, gets thin in the middle and flows over. The words turn white exactly where the ink is.",
+    file: "registry/meld/meld.tsx",
+    importFrom: "@/components/meld",
+    demo: "/demos/meld/",
+    added: "2027-01-02",
+    tags: ["tabs", "segmented", "liquid", "gooey", "toggle", "switch"],
+    usage: `import { Meld } from "@/components/meld";
+
+export function Example() {
+  return (
+    <Meld
+      label="Range"
+      tabs={[{ id: "day", label: "Day" }, { id: "week", label: "Week" }, { id: "month", label: "Month" }]}
+      onChange={(id) => console.log(id)}
+    />
+  );
+}`,
+    notes: [
+      "After liquid tabs by Yash Anand (@yashanand167 on X). The code here is written from scratch.",
+      "Every tab gets the same width, so the longest word decides how wide the bar should be.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "tabs", type: "MeldTab[]", default: "-", description: "id, label and disabled. A label can be an icon with words." },
+      { name: "value, defaultValue", type: "string", default: "the first", description: "The tab that is on." },
+      { name: "onChange", type: "(id: string) => void", default: "-", description: "Another tab was chosen." },
+      { name: "label", type: "string", default: "-", description: "What the tabs are for, for screen readers." },
+      { name: "width, height", type: "number", default: "300, 52", description: "Largest width, and the height, in px." },
+      { name: "ink, paper", type: "string", default: "black, white", description: "Colour of the drop, and of the words on it." },
+      { name: "speed", type: "number", default: "1", description: "2 is twice as fast." },
+      { name: "panel", type: "(id: string) => string", default: "-", description: "Id of the panel a tab opens." },
+      { name: "dark", type: "boolean", default: "false", description: "For a dark page." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Two tabs", description: "Press the other one.", code: "<Meld label=\"Example\" tabs={tabs} />" },
+      { id: "four", title: "Four tabs", description: "It flows past the ones between.", code: "<Meld label=\"Range\" width={440} tabs={tabs} defaultValue=\"Week\" />" },
+      { id: "dark", title: "Dark", description: "White ink on a dark page.", code: "<Meld dark label=\"Example\" tabs={tabs} />" },
+      { id: "colour", title: "Colour", description: "Any ink on any bar.", code: "<Meld label=\"Plan\" ink=\"#2f5bff\" tabs={tabs} style={{ background: \"#e1e7ff\" }} />" },
+    ],
+    howItWorks: [
+      { title: "Two drops and a neck", body: "On the way there are two drops, one leaving and one arriving, and a thin piece between them. A filter melts them into one." },
+      { title: "The back moves first", body: "The far edge pulls in, and only then the near one shoots out. That makes it look heavy." },
+      { title: "Words in two colours", body: "The labels are there twice. The white ones are cut to where the ink is, so a letter can be half and half." },
+    ],
+    internals:
+      "Three boxes under an SVG filter, moved frame by frame, and nothing at all while it rests.",
+    accessibility: [
+      "Real tabs: the arrow keys, Home and End move between them.",
+      "Give panel the ids of your panels and they are tied together for screen readers.",
+      "With reduced motion the drop is at its new place at once.",
+    ],
+    faq: [
+      { q: "Can I press again while it flows?", a: "Yes. It turns round from where it is." },
+      { q: "Can it hold icons?", a: "Yes, a label can be anything. Icons take the colour of the words." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
