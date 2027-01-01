@@ -3138,6 +3138,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "daykeys",
+      "type": "registry:component",
+      "title": "DayKeys",
+      "description": "A row of days to run through with a thumb. Every day is a key in a slot, and the one under the pointer grows, lights up and glows. Press the lit one and it slides down its slot: that day is taken.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/daykeys/daykeys.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

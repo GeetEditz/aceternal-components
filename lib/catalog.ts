@@ -15564,6 +15564,65 @@ export function Example() {
       { q: "Can I use it on a dark page?", a: "The button is light and keeps its own shadows, so it needs a light surface around it." },
     ],
   },
+  {
+    slug: "daykeys",
+    title: "DayKeys",
+    category: "Interface",
+    summary: "A row of days to run through with a thumb.",
+    description:
+      "A row of days to run through with a thumb. Every day is a key in a slot, and the one under the pointer grows, lights up and glows. Press the lit one and it slides down its slot: that day is taken.",
+    file: "registry/daykeys/daykeys.tsx",
+    importFrom: "@/components/daykeys",
+    demo: "/demos/daykeys/",
+    added: "2027-01-01",
+    tags: ["date", "day", "picker", "calendar", "habit", "drag"],
+    usage: `import { DayKeys } from "@/components/daykeys";
+
+export function Example() {
+  return <DayKeys onChange={(day) => console.log(day)} onTakenChange={(days) => console.log(days)} />;
+}`,
+    notes: [
+      "It fills the width it is given and fades out at both sides.",
+      "Taken days are written as \"2027-01-31\", in the time of the reader.",
+      "Made for a light page, near #f5f5f5.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "value", type: "Date", default: "-", description: "The day under the pointer. Leave it out and it remembers for itself." },
+      { name: "defaultValue", type: "Date", default: "today", description: "The day to start at." },
+      { name: "onChange", type: "(day: Date) => void", default: "-", description: "Called when another day comes under the pointer." },
+      { name: "taken", type: "string[]", default: "-", description: "Days that are taken, as \"2027-01-31\"." },
+      { name: "defaultTaken", type: "string[]", default: "[]", description: "Days that are taken at the start." },
+      { name: "onTakenChange", type: "(days: string[]) => void", default: "-", description: "Called with all taken days when one is added or removed." },
+      { name: "locale", type: "string", default: "\"en-GB\"", description: "Language of the weekdays." },
+      { name: "size", type: "number", default: "150", description: "Height of the lit slot, in px. Everything else follows." },
+      { name: "accent", type: "string", default: "\"#d40205\"", description: "Colour of the lit key." },
+      { name: "label", type: "string", default: "\"Day\"", description: "What it is about, for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Pick a day", description: "Pull the row, flick it, or press a day.", code: "<DayKeys size={136} />" },
+      { id: "taken", title: "Keep count", description: "Press the lit key to mark the day. Here, swims.", code: "<DayKeys size={128} accent=\"#0a6cff\" taken={days} onTakenChange={setDays} />" },
+      { id: "colour", title: "Colour and language", description: "A green key and German weekdays.", code: "<DayKeys size={136} accent=\"#0b9a58\" locale=\"de-DE\" label=\"Tag\" />" },
+      { id: "small", title: "Small", description: "In a narrow column, with a black key.", code: "<DayKeys size={92} accent=\"#17171a\" />" },
+    ],
+    howItWorks: [
+      { title: "It follows your hand", body: "The row moves with the finger. A flick runs on and always comes to rest on a day." },
+      { title: "The light travels", body: "A key lights up as it nears the middle and hands the light to the next one on the way out." },
+      { title: "A ratchet", body: "The small pointer above bends as each key goes by, and springs back." },
+    ],
+    internals:
+      "One spring and a handful of keys, which are used again and again as the row moves, so it never ends.",
+    accessibility: [
+      "Every day is a button with its full date as its name, and says whether it is taken.",
+      "The left and right arrows move by a day, up and down by a week, Page Up and Page Down by four.",
+      "With reduced motion it goes to the day at once.",
+    ],
+    faq: [
+      { q: "Is there a first and a last day?", a: "No, it runs on in both directions. Check the day in onChange if yours has limits." },
+      { q: "Can I take several days?", a: "Yes, as many as you like. Each keeps its key at the bottom of the slot." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
