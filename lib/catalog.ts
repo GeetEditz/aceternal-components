@@ -16037,6 +16037,77 @@ export function Example() {
       { q: "Can I use my own icons?", a: "Yes, give an exit an icon. Without one it gets stairs, or a lift when its name says so." },
     ],
   },
+  {
+    slug: "handover",
+    title: "Handover",
+    category: "Interface",
+    summary: "Two things that share one stretch of time.",
+    description:
+      "Two things that share one stretch of time, with a handle between them. Pull it and one gives its minutes to the other. While you hold it you see where the border was and how much has changed sides.",
+    file: "registry/handover/handover.tsx",
+    importFrom: "@/components/handover",
+    demo: "/demos/handover/",
+    added: "2027-01-01",
+    tags: ["time", "slider", "split", "calendar", "schedule", "drag"],
+    usage: `import { Handover } from "@/components/handover";
+
+export function Example() {
+  return (
+    <Handover
+      title="Wednesday, 18 March"
+      start={600}
+      end={660}
+      parts={[
+        { title: "Design review", color: "#264f86" },
+        { title: "Client call", color: "#1f5a48" },
+      ]}
+      onChange={(minutes) => console.log(minutes)}
+    />
+  );
+}`,
+    notes: [
+      "After a meeting planner by Peter (@peterdev934 on X). The code here is written from scratch.",
+      "Times are minutes after midnight: 600 is ten in the morning.",
+      "Each side also keeps enough room for its words, so on a narrow screen the least is a little more than you ask for.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "parts", type: "[HandoverPart, HandoverPart]", default: "-", description: "Left and right: title, color, and if you like ground and icon." },
+      { name: "start, end", type: "number", default: "-", description: "When it all begins and ends, in minutes after midnight." },
+      { name: "value", type: "number", default: "-", description: "The border. Leave it out and it remembers for itself." },
+      { name: "defaultValue", type: "number", default: "the middle", description: "The border at the start." },
+      { name: "onChange", type: "(value: number) => void", default: "-", description: "Called at every step." },
+      { name: "step, min", type: "number", default: "5, 10", description: "Minutes it moves by, and the least that each keeps." },
+      { name: "title", type: "ReactNode", default: "-", description: "Words above, a date for example." },
+      { name: "unit", type: "string", default: "\"min\"", description: "After the large numbers." },
+      { name: "format", type: "(minutes: number) => string", default: "24-hour clock", description: "How a time is written." },
+      { name: "label", type: "string", default: "\"Border between the two\"", description: "What the handle is, for screen readers." },
+      { name: "ink", type: "string", default: "\"#232427\"", description: "Colour of the ruler and the time." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Two meetings", description: "Pull the handle.", code: "<Handover title=\"Wednesday, 18 March\" start={600} end={660} parts={parts} />" },
+      { id: "shift", title: "A whole day", description: "Half hours, and two at least for each.", code: "<Handover title=\"Front desk, Friday\" start={480} end={1200} step={30} min={120} defaultValue={840} parts={parts} />" },
+      { id: "colour", title: "Your colours", description: "Any two that go together.", code: "<Handover title=\"One hour before lunch\" start={660} end={720} defaultValue={700} parts={parts} />" },
+      { id: "narrow", title: "Narrow", description: "Fewer times on the ruler, no icons.", code: "<Handover title=\"Wednesday, 18 March\" start={600} end={660} parts={parts} />" },
+    ],
+    howItWorks: [
+      { title: "The old border stays", body: "A dashed line and a tint show what has changed sides, until you let go." },
+      { title: "It moves in steps, softly", body: "The border jumps to the next five minutes on a spring, and only the digits that change turn over." },
+      { title: "The time steps up", body: "While you pull, the time rises above the others, so that it never covers one." },
+    ],
+    internals:
+      "One CSS variable for the border, driven by a spring, and CSS for the rest.",
+    accessibility: [
+      "The handle is a slider with the time as its value. Arrow keys move it, Page Up and Page Down by three steps, Home and End to the ends.",
+      "Each side says its name, its minutes and its times.",
+      "With reduced motion the border is there at once.",
+    ],
+    faq: [
+      { q: "Can it have three parts?", a: "No, it is made for two. Put two of them under each other if you need more." },
+      { q: "Can it be something other than time?", a: "Yes. format and unit write the numbers, so it can split money or a budget of hours." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

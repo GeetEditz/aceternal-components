@@ -3236,6 +3236,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "handover",
+      "type": "registry:component",
+      "title": "Handover",
+      "description": "Two things that share one stretch of time, with a handle between them. Pull it and one gives its minutes to the other. While you hold it you see where the border was and how much has changed sides.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/handover/handover.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
