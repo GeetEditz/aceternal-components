@@ -15762,6 +15762,82 @@ export function Example() {
       { q: "Can I use it on a phone?", a: "Yes. A finger pulls the map, and holding still picks a pebble up. Leave some page around it, as a finger on the map does not scroll the page." },
     ],
   },
+  {
+    slug: "admit",
+    title: "Admit",
+    category: "Tactile & product",
+    summary: "A ticket that folds its code away before you share it.",
+    description:
+      "A ticket that can be shown to friends without giving it away. Pinch it, pull it shut or press it, and the part with the code folds in on itself, as paper does. The button below then shares the evening and not the code.",
+    file: "registry/admit/admit.tsx",
+    importFrom: "@/components/admit",
+    demo: "/demos/admit/",
+    added: "2027-01-01",
+    tags: ["ticket", "qr code", "share", "fold", "pinch", "event"],
+    usage: `import { Admit } from "@/components/admit";
+
+export function Example() {
+  return (
+    <Admit
+      title="Rooftop Cinema"
+      code="RC72615548"
+      number="RC 7261 5548"
+      date="Sat, 16 Jan"
+      time="8:30 pm"
+      place="Mill Lane 4, fifth floor"
+    />
+  );
+}`,
+    notes: [
+      "After a ticket by Peter (@peterdev934 on X). The code here is written from scratch.",
+      "The QR code is real and is made in the component. Keep it dark on light paper, or scanners will not read it.",
+      "Folding hides the code from view, not from your page. Whoever can open the page can still find it.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "title", type: "string", default: "-", description: "Name of the evening." },
+      { name: "code", type: "string", default: "-", description: "What the code says when it is scanned, up to 106 letters." },
+      { name: "number", type: "string", default: "-", description: "The same for people, under the code." },
+      { name: "date", type: "string", default: "-", description: "The day." },
+      { name: "time", type: "string", default: "-", description: "The hour, across from the day." },
+      { name: "place", type: "string", default: "-", description: "The line under both." },
+      { name: "label", type: "string", default: "-", description: "Small words above the title." },
+      { name: "art", type: "ReactNode", default: "-", description: "Drawn behind the title, from edge to edge." },
+      { name: "folded", type: "boolean", default: "-", description: "Leave it out and the ticket remembers for itself." },
+      { name: "defaultFolded", type: "boolean", default: "false", description: "Starts folded." },
+      { name: "onFoldedChange", type: "(folded: boolean) => void", default: "-", description: "Called when it folds or opens." },
+      { name: "onShare", type: "(withCode: boolean) => void", default: "-", description: "Shares it your way. Left out, it opens the share sheet of the phone, or copies the words." },
+      { name: "share, shareFolded", type: "string", default: "\"Share ticket\", \"Share without code\"", description: "Words on the button, open and folded." },
+      { name: "hidden", type: "string", default: "\"Code hidden\"", description: "Words on the strip that is left." },
+      { name: "copied", type: "string", default: "\"Copied\"", description: "Words on the button after copying." },
+      { name: "size", type: "number", default: "340", description: "Width, in px. It gets smaller when there is less room." },
+      { name: "color, colorInk", type: "string", default: "\"#2721b4\", \"#ffffff\"", description: "Colours of the top and its words." },
+      { name: "paper, ink", type: "string", default: "\"#ffffff\", \"#17171a\"", description: "Colours of the paper and its words." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Rooftop cinema", description: "Pull it up by the lower half, pinch it, or press it.", code: "<Admit title=\"Rooftop Cinema\" art={<Windows />} color=\"#0f4a3c\" colorInk=\"#fff6dc\" code=\"RC72615548\" date=\"Sat, 16 Jan\" />" },
+      { id: "colour", title: "Another evening", description: "Your colour and your own picture.", code: "<Admit title=\"Night Swim\" art={<Lanes />} color=\"#0f5fd0\" code=\"NS04182270\" date=\"Fri, 5 Mar\" />" },
+      { id: "plain", title: "No picture", description: "Only the name.", code: "<Admit title=\"Supper at Ada's\" color=\"#17171a\" code=\"SEAT7\" date=\"Sun, 28 Feb\" />" },
+      { id: "folded", title: "Folded from the start", description: "The code only shows when it is opened.", code: "<Admit defaultFolded title=\"Paper Boats\" color=\"#4a2bb8\" code=\"IS33901127\" date=\"Thu, 11 Feb\" />" },
+    ],
+    howItWorks: [
+      { title: "It folds inwards", body: "Two halves turn away from you around the perforations, and the shade grows as they close." },
+      { title: "It follows your fingers", body: "Pinch with two fingers, pinch on a trackpad or pull with one. Past the middle it goes the rest of the way." },
+      { title: "The button knows", body: "Its words and its width change with the ticket, and so does what it shares." },
+    ],
+    internals:
+      "CSS 3D transforms driven by one number on a spring, and a small QR encoder of its own.",
+    accessibility: [
+      "The ticket is a button that says whether the code is hidden. Enter and Space fold it, the up arrow closes and the down arrow opens it.",
+      "Folding and copying are read out.",
+      "With reduced motion it folds at once.",
+    ],
+    faq: [
+      { q: "Is the code safe once it is folded?", a: "It is out of sight, so a screenshot will not give it away, and it is left out of what the button shares. It is still in your page." },
+      { q: "Can it share a picture?", a: "Not by itself. Use onShare, which tells you whether the code should be in it." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

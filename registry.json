@@ -3180,6 +3180,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "admit",
+      "type": "registry:component",
+      "title": "Admit",
+      "description": "A ticket that can be shown to friends without giving it away. Pinch it, pull it shut or press it, and the part with the code folds in on itself, as paper does. The button below then shares the evening and not the code.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/admit/admit.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
