@@ -16354,6 +16354,71 @@ export function Example() {
       { q: "How many pictures are good?", a: "Between five and fifteen. Keep them small in size, they are never shown large." },
     ],
   },
+  {
+    slug: "daystack",
+    title: "Daystack",
+    category: "Interface",
+    summary: "A week you can move with your hands.",
+    description:
+      "A calendar week you can move with your hands. Pick an event up and it says where it would land. Drop it on another one and they lie on a pile. Press the pile and it opens, or take the top one off again.",
+    file: "registry/daystack/daystack.tsx",
+    importFrom: "@/components/daystack",
+    demo: "/demos/daystack/",
+    added: "2027-01-01",
+    tags: ["calendar", "week", "drag and drop", "stack", "events", "schedule"],
+    usage: `import { Daystack } from "@/components/daystack";
+
+export function Example() {
+  return (
+    <Daystack
+      start="2026-08-23"
+      today="2026-08-27"
+      defaultEvents={[
+        { id: "a", title: "Daily workout", day: 1, hour: 9, hours: 2, color: "#e9ee00", note: "daily" },
+        { id: "b", title: "Product launch", day: 4, hour: 10, hours: 2, color: "#16c0ff" },
+      ]}
+      onChange={(events) => console.log(events)}
+    />
+  );
+}`,
+    notes: [
+      "After \"Event Stacking\" by sam (@artntek on X). The code here is written from scratch.",
+      "Days are counted from start, so day 7 is in the week after. The arrows go there.",
+      "Under 560 px it shows three days at a time.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "start", type: "string", default: "-", description: "First day of the first week, \"2026-08-23\"." },
+      { name: "defaultEvents", type: "DaystackEvent[]", default: "-", description: "id, title, day, hour, hours, color and note." },
+      { name: "today", type: "string", default: "-", description: "Marked with a dark circle, and where Today goes." },
+      { name: "onChange", type: "(events: DaystackEvent[]) => void", default: "-", description: "Something was moved. Gives all of them, the top of a pile last." },
+      { name: "from, to", type: "number", default: "8, 15", description: "First and last hour that is seen." },
+      { name: "row", type: "number", default: "64", description: "Height of an hour, in px." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A week", description: "Drop one on another.", code: "<Daystack start=\"2026-08-23\" today=\"2026-08-27\" defaultEvents={events} />" },
+      { id: "pile", title: "A pile", description: "Four at the same time. Press it.", code: "<Daystack start=\"2026-08-23\" today=\"2026-08-27\" defaultEvents={events} />" },
+      { id: "quiet", title: "Quiet colours", description: "Every event has its own.", code: "<Daystack start=\"2026-08-23\" defaultEvents={events} />" },
+      { id: "short", title: "Only the morning", description: "Nine to one, in taller rows.", code: "<Daystack start=\"2026-08-23\" from={9} to={13} row={84} defaultEvents={events} />" },
+    ],
+    howItWorks: [
+      { title: "It hangs from your hand", body: "The event turns around the point you hold it by, and swings as you move." },
+      { title: "It tells you first", body: "Its own words blur and the day and hour stand over them, until you let go." },
+      { title: "Nothing is ever hidden", body: "On a pile the others look out from under the top one, and from four on it says how many." },
+    ],
+    internals:
+      "React state for the events, CSS transitions for where they lie, and pointer events for the hand.",
+    accessibility: [
+      "Every event is a button that says its name, day and hour. Arrow keys move it by a day or an hour.",
+      "Enter opens a pile and Escape closes it.",
+      "Where something landed is read out. With reduced motion it is there at once.",
+    ],
+    faq: [
+      { q: "Can it do quarter hours?", a: "No, it works in whole hours. That is what makes piles easy to hit." },
+      { q: "Can I load other weeks?", a: "Put events from several weeks in one list. Their day tells where they belong." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

@@ -181,6 +181,7 @@ Free and open source under MIT. Published one at a time.
 | [**Alloy**](https://components.aceternal.in/components/alloy/) | A button of brushed metal with a glass light in it. The words are pressed into the metal, and the light throws its colour on the floor. Press it and it sinks, and the arrow leaves through the top. | `npx shadcn@latest add https://components.aceternal.in/r/alloy.json` |
 | [**Vellum**](https://components.aceternal.in/components/vellum/) | A letter in an envelope so thin that what is in it shows through. Press it: the string falls, the flap with the seal lifts, the card comes up, and the stamps and the tag land beside it. Then the pieces are yours to move. | `npx shadcn@latest add https://components.aceternal.in/r/vellum.json` |
 | [**Recto**](https://components.aceternal.in/components/recto/) | A picture with a back. Press it and it turns over, and the pictures that belong to it fly out from behind and stay in the air around it. Press again, and they go back in. | `npx shadcn@latest add https://components.aceternal.in/r/recto.json` |
+| [**Daystack**](https://components.aceternal.in/components/daystack/) | A calendar week you can move with your hands. Pick an event up and it says where it would land. Drop it on another one and they lie on a pile. Press the pile and it opens, or take the top one off again. | `npx shadcn@latest add https://components.aceternal.in/r/daystack.json` |
 | [**Tearoff**](https://components.aceternal.in/components/tearoff/) | The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow. | `npx shadcn@latest add https://components.aceternal.in/r/tearoff.json` |
 | [**Sleeve**](https://components.aceternal.in/components/sleeve/) | A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it. | `npx shadcn@latest add https://components.aceternal.in/r/sleeve.json` |
 | [**Choice**](https://components.aceternal.in/components/choice/) | A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field. | `npx shadcn@latest add https://components.aceternal.in/r/choice.json` |
@@ -356,6 +357,8 @@ Zipup follows a file card by [Keshav](https://x.com/kshvbgde). No connection to 
 Vellum follows a New Year's card by [hun](https://x.com/hu_uu_un). No connection to the maker, and no code or pictures of theirs in it.
 
 Recto follows an image reveal by [Gabriel](https://x.com/gabriell_lab). No connection to the maker, and no code or pictures of theirs in it.
+
+Daystack follows "Event Stacking" by [sam](https://x.com/artntek). No connection to the maker, and no code of theirs in it.
 
 ## License
 

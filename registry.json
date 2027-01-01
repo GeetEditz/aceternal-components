@@ -3306,6 +3306,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "daystack",
+      "type": "registry:component",
+      "title": "Daystack",
+      "description": "A calendar week you can move with your hands. Pick an event up and it says where it would land. Drop it on another one and they lie on a pile. Press the pile and it opens, or take the top one off again.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/daystack/daystack.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
