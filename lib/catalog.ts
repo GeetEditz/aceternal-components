@@ -16165,6 +16165,60 @@ export function Example() {
       { q: "Can I tie it to real progress?", a: "Not step by step. Set seconds to what it usually takes." },
     ],
   },
+  {
+    slug: "alloy",
+    title: "Alloy",
+    category: "Light & sound",
+    summary: "A metal button with a light in it.",
+    description:
+      "A button of brushed metal with a glass light in it. The words are pressed into the metal, and the light throws its colour on the floor. Press it and it sinks, and the arrow leaves through the top.",
+    file: "registry/alloy/alloy.tsx",
+    importFrom: "@/components/alloy",
+    demo: "/demos/alloy/",
+    added: "2027-01-01",
+    tags: ["button", "metal", "glow", "letterpress", "skeuomorphic", "press"],
+    usage: `import { Alloy } from "@/components/alloy";
+
+export function Example() {
+  return <Alloy onClick={() => console.log("pressed")}>My Orders</Alloy>;
+}`,
+    notes: [
+      "The icon is drawn in lines, 24 by 24. Give it paths, and not a whole svg.",
+      "Everything follows from size, so it is sharp at 40 px and at 200.",
+      "It takes everything a button takes: onClick, type, disabled and the rest.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "The words on it." },
+      { name: "icon", type: "ReactNode", default: "an arrow up", description: "Drawn in the light, 24 by 24, in lines." },
+      { name: "color", type: "string", default: "\"#22c67a\"", description: "Colour of the light." },
+      { name: "size", type: "number", default: "72", description: "Height, in px. All the rest follows from it." },
+      { name: "dark", type: "boolean", default: "false", description: "Dark metal instead of light." },
+      { name: "...rest", type: "ButtonHTMLAttributes", default: "-", description: "Goes to the button itself." },
+    ],
+    examples: [
+      { id: "default", title: "Green", description: "Point at it and press it.", code: "<Alloy>My Orders</Alloy>" },
+      { id: "colour", title: "Other lights", description: "Your colour and your icon.", code: "<Alloy size={64} color=\"#ff9f1a\" icon={<path d=\"M8.5 5v14M15.5 5v14\" />}>Hold on</Alloy>" },
+      { id: "dark", title: "Dark metal", description: "For a dark page.", code: "<Alloy dark>Send it up</Alloy>" },
+      { id: "sizes", title: "Sizes", description: "From small to large.", code: "<Alloy size={44}>Small</Alloy>" },
+    ],
+    howItWorks: [
+      { title: "Words pressed in", body: "A small filter puts a shadow along the upper edge inside each letter, and light along the lower edge." },
+      { title: "The light lights", body: "A soft glow lies on the floor under it, grows when you point at it and shrinks when you press." },
+      { title: "The arrow goes up", body: "It leaves through the top of the light while the next one comes from below." },
+    ],
+    internals:
+      "CSS gradients and one SVG filter.",
+    accessibility: [
+      "A real button, with its words as its name.",
+      "Enter and Space sink it as a finger does.",
+      "With reduced motion the arrow stays where it is.",
+    ],
+    faq: [
+      { q: "Can it be a link?", a: "It is a button. Wrap what it does in onClick, or change the tag in your copy of the file." },
+      { q: "Does it work on any background?", a: "Yes on light and dark plain ones. The glow is a tint and needs a little room around it." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

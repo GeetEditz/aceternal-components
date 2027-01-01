@@ -3264,6 +3264,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "alloy",
+      "type": "registry:component",
+      "title": "Alloy",
+      "description": "A button of brushed metal with a glass light in it. The words are pressed into the metal, and the light throws its colour on the floor. Press it and it sinks, and the arrow leaves through the top.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/alloy/alloy.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
