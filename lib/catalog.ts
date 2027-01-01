@@ -16542,6 +16542,79 @@ export function Example() {
       { q: "Does it work on a phone?", a: "Yes. A finger on the foil scratches, and next to it the page scrolls as usual." },
     ],
   },
+  {
+    slug: "huddle",
+    title: "Huddle",
+    category: "Interface",
+    summary: "A team of agents in one pill.",
+    description:
+      "Several agents at work, in one pill. Press it and it opens into the whole team: who does what, how far they are and what was said between them. Under it, a chart of dots shows who was busy when.",
+    file: "registry/huddle/huddle.tsx",
+    importFrom: "@/components/huddle",
+    demo: "/demos/huddle/",
+    added: "2027-01-01",
+    tags: ["ai", "agents", "progress", "status", "pill", "expand"],
+    usage: `import { Huddle } from "@/components/huddle";
+
+export function Example() {
+  return (
+    <Huddle
+      title="Moving billing to Stripe"
+      lead={{ name: "Claude", icon: <Star />, color: "#d97757" }}
+      seconds={67}
+      cost="$0.22"
+      agents={[
+        { id: "a", name: "GPT", icon: <Knot />, color: "#1268e3", steps: 4, done: 2.5, task: "Writing the retries", message: { from: "Claude", text: "Retry twice." } },
+        { id: "b", name: "Gemini", icon: <Spark />, color: "#775cdc", steps: 3, done: 1.4, task: "Building invoice.tsx" },
+      ]}
+      activity={[[3, 0], [2, 1], [2, 2]]}
+    />
+  );
+}`,
+    notes: [
+      "After an agent pill by Elia (@eliakuratli on X). The code here is written from scratch.",
+      "It shows what you give it. Send new props whenever your agents report, and everything moves to its new place.",
+      "The marks of agents and apps in the demo belong to their owners and are not part of the component. Bring your own icons.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "title", type: "string", default: "-", description: "What the team is doing." },
+      { name: "lead", type: "{ name, icon, color }", default: "-", description: "The agent in front, which gives the work out." },
+      { name: "agents", type: "HuddleAgent[]", default: "-", description: "id, name, icon, color, darkColor, steps, done, waits, task, taskIcon and message." },
+      { name: "seconds", type: "number", default: "-", description: "Time so far." },
+      { name: "cost", type: "string", default: "-", description: "What it has cost, if you like." },
+      { name: "activity", type: "number[][]", default: "-", description: "One entry for each moment: how busy every agent was, five in all at most." },
+      { name: "moments", type: "number", default: "60", description: "How many moments fit in the chart." },
+      { name: "dark", type: "boolean", default: "false", description: "For a dark page." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Starts opened." },
+      { name: "defaultAgent", type: "string", default: "-", description: "The agent whose message is open at the start." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "-", description: "It was opened or closed." },
+      { name: "width", type: "number", default: "418", description: "Largest width, in px." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "In a pill", description: "Press it.", code: "<Huddle title=\"Moving billing to Stripe\" lead={lead} agents={agents} seconds={s} cost={cost} activity={activity} />" },
+      { id: "open", title: "Opened", description: "With one message open.", code: "<Huddle defaultOpen defaultAgent=\"gemini\" title=\"Moving billing to Stripe\" lead={lead} agents={agents} seconds={s} />" },
+      { id: "dark", title: "Dark", description: "Every agent can have a second colour for it.", code: "<Huddle dark defaultOpen defaultAgent=\"gpt\" title=\"Moving billing to Stripe\" lead={lead} agents={agents} seconds={s} />" },
+      { id: "two", title: "Two agents", description: "Without cost and chart.", code: "<Huddle defaultOpen defaultAgent=\"b\" title=\"Getting the release out\" lead={lead} agents={two} seconds={372} />" },
+    ],
+    howItWorks: [
+      { title: "Nothing is swapped", body: "The faces and the squares in the pill are the ones in the card. They move to their places on one spring." },
+      { title: "Messages travel", body: "When somebody says something new, a square runs along the line, up to the one in front or down to the agent." },
+      { title: "Half steps show", body: "A step that is half done is half filled, so you see it move long before the number changes." },
+    ],
+    internals:
+      "React state for what is open, CSS transitions for the places, and a little measuring for long messages.",
+    accessibility: [
+      "The pill is a button that says the title and how many steps are done.",
+      "Each agent is a button with its name, task and progress, and reads its message when it is open.",
+      "While it is a pill, the agents cannot be reached with the keyboard. With reduced motion nothing shimmers or travels.",
+    ],
+    faq: [
+      { q: "Does it run the agents?", a: "No. It shows them. Your server runs them and you pass on what they report." },
+      { q: "How many agents can it show?", a: "Two to five look good in the pill. It gets wider with each." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

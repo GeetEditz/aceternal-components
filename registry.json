@@ -3348,6 +3348,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "huddle",
+      "type": "registry:component",
+      "title": "Huddle",
+      "description": "Several agents at work, in one pill. Press it and it opens into the whole team: who does what, how far they are and what was said between them. Under it, a chart of dots shows who was busy when.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/huddle/huddle.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
