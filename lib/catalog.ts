@@ -15623,6 +15623,70 @@ export function Example() {
       { q: "Can I take several days?", a: "Yes, as many as you like. Each keeps its key at the bottom of the slot." },
     ],
   },
+  {
+    slug: "pane",
+    title: "Pane",
+    category: "Interface",
+    summary: "A window with three lights that really work.",
+    description:
+      "A window for the inside of a page, with three lights in a metal capsule. Red closes it, yellow folds the whole window into the capsule, and green lets it fill the room it is in. Take it by the top to move it.",
+    file: "registry/pane/pane.tsx",
+    importFrom: "@/components/pane",
+    demo: "/demos/pane/",
+    added: "2027-01-01",
+    tags: ["window", "dialog", "panel", "drag", "desktop", "traffic lights"],
+    usage: `import { Pane } from "@/components/pane";
+
+export function Example() {
+  return (
+    <div style={{ height: 480 }}>
+      <Pane title="Sunday">What is inside scrolls by itself.</Pane>
+    </div>
+  );
+}`,
+    notes: [
+      "It lives in the box around it and cannot leave it. Give that box a height.",
+      "Red closes it for good unless you hold open yourself and set it again.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "ReactNode", default: "-", description: "What is in the window. It scrolls when there is more." },
+      { name: "title", type: "string", default: "\"Window\"", description: "The name at the top, also for screen readers." },
+      { name: "width", type: "number", default: "520", description: "Width, in px. It gets smaller when there is less room." },
+      { name: "height", type: "number", default: "340", description: "Height, in px." },
+      { name: "open", type: "boolean", default: "-", description: "Shown or closed. Leave it out and it closes for itself." },
+      { name: "onClose", type: "() => void", default: "-", description: "Called when the red light is pressed." },
+      { name: "state", type: "\"normal\" | \"small\" | \"full\"", default: "-", description: "Leave it out and it remembers for itself." },
+      { name: "defaultState", type: "\"normal\" | \"small\" | \"full\"", default: "\"normal\"", description: "How it starts." },
+      { name: "onStateChange", type: "(state: PaneState) => void", default: "-", description: "Called when it folds, fills or comes back." },
+      { name: "size", type: "number", default: "44", description: "Height of the capsule, in px." },
+      { name: "paper", type: "string", default: "\"#ffffff\"", description: "Colour of the window." },
+      { name: "ink", type: "string", default: "\"#17171a\"", description: "Colour of the words." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the room the window lives in." },
+    ],
+    examples: [
+      { id: "default", title: "A list", description: "Try all three lights, and move it by its top.", code: "<Pane title=\"Sunday\" width={500}><Songs /></Pane>" },
+      { id: "dark", title: "Dark", description: "The capsule stays metal.", code: "<Pane title=\"Sunday\" paper=\"#1c1c20\" ink=\"#f4f4f5\"><Songs /></Pane>" },
+      { id: "note", title: "A note", description: "Small, on yellowish paper.", code: "<Pane title=\"For Jonas\" width={380} height={300} size={36} paper=\"#fffdf4\">...</Pane>" },
+      { id: "folded", title: "Folded up", description: "It starts as a capsule. Yellow unfolds it.", code: "<Pane title=\"Sunday\" defaultState=\"small\"><Songs /></Pane>" },
+    ],
+    howItWorks: [
+      { title: "Into the capsule", body: "The window shrinks around the capsule until nothing else is left, and grows out of it again in the same place." },
+      { title: "It fills its room", body: "Green takes it from edge to edge, and back to where it was. Two presses on the top do the same." },
+      { title: "It stays inside", body: "You can push it to any side, but not out. When the room gets smaller, it moves along." },
+    ],
+    internals:
+      "CSS transitions on size and place, and a few lines for the dragging.",
+    accessibility: [
+      "A dialog with its title as its name, which does not lock the page around it.",
+      "The lights are buttons with names. With one of them in focus, the arrow keys move the window.",
+      "With reduced motion it changes at once.",
+    ],
+    faq: [
+      { q: "Is it a modal?", a: "No. The page around it stays in use. Put a dialog element around it if you need that." },
+      { q: "Can I have several?", a: "Yes, each in a room of its own. Lay the rooms over each other, and let only the windows take the pointer." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
