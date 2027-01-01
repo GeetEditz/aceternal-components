@@ -3320,6 +3320,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "swatches",
+      "type": "registry:component",
+      "title": "Swatches",
+      "description": "The fan of colour strips from the paint shop, on one rivet. Run over it and the strip under your hand comes free of the others. Press a shade and it is yours. Press the rivet and the deck folds shut.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/swatches/swatches.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

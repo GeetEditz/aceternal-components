@@ -16419,6 +16419,68 @@ export function Example() {
       { q: "Can I load other weeks?", a: "Put events from several weeks in one list. Their day tells where they belong." },
     ],
   },
+  {
+    slug: "swatches",
+    title: "Swatches",
+    category: "Tactile & product",
+    summary: "The fan of colours from the paint shop.",
+    description:
+      "The fan of colour strips from the paint shop, on one rivet. Run over it and the strip under your hand comes free of the others. Press a shade and it is yours. Press the rivet and the deck folds shut.",
+    file: "registry/swatches/swatches.tsx",
+    importFrom: "@/components/swatches",
+    demo: "/demos/swatches/",
+    added: "2027-01-01",
+    tags: ["color picker", "palette", "fan", "swatch", "paint", "theme"],
+    usage: `import { Swatches } from "@/components/swatches";
+
+const strips = [
+  { id: "blue", title: "Blues", shades: [{ name: "Frost", color: "#d3e8ff" }, { name: "Pool", color: "#3f8df2" }, { name: "Harbour", color: "#1c58bd" }] },
+  { id: "red", title: "Reds", shades: [{ name: "Blush", color: "#ffcfca" }, { name: "Poppy", color: "#ee4a41" }, { name: "Cherry", color: "#bb1f2a" }] },
+];
+
+export function Example() {
+  return <Swatches strips={strips} onChange={(shade) => console.log(shade.color)} />;
+}`,
+    notes: [
+      "Use the same number of shades on every strip, from light to dark. Five or so look best.",
+      "Between four and ten strips fit well. Set spread lower when there are few.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "strips", type: "Strip[]", default: "-", description: "From left to right: id, title, and shades with name and color." },
+      { name: "value", type: "string", default: "-", description: "The chosen colour. Leave it out and it remembers for itself." },
+      { name: "defaultValue", type: "string", default: "-", description: "The colour at the start." },
+      { name: "onChange", type: "(shade: Shade, strip: Strip) => void", default: "-", description: "A shade was pressed." },
+      { name: "defaultOpen", type: "boolean", default: "true", description: "Spread out, or folded shut." },
+      { name: "spread", type: "number", default: "96", description: "Degrees from the first strip to the last." },
+      { name: "size", type: "number", default: "620", description: "Width, in px. It gets smaller when there is less room." },
+      { name: "paper, ink", type: "string", default: "\"#ffffff\", \"#111113\"", description: "Colours of the strips and their words." },
+      { name: "label", type: "string", default: "\"Colours\"", description: "What it is, for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A wall", description: "The page takes the colour you press.", code: "<Swatches strips={strips} value={color} onChange={(s) => setColor(s.color)} />" },
+      { id: "folded", title: "Folded", description: "Press the rivet to open it.", code: "<Swatches defaultOpen={false} strips={strips} />" },
+      { id: "few", title: "Four strips", description: "A narrower fan.", code: "<Swatches strips={four} spread={52} />" },
+      { id: "small", title: "Small and dark", description: "On dark card.", code: "<Swatches strips={strips} size={340} paper=\"#1d1d20\" ink=\"#f4f4f5\" />" },
+    ],
+    howItWorks: [
+      { title: "It makes room", body: "The strip under your pointer comes free, and the others close up on both sides." },
+      { title: "One rivet", body: "All strips turn around the same point, as they do on the real thing." },
+      { title: "The tick can be seen", body: "Words and tick are dark or light, whichever can be read on that shade." },
+    ],
+    internals:
+      "CSS rotation around one point, and a little arithmetic for how far each strip moves.",
+    accessibility: [
+      "All shades are one group of radio buttons, each with its name and the name of its strip.",
+      "Arrow keys go along a strip and from one to the next.",
+      "With reduced motion the strips move at once.",
+    ],
+    faq: [
+      { q: "Can people pick any colour?", a: "No, only the ones you put in. That is the point of a deck." },
+      { q: "Can two shades have the same colour?", a: "Better not. A colour is how it knows which one is chosen." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
