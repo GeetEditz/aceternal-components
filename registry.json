@@ -3432,6 +3432,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "inkwell",
+      "type": "registry:component",
+      "title": "Inkwell",
+      "description": "A search bar of ink. Press it and the results pour out below, while the arrow pinches off at the side. Choose one and it all runs back into the bar.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/inkwell/inkwell.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

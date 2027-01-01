@@ -16957,6 +16957,73 @@ export function Example() {
       { q: "Can it open upwards?", a: "Not yet. It falls, as drops do." },
     ],
   },
+  {
+    slug: "inkwell",
+    title: "Inkwell",
+    category: "Interface",
+    summary: "A search bar that pours out its results.",
+    description:
+      "A search bar of ink. Press it and the results pour out below, while the arrow pinches off at the side. Choose one and it all runs back into the bar.",
+    file: "registry/inkwell/inkwell.tsx",
+    importFrom: "@/components/inkwell",
+    demo: "/demos/inkwell/",
+    added: "2027-01-02",
+    tags: ["search", "input", "liquid", "gooey", "autocomplete", "combobox"],
+    usage: `import { Inkwell } from "@/components/inkwell";
+
+export function Example() {
+  return (
+    <Inkwell
+      placeholder="Where to?"
+      items={["Lisbon", "Kyoto", "Oslo", "Naples", "Seoul"]}
+      onSearch={(text) => console.log(text)}
+    />
+  );
+}`,
+    notes: [
+      "After a liquid search bar by Yash Anand (@yashanand167 on X). The code here is written from scratch.",
+      "The results lie over what is below and move nothing on your page.",
+      "For results from a server, change items in onType and let match give back all of them.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "string[]", default: "-", description: "What can be found." },
+      { name: "placeholder", type: "string", default: "\"Search\"", description: "Words in the empty bar." },
+      { name: "defaultValue", type: "string", default: "\"\"", description: "Text at the start." },
+      { name: "onSearch", type: "(text: string) => void", default: "-", description: "A line was chosen, or the arrow or Enter was pressed." },
+      { name: "onType", type: "(text: string) => void", default: "-", description: "The text changed." },
+      { name: "match", type: "(items: string[], text: string) => string[]", default: "contains", description: "Your own filter." },
+      { name: "max", type: "number", default: "5", description: "Most lines shown." },
+      { name: "empty", type: "string", default: "\"Nothing found\"", description: "Said when nothing fits." },
+      { name: "width", type: "number", default: "340", description: "Largest width of the bar, in px." },
+      { name: "ink, paper", type: "string", default: "black, white", description: "Colour of the liquid, and of the words." },
+      { name: "speed", type: "number", default: "1", description: "2 is twice as fast." },
+      { name: "dark", type: "boolean", default: "false", description: "For a dark page." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Random things", description: "Press it, then type ra.", code: "<Inkwell items={things} placeholder=\"Search random things\" />" },
+      { id: "dark", title: "Dark", description: "White ink on a dark page.", code: "<Inkwell dark items={things} placeholder=\"Search random things\" />" },
+      { id: "colour", title: "Colour", description: "Any ink.", code: "<Inkwell ink=\"#0c5c3c\" items={things} placeholder=\"Search random things\" />" },
+      { id: "cities", title: "A longer list", description: "The best four of twenty-four.", code: "<Inkwell items={cities} max={4} placeholder=\"Where to?\" empty=\"No city by that name\" />" },
+    ],
+    howItWorks: [
+      { title: "One body of ink", body: "The bar, the pool under it and the arrow are separate shapes that a filter melts together wherever they touch." },
+      { title: "It makes room first", body: "The bar moves aside by exactly half of what the arrow needs, so the two stay in the middle." },
+      { title: "The pool knows its size", body: "When fewer lines fit your words, it draws itself up on a spring." },
+    ],
+    internals:
+      "Four boxes under an SVG filter, moved frame by frame, and a normal text field on top.",
+    accessibility: [
+      "A real search field with a list: the arrow keys move, Enter takes, Escape closes.",
+      "The line under the pointer and the one chosen with the keys look the same.",
+      "With reduced motion everything is at its place at once.",
+    ],
+    faq: [
+      { q: "What does the arrow do?", a: "It takes the line you marked, or the first one that fits what you typed." },
+      { q: "Can I search for something not in the list?", a: "Yes. If nothing fits, your own words are passed on." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
