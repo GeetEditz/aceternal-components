@@ -3362,6 +3362,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "reach",
+      "type": "registry:component",
+      "title": "Reach",
+      "description": "A map of everything your agents can touch: who let them in, which agent, which app, and what it can do there. Choose a line and it runs across the map, pale for what is allowed and strong for what is used. Turn off the rest and it gets thin.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/reach/reach.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

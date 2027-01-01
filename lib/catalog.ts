@@ -16615,6 +16615,78 @@ export function Example() {
       { q: "How many agents can it show?", a: "Two to five look good in the pill. It gets wider with each." },
     ],
   },
+  {
+    slug: "reach",
+    title: "Reach",
+    category: "Interface",
+    summary: "A map of everything your agents can touch.",
+    description:
+      "A map of everything your agents can touch: who let them in, which agent, which app, and what it can do there. Choose a line and it runs across the map, pale for what is allowed and strong for what is used. Turn off the rest and it gets thin.",
+    file: "registry/reach/reach.tsx",
+    importFrom: "@/components/reach",
+    demo: "/demos/reach/",
+    added: "2027-01-01",
+    tags: ["ai", "agents", "permissions", "security", "sankey", "audit"],
+    usage: `import { Reach } from "@/components/reach";
+
+export function Example() {
+  return (
+    <Reach
+      people={[{ id: "maya", name: "Maya", icon: <Face /> }]}
+      agents={[{ id: "gpt", name: "GPT", icon: <Knot /> }]}
+      apps={[{ id: "drive", name: "Drive", icon: <Folder /> }]}
+      abilities={[{ id: "read", name: "Read", icon: <Eye />, weight: 0.2 }, { id: "delete", name: "Delete", icon: <Bin />, weight: 3 }]}
+      grants={[
+        { id: "1", by: "maya", agent: "gpt", app: "drive", can: "delete", items: [{ id: "a", name: "Contracts", used: 11 }, { id: "b", name: "Taxes" }] },
+        { id: "2", by: "maya", agent: "gpt", app: "drive", can: "read", items: [{ id: "c", name: "Roadmap", used: 3 }] },
+      ]}
+      onChange={(off) => console.log(off)}
+    />
+  );
+}`,
+    notes: [
+      "After a permission map by ozzy (@ozzyxs1a on X). The code here is written from scratch.",
+      "It shows what is off and tells you in onChange. Taking the access away for real is up to your server.",
+      "The marks of agents and apps in the demo belong to their owners and are not part of the component. Bring your own icons.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "people, agents, apps", type: "ReachNode[]", default: "-", description: "The first three columns: id, name and icon." },
+      { name: "abilities", type: "ReachNode[]", default: "-", description: "The last column. weight says how much it matters, and sorts the list." },
+      { name: "grants", type: "ReachGrant[]", default: "-", description: "One for each line: id, by, agent, app, can, and its items with id, name and used, in days since." },
+      { name: "title", type: "string", default: "\"What your agents can touch\"", description: "Words above." },
+      { name: "periods, defaultPeriod", type: "number[], number", default: "[7, 30, 90], 30", description: "Used within so many days counts as used." },
+      { name: "defaultGrant", type: "string", default: "the most worrying", description: "The line chosen at the start." },
+      { name: "defaultOff", type: "string[]", default: "-", description: "Ids of items that are off at the start." },
+      { name: "onChange", type: "(off: string[]) => void", default: "-", description: "Ids of all items that are off." },
+      { name: "heads", type: "string[]", default: "\"Given by\", \"Agent\", \"App\", \"Can\"", description: "Words above the columns." },
+      { name: "colors", type: "string[]", default: "blue, purple, pink, red", description: "Colours of the line, from left to right." },
+      { name: "dark", type: "boolean", default: "false", description: "For a dark page." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A whole company", description: "Turn off what nobody uses.", code: "<Reach people={people} agents={agents} apps={apps} abilities={abilities} grants={grants} />" },
+      { id: "clean", title: "Cleaned up", description: "Everything unused is off already.", code: "<Reach {...all} defaultOff={unused} defaultGrant=\"gpt-slack-send\" />" },
+      { id: "dark", title: "Dark", description: "For a dark page.", code: "<Reach dark {...all} />" },
+      { id: "small", title: "Two people", description: "Fewer lines, and other colours.", code: "<Reach {...less} title=\"Maya and Sam gave access\" colors={[\"#0f9d6b\", \"#2b8fd6\", \"#7a5cf0\", \"#e0562a\"]} defaultGrant=\"gemini-notion-delete\" />" },
+    ],
+    howItWorks: [
+      { title: "Width is a number", body: "Every part of a column is as tall as the number of things behind it, and the line as wide as what it allows." },
+      { title: "Columns on a circle", body: "Each column is a piece of a large circle. Lines leave and arrive square to it, so they never look kinked." },
+      { title: "It stays where it was", body: "What you turn off stays in the column as a pale piece. Undo fills it again." },
+    ],
+    internals:
+      "An SVG drawn from your grants, with one small spring for all the widths.",
+    accessibility: [
+      "The list, the names on the map and the items are all real buttons, so the map is never the only way.",
+      "Items are switches that say their name and when they were last used.",
+      "Arrow keys change the period. With reduced motion the line is there at once.",
+    ],
+    faq: [
+      { q: "Can it have other columns?", a: "The four stay, and heads gives them other names. People, roles, folders and rights would work as well." },
+      { q: "How does it fit on a phone?", a: "The map comes first, then the list, then the chosen line. Short names help." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
