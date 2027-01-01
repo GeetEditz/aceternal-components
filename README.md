@@ -175,6 +175,7 @@ Free and open source under MIT. Published one at a time.
 | [**Admit**](https://components.aceternal.in/components/admit/) | A ticket that can be shown to friends without giving it away. Pinch it, pull it shut or press it, and the part with the code folds in on itself, as paper does. The button below then shares the evening and not the code. | `npx shadcn@latest add https://components.aceternal.in/r/admit.json` |
 | [**NewFolder**](https://components.aceternal.in/components/newfolder/) | Folders side by side, and after the last one the outline of the next. Press it and it becomes a folder there and then, with a field for its name on the front. What you put in rises from behind the frosted front, and looks out further when you point at it. | `npx shadcn@latest add https://components.aceternal.in/r/newfolder.json` |
 | [**Treeline**](https://components.aceternal.in/components/treeline/) | The first screen of a page as a landscape in layers. A word as wide as the sky stands behind the trees with a piece of your product under it. Scroll, and both go down behind the treeline while the view comes up. At the end of the page it goes the other way round. | `npx shadcn@latest add https://components.aceternal.in/r/treeline.json` |
+| [**Platform**](https://components.aceternal.in/components/platform/) | A train that shows which door to get in by. Pull at the edge of the platform and it folds out with its exits. Choose one, the way to it is drawn, and the marked door walks along the train to the nearest. | `npx shadcn@latest add https://components.aceternal.in/r/platform.json` |
 | [**Tearoff**](https://components.aceternal.in/components/tearoff/) | The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow. | `npx shadcn@latest add https://components.aceternal.in/r/tearoff.json` |
 | [**Sleeve**](https://components.aceternal.in/components/sleeve/) | A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it. | `npx shadcn@latest add https://components.aceternal.in/r/sleeve.json` |
 | [**Choice**](https://components.aceternal.in/components/choice/) | A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field. | `npx shadcn@latest add https://components.aceternal.in/r/choice.json` |
@@ -340,6 +341,8 @@ Admit follows a folding ticket by [Peter](https://x.com/peterdev934). No connect
 NewFolder follows a folder by [Kadir](https://x.com/kadircalik). No connection to the maker, and no code of theirs in it.
 
 Treeline follows a landing page by [Ethan](https://x.com/Ethanm876). No connection to the maker, and no code or pictures of theirs in it. The photographs in its demo are by [Maksim Shutov](https://unsplash.com/@maksimshutov), [Marian Florinel Condruz](https://unsplash.com/@gottapics) and [Kevin Grieve](https://unsplash.com/@grievek1610begur) on Unsplash.
+
+Platform follows a metro train by [Peter](https://x.com/peterdev934). No connection to the maker, and no code of theirs in it.
 
 ## License
 

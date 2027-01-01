@@ -15970,6 +15970,73 @@ export function Example() {
       { q: "Can I leave layers out?", a: "Yes. Only sky and trees are needed." },
     ],
   },
+  {
+    slug: "platform",
+    title: "Platform",
+    category: "Interface",
+    summary: "A train that tells you which door to take.",
+    description:
+      "A train that shows which door to get in by. Pull at the edge of the platform and it folds out with its exits. Choose one, the way to it is drawn, and the marked door walks along the train to the nearest.",
+    file: "registry/platform/platform.tsx",
+    importFrom: "@/components/platform",
+    demo: "/demos/platform/",
+    added: "2027-01-01",
+    tags: ["train", "metro", "transit", "map", "wayfinding", "fold"],
+    usage: `import { Platform } from "@/components/platform";
+
+export function Example() {
+  return (
+    <Platform
+      from="Park St"
+      to="Museum"
+      exits={[
+        { id: "a", label: "Exit A", door: 2 },
+        { id: "b", label: "Lift B", door: 11 },
+      ]}
+    />
+  );
+}`,
+    notes: [
+      "After a metro train by Peter (@peterdev934 on X). The code and the train here are drawn from scratch.",
+      "Doors are counted from the front of the train, three to a car, beginning with 1.",
+      "It grows by 148 px when it opens. Leave room under it if the page should not move.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "from, to", type: "string", default: "-", description: "Where you get in, and where you get out." },
+      { name: "exits", type: "PlatformExit[]", default: "-", description: "id, label, the door it is next to, and an icon if you like." },
+      { name: "cars", type: "number", default: "4", description: "How many cars. Two at least, for the two ends." },
+      { name: "defaultExit", type: "string", default: "-", description: "The exit chosen at the start. The first one if left out." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Starts with the platform folded out." },
+      { name: "onChange", type: "(exit, door) => void", default: "-", description: "An exit was chosen." },
+      { name: "metres, near", type: "number", default: "6.67, 4", description: "Metres from one door to the next, and from a door to its exit." },
+      { name: "words", type: "{ car, door, pull, walk }", default: "-", description: "The words, in your language." },
+      { name: "color, ink, ground", type: "string", default: "\"#e56b22\", \"#1f2123\", \"#f0f1ee\"", description: "Colours of the door and the way, of the words, and of the platform." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Folded", description: "Pull the edge down, or press it.", code: "<Platform from=\"Park St\" to=\"Museum\" exits={exits} />" },
+      { id: "open", title: "Three exits", description: "Open from the start.", code: "<Platform defaultOpen defaultExit=\"b\" from=\"Harbour\" to=\"Old Town\" exits={exits} />" },
+      { id: "colour", title: "Blue line", description: "The colours of your line.", code: "<Platform defaultOpen from=\"Nord\" to=\"Airport\" color=\"#0a66d8\" ground=\"#f4f8fc\" ink=\"#12263c\" exits={exits} />" },
+      { id: "long", title: "Six cars", description: "A longer train.", code: "<Platform defaultOpen cars={6} from=\"Central\" to=\"Stadium\" color=\"#0f8a55\" exits={exits} />" },
+    ],
+    howItWorks: [
+      { title: "It folds like a map", body: "Two flaps hang on the edge of the platform. How far they lean follows from how far you have pulled." },
+      { title: "First the way, then the door", body: "The way from where you stand is drawn, with the metres it costs. Then the door walks along the train and the way gets short." },
+      { title: "Any door can be pressed", body: "Press a door, and you see how far it would be from there." },
+    ],
+    internals:
+      "The train is an SVG, the platform two boxes in 3D, and both run on one spring loop.",
+    accessibility: [
+      "Exits are a group of radio buttons, doors are buttons with their car and number.",
+      "While it is folded, the exits cannot be reached with the keyboard.",
+      "The chosen door is read out. With reduced motion everything is in its place at once.",
+    ],
+    faq: [
+      { q: "Where do the doors come from?", a: "From you. Operators publish them for many lines, or your riders can tell you." },
+      { q: "Can I use my own icons?", a: "Yes, give an exit an icon. Without one it gets stairs, or a lift when its name says so." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

@@ -3222,6 +3222,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "platform",
+      "type": "registry:component",
+      "title": "Platform",
+      "description": "A train that shows which door to get in by. Pull at the edge of the platform and it folds out with its exits. Choose one, the way to it is drawn, and the marked door walks along the train to the nearest.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/platform/platform.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
