@@ -3124,6 +3124,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "savedate",
+      "type": "registry:component",
+      "title": "SaveDate",
+      "description": "A moulded button that puts a day in the calendar. Its words are engraved and the calendar on it has a page of frosted glass. Press it and it gives, the day rises into the glass, and the words say that it is in.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/savedate/savedate.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

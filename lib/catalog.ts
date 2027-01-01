@@ -15503,6 +15503,67 @@ export function Example() {
       { q: "Does it work with Next.js links?", a: "The href makes a plain link. For a change of page without a reload, leave it out and use your router in onSelect." },
     ],
   },
+  {
+    slug: "savedate",
+    title: "SaveDate",
+    category: "Interface",
+    summary: "A moulded button that puts a day in the calendar.",
+    description:
+      "A moulded button that puts a day in the calendar. Its words are engraved and the calendar on it has a page of frosted glass. Press it and it gives, the day rises into the glass, and the words say that it is in.",
+    file: "registry/savedate/savedate.tsx",
+    importFrom: "@/components/savedate",
+    demo: "/demos/savedate/",
+    added: "2027-01-01",
+    tags: ["button", "calendar", "event", "ics", "glass", "toggle"],
+    usage: `import { SaveDate } from "@/components/savedate";
+
+const party = { title: "Mei turns forty", start: new Date(2027, 4, 22, 19), place: "Mill Lane 4" };
+
+export function Example() {
+  return <SaveDate event={party} before="22 May, 7 pm">Mei turns forty</SaveDate>;
+}`,
+    notes: [
+      "With an event, a press hands over an .ics file that Apple, Google and Outlook calendars can open.",
+      "Without one it is a switch: save the day yourself in onSavedChange.",
+      "Made for a light page, near #f5f5f5.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "children", type: "string", default: "\"My Calendar\"", description: "The large line." },
+      { name: "before", type: "string", default: "\"Add to\"", description: "The small line before it is in." },
+      { name: "after", type: "string", default: "\"Added to\"", description: "The small line once it is in." },
+      { name: "day", type: "number | string", default: "the event, or today", description: "What shows in the calendar once it is in." },
+      { name: "event", type: "CalendarEvent", default: "-", description: "{ title, start, end?, place?, notes? }. A press hands it over as an .ics file." },
+      { name: "saved", type: "boolean", default: "-", description: "In the calendar or not. Leave it out and it remembers for itself." },
+      { name: "defaultSaved", type: "boolean", default: "false", description: "Starts as added." },
+      { name: "onSavedChange", type: "(saved: boolean) => void", default: "-", description: "Called on every press." },
+      { name: "size", type: "number", default: "104", description: "Height, in px. Everything else follows." },
+      { name: "from", type: "string", default: "\"#f8d27c\"", description: "Left colour of the strip on the calendar." },
+      { name: "to", type: "string", default: "\"#79b4ff\"", description: "Right colour of the strip. The day takes it too." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "My calendar", description: "Press it, and press again to take it out.", code: "<SaveDate size={112} />" },
+      { id: "event", title: "An event", description: "The press also hands over an .ics file.", code: "<SaveDate size={112} event={party} before=\"22 May, 7 pm\">Mei turns forty</SaveDate>" },
+      { id: "colour", title: "Your words and colours", description: "A reminder in coral and green.", code: "<SaveDate size={112} from=\"#ff9d8a\" to=\"#3fc48c\" before=\"Remind me\" after=\"I will remind you\">Water the figs</SaveDate>" },
+      { id: "small", title: "Small", description: "Everything follows the height.", code: "<SaveDate size={72} />" },
+    ],
+    howItWorks: [
+      { title: "Engraved words", body: "An SVG filter puts shade under the upper edge of each letter and light on the lower one, so they look pressed in." },
+      { title: "It gives", body: "Under the finger the face sinks a little and its shadow comes closer." },
+      { title: "The day comes in", body: "The number rises behind the frosted page, the two pins jump, and the small line changes." },
+    ],
+    internals:
+      "One length, 684 to the height, drives every size. The rest is CSS transitions and one SVG filter.",
+    accessibility: [
+      "A real button that says whether it is pressed, with both lines as its name.",
+      "With reduced motion it changes at once.",
+    ],
+    faq: [
+      { q: "Does it write into the calendar by itself?", a: "No website can. It hands over a file, and the calendar asks whether to add it." },
+      { q: "Can I use it on a dark page?", a: "The button is light and keeps its own shadows, so it needs a light surface around it." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
