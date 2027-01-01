@@ -3166,6 +3166,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pebbles",
+      "type": "registry:component",
+      "title": "Pebbles",
+      "description": "Everything you have on one screen, as pebbles that fit together. What is in the middle is large, and towards the edges it all gets smaller but never ends. Search, and what matches rolls to the middle. Hold a pebble and carry it to another group.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/pebbles/pebbles.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

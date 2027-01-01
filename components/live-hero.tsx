@@ -14,6 +14,7 @@ type Play = { on: string; keys: string[]; every?: number } | { click: string[]; 
 type Tile = { slug: string; title: string; Demo: ComponentType; rows: number; bg: string; at: { variant?: string; pad?: string }; play?: Play };
 
 const TILES: Tile[] = [
+  { slug: "pebbles", title: "Pebbles", Demo: dynamic(() => import("@/app/demos/pebbles/demo").then((m) => m.PebblesDemo), { ssr: false }), rows: 16, bg: "#0c0c0e", at: { pad: "0" }, play: { on: ".pbb canvas", keys: ["ArrowRight", "ArrowUp", "Enter", "", "Escape", "ArrowLeft", "ArrowDown", "Enter", "", "Escape"], every: 1500 } },
   { slug: "thermostat", title: "Thermostat", Demo: dynamic(() => import("@/app/demos/thermostat/demo").then((m) => m.ThermostatDemo), { ssr: false }), rows: 15, bg: "#e4e4e9", at: {}, play: { on: "[role=slider]", keys: ["ArrowUp", "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowUp"] } },
   { slug: "tearoff", title: "Tearoff", Demo: dynamic(() => import("@/app/demos/tearoff/demo").then((m) => m.TearoffDemo), { ssr: false }), rows: 15, bg: "#e6e4dd", at: { pad: "26px 52px 0" }, play: { on: ".tof-b", keys: ["ArrowRight"], every: 2200 } },
   { slug: "lens", title: "Lens", Demo: dynamic(() => import("@/app/demos/lens/demo").then((m) => m.LensDemo), { ssr: false }), rows: 20, bg: "#ffb21a", at: {}, play: { click: [".lns-r button:nth-child(3)", ".lns-r button:nth-child(4)", ".lns-s", ".lns-r button:nth-child(2)"], every: 1900 } },

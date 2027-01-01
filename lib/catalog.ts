@@ -15687,6 +15687,81 @@ export function Example() {
       { q: "Can I have several?", a: "Yes, each in a room of its own. Lay the rooms over each other, and let only the windows take the pointer." },
     ],
   },
+  {
+    slug: "pebbles",
+    title: "Pebbles",
+    category: "Interface",
+    summary: "Everything you have, on one screen that bends.",
+    description:
+      "Everything you have on one screen, as pebbles that fit together. What is in the middle is large, and towards the edges it all gets smaller but never ends. Search, and what matches rolls to the middle. Hold a pebble and carry it to another group.",
+    file: "registry/pebbles/pebbles.tsx",
+    importFrom: "@/components/pebbles",
+    demo: "/demos/pebbles/",
+    added: "2027-01-01",
+    tags: ["map", "fisheye", "voronoi", "search", "drag", "overview", "canvas"],
+    usage: `import { Pebbles } from "@/components/pebbles";
+
+const groups = [
+  { id: "soup", title: "Soups", color: "#ff6a2b" },
+  { id: "bake", title: "Bread", color: "#ffd21f" },
+];
+const items = [
+  { id: "miso", title: "Miso", group: "soup", note: "Ten minutes" },
+  { id: "rye", title: "Rye loaf", group: "bake", note: "Keeps a week" },
+  // as many as you have
+];
+
+export function Example() {
+  return (
+    <div style={{ height: "100vh" }}>
+      <Pebbles items={items} groups={groups} home={{ title: "Tonight" }} onOpen={(item) => console.log(item)} />
+    </div>
+  );
+}`,
+    notes: [
+      "After \"non-euclidean ui\" by Reed (@reedgrenager on X). The code here is written from scratch.",
+      "Give it a height. It looks its best with the whole screen.",
+      "It feels right with fifty to a hundred and fifty pebbles. Every frame is worked out anew, so with many hundreds a slow phone falls behind.",
+      "Colours are written as #rgb or #rrggbb.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "items", type: "Pebble[]", default: "-", description: "{ id, title, group, note?, icon? }. The icon is the path of a filled 24 by 24 icon and takes the place of the large title." },
+      { name: "groups", type: "PebbleGroup[]", default: "-", description: "{ id, title, color } for each group." },
+      { name: "home", type: "{ title, note?, color? }", default: "{ title: \"Home\" }", description: "The pebble in the middle of it all." },
+      { name: "count", type: "(n: number) => string", default: "\"12 things\"", description: "Words under the name of a group." },
+      { name: "onOpen", type: "(item: Pebble) => void", default: "-", description: "Called when one is pressed and comes to the middle." },
+      { name: "onMove", type: "(id: string, group: string) => void", default: "-", description: "Called when one was carried to another group, and when that is undone." },
+      { name: "placeholder", type: "string", default: "\"Search\"", description: "Words in the search field." },
+      { name: "ground", type: "string", default: "\"#0c0c0e\"", description: "Colour between the pebbles." },
+      { name: "font", type: "string", default: "the one around it", description: "Font of the large titles." },
+      { name: "label", type: "string", default: "\"Map\"", description: "What it is, for screen readers." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A recipe book", description: "Search for lemon, or carry a recipe to another chapter.", code: "<Pebbles items={recipes} groups={chapters} home={{ title: \"Tonight\" }} />" },
+      { id: "light", title: "On white", description: "Any colour between the pebbles.", code: "<Pebbles items={recipes} groups={chapters} ground=\"#ffffff\" />" },
+      { id: "few", title: "Only a few", description: "Thirteen things for a weekend.", code: "<Pebbles items={todo} groups={lists} home={{ title: \"Friday\" }} ground=\"#10231c\" />" },
+      { id: "letters", title: "Other letters", description: "Any font for the large titles.", code: "<Pebbles items={recipes} groups={chapters} font=\"Georgia, serif\" />" },
+    ],
+    howItWorks: [
+      { title: "The screen bends", body: "The map is even in the middle and closer together the further out, so the edge holds as much as you like. Push far enough and it comes round again." },
+      { title: "Pebbles that fit", body: "Each one is cut to shape by its neighbours, many times a second. When one grows, the others make room." },
+      { title: "Words that fill", body: "Of all ways to set a title in one to three lines, each pebble takes the one with the largest letters. The small print comes when there is room." },
+    ],
+    internals:
+      "A weighted Voronoi diagram on a canvas, with a spring for every pebble. It stops drawing when nothing moves.",
+    accessibility: [
+      "The arrows go from pebble to pebble and read out its name, Enter opens it, and Escape goes back to the middle.",
+      "The search field says how many were found.",
+      "With reduced motion everything is in its place at once.",
+      "It is a picture on a canvas, so offer a plain list as well if it is the only way to something important.",
+    ],
+    faq: [
+      { q: "How do I keep what was moved?", a: "Save it in onMove. You can also write the new group into items: the map stays as it lies." },
+      { q: "Can I use it on a phone?", a: "Yes. A finger pulls the map, and holding still picks a pebble up. Leave some page around it, as a finger on the map does not scroll the page." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

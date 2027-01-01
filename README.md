@@ -171,6 +171,7 @@ Free and open source under MIT. Published one at a time.
 | [**SaveDate**](https://components.aceternal.in/components/savedate/) | A moulded button that puts a day in the calendar. Its words are engraved and the calendar on it has a page of frosted glass. Press it and it gives, the day rises into the glass, and the words say that it is in. | `npx shadcn@latest add https://components.aceternal.in/r/savedate.json` |
 | [**DayKeys**](https://components.aceternal.in/components/daykeys/) | A row of days to run through with a thumb. Every day is a key in a slot, and the one under the pointer grows, lights up and glows. Press the lit one and it slides down its slot: that day is taken. | `npx shadcn@latest add https://components.aceternal.in/r/daykeys.json` |
 | [**Pane**](https://components.aceternal.in/components/pane/) | A window for the inside of a page, with three lights in a metal capsule. Red closes it, yellow folds the whole window into the capsule, and green lets it fill the room it is in. Take it by the top to move it. | `npx shadcn@latest add https://components.aceternal.in/r/pane.json` |
+| [**Pebbles**](https://components.aceternal.in/components/pebbles/) | Everything you have on one screen, as pebbles that fit together. What is in the middle is large, and towards the edges it all gets smaller but never ends. Search, and what matches rolls to the middle. Hold a pebble and carry it to another group. | `npx shadcn@latest add https://components.aceternal.in/r/pebbles.json` |
 | [**Tearoff**](https://components.aceternal.in/components/tearoff/) | The paper calendar on the kitchen wall. Pull at the page and it curls up towards you, pull on and it tears off along the top, hangs from your finger and falls when you let go. Under it is tomorrow. | `npx shadcn@latest add https://components.aceternal.in/r/tearoff.json` |
 | [**Sleeve**](https://components.aceternal.in/components/sleeve/) | A record in its cover. Pull it out by hand, flick it or press it, and it comes up to speed like a real one. Push it back and it runs down. The light on the grooves stays where the lamp is while the record turns under it. | `npx shadcn@latest add https://components.aceternal.in/r/sleeve.json` |
 | [**Choice**](https://components.aceternal.in/components/choice/) | A select that opens around what is chosen. The chosen line stays exactly where it was and the others unfold above and below it. Take another and the list closes onto it while it travels into the field. | `npx shadcn@latest add https://components.aceternal.in/r/choice.json` |
@@ -328,6 +329,8 @@ SplitBill from Splitwise, GhostText from Gmail, YearGrid from GitHub, and Corner
 
 Honeycomb, PageTurn, TenDays and TabGrid follow ideas from Apple, Thermostat from Nest, Climb from Strava, WordBank from Duolingo,
 BusyTimes from Google Maps and MoodSlider from Instagram. The same goes for these: no connection to the makers, and nothing copied.
+
+Pebbles follows "non-euclidean ui" by [Reed](https://x.com/reedgrenager). No connection to the maker, and no code of theirs in it.
 
 ## License
 
