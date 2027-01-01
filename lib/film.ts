@@ -18,6 +18,9 @@ const mouse = (el: Element | null | undefined, type: "pointerover" | "pointerout
 const press = (el: Element | null | undefined, key: string) => el?.dispatchEvent(new (el.ownerDocument.defaultView as Window & typeof globalThis).KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
 
 const REELS: Record<string, Reel> = {
+  recto: async (doc, wait) => {
+    for (;;) { await wait(900); doc.querySelector<HTMLElement>(".rct-c")?.click(); await wait(2400); }
+  },
   vellum: async (doc, wait) => {
     for (;;) { await wait(600); doc.querySelector<HTMLElement>(".vlm-o")?.click(); await wait(6000); doc.querySelector<HTMLElement>(".vlm-x")?.click(); await wait(4400); }
   },
@@ -228,7 +231,7 @@ const REELS: Record<string, Reel> = {
 };
 
 /** How large a demo is shown, so that small ones fill the frame too. */
-export const ZOOM: Record<string, number> = { vellum: 0.62, alloy: 1.5, zipup: 1.2, handover: 0.95, platform: 0.9, treeline: 0.5, newfolder: 0.85, admit: 0.82, pebbles: 0.8, pane: 0.8, daykeys: 1.05, savedate: 1.15, tearoff: 0.8, sleeve: 0.95, choice: 0.95, hint: 1.15, copylink: 1.25, crumbs: 0.86, peek: 0.8, bifold: 0.86, textswap: 0.8, linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
+export const ZOOM: Record<string, number> = { recto: 0.72, vellum: 0.62, alloy: 1.5, zipup: 1.2, handover: 0.95, platform: 0.9, treeline: 0.5, newfolder: 0.85, admit: 0.82, pebbles: 0.8, pane: 0.8, daykeys: 1.05, savedate: 1.15, tearoff: 0.8, sleeve: 0.95, choice: 0.95, hint: 1.15, copylink: 1.25, crumbs: 0.86, peek: 0.8, bifold: 0.86, textswap: 0.8, linenav: 1.45, codemap: 0.72, nudge: 0.9, prints: 0.8, amount: 0.8, sleepstages: 0.8, stampcard: 1.05, swell: 1.05, pocket: 0.92, compass: 1, exchange: 0.86, sums: 0.95, typetest: 0.76 };
 
 /** Starts the film of a demo, and gives back what stops it. */
 export function film(slug: string, doc: Document) {

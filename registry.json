@@ -3292,6 +3292,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "recto",
+      "type": "registry:component",
+      "title": "Recto",
+      "description": "A picture with a back. Press it and it turns over, and the pictures that belong to it fly out from behind and stay in the air around it. Press again, and they go back in.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/recto/recto.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

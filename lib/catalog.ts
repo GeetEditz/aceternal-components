@@ -16284,6 +16284,76 @@ export function Example() {
       { q: "Can I have more pieces?", a: "Yes, as many as fit. Give each its place, its size and how it lies." },
     ],
   },
+  {
+    slug: "recto",
+    title: "Recto",
+    category: "Interface",
+    summary: "A picture with a back, and more behind it.",
+    description:
+      "A picture with a back. Press it and it turns over, and the pictures that belong to it fly out from behind and stay in the air around it. Press again, and they go back in.",
+    file: "registry/recto/recto.tsx",
+    importFrom: "@/components/recto",
+    demo: "/demos/recto/",
+    added: "2027-01-01",
+    tags: ["image", "flip", "gallery", "reveal", "card", "3d"],
+    usage: `import { Recto } from "@/components/recto";
+
+const pictures = [
+  { src: "/arches.jpg", x: 0.04, y: -1.24, w: 0.28, h: 0.38 },
+  { src: "/moon.jpg", x: 1.35, y: 0.44, w: 0.28, h: 0.35 },
+  { src: "/pool.jpg", x: -1.3, y: 0.6, w: 0.3, h: 0.4 },
+];
+
+export function Example() {
+  return (
+    <div style={{ height: 720 }}>
+      <Recto src="/stairs.jpg" alt="White stairs" pictures={pictures}>
+        <p>These rooms were built on a table.</p>
+      </Recto>
+    </div>
+  );
+}`,
+    notes: [
+      "After an image reveal by Gabriel (@gabriell_lab on X). The code and the pictures here are our own.",
+      "It fills the box it is in. Give that box a height, and room for the pictures to fly.",
+      "Places are counted from the middle of the card, and 1 is its width. Where it is narrow they move closer by themselves.",
+      "Keep the list of pictures outside of your component, so that it is the same list every time.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "src, alt", type: "string", default: "-", description: "The picture on the front, and what it shows." },
+      { name: "children", type: "ReactNode", default: "-", description: "What stands on the back." },
+      { name: "pictures", type: "RectoPicture[]", default: "-", description: "What flies out: src, x, y, w, h and at, the part of it that is seen." },
+      { name: "width", type: "number", default: "288", description: "Width of the card, in px. It gets smaller when there is less room." },
+      { name: "ratio", type: "number", default: "0.797", description: "Width divided by height." },
+      { name: "defaultOpen", type: "boolean", default: "false", description: "Starts turned over." },
+      { name: "onChange", type: "(open: boolean) => void", default: "-", description: "It was turned." },
+      { name: "dots", type: "boolean", default: "true", description: "Dots on the ground behind it." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Stairs", description: "Press the picture.", code: "<Recto src=\"/stairs.jpg\" alt=\"White stairs\" pictures={pictures}>…</Recto>" },
+      { id: "open", title: "Turned over", description: "The back, and all that belongs to it.", code: "<Recto defaultOpen src=\"/stairs.jpg\" alt=\"White stairs\" pictures={pictures}>…</Recto>" },
+      { id: "few", title: "Only a few", description: "Five pictures, and no dots.", code: "<Recto dots={false} src=\"/pool.jpg\" alt=\"A pool\" pictures={five}>…</Recto>" },
+      { id: "wide", title: "Wide", description: "Another shape of card.", code: "<Recto width={380} ratio={1.4} src=\"/dunes.jpg\" alt=\"A dune\" pictures={pictures}>…</Recto>" },
+    ],
+    howItWorks: [
+      { title: "They wait for the edge", body: "The pictures start when the card stands on its edge, so that they seem to come from behind it." },
+      { title: "It leans as it turns", body: "The card comes towards you and tilts, as if a hand had pushed it at the corner." },
+      { title: "They stay in the air", body: "Each drifts a little by itself, and the large ones follow the pointer more than the small ones." },
+    ],
+    internals:
+      "Two springs, one for the card and one for the pictures, and CSS 3D for the turn.",
+    accessibility: [
+      "The picture is a button. Its name is your alt text, and after turning it is what stands on the back.",
+      "Escape turns it back.",
+      "The pictures around it are decoration. With reduced motion it is turned at once and nothing drifts.",
+    ],
+    faq: [
+      { q: "Can I click the small pictures?", a: "No, they are there to look at. The whole card is the button." },
+      { q: "How many pictures are good?", a: "Between five and fifteen. Keep them small in size, they are never shown large." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
