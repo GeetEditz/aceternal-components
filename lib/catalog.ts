@@ -16751,6 +16751,84 @@ export function Example() {
       { q: "How many cards fit in a row?", a: "As many as have room. They wrap when they would get narrower than min." },
     ],
   },
+  {
+    slug: "runway",
+    title: "Runway",
+    category: "Interface",
+    summary: "How long your agents still last.",
+    description:
+      "How long your agents still last. It says in one sentence which one runs out first and where there is room. Open one to see its limits, let it go on with extra usage, or switch to another.",
+    file: "registry/runway/runway.tsx",
+    importFrom: "@/components/runway",
+    demo: "/demos/runway/",
+    added: "2027-01-02",
+    tags: ["ai", "agents", "usage", "limits", "quota", "dashboard"],
+    usage: `import { Runway } from "@/components/runway";
+
+export function Example() {
+  return (
+    <Runway
+      agents={[
+        {
+          id: "claude", name: "Claude Code", plan: "Max", icon: <Star />,
+          limits: [
+            { id: "5h", label: "5-hour session", left: 25, resets: 135, pace: 0.46 },
+            { id: "week", label: "Weekly limit", left: 58, resets: 5165, pace: 0.008 },
+          ],
+          extra: { on: false, spent: 0, cap: 20 },
+        },
+        { id: "codex", name: "Codex", plan: "Plus", icon: <Knot />, limits: [{ id: "week", label: "Weekly limit", left: 72, resets: 6000 }] },
+      ]}
+      onSwitch={(id) => console.log("now using", id)}
+      onExtra={(id, on) => saveExtra(id, on)}
+    />
+  );
+}`,
+    notes: [
+      "After an agent usage card by stoic (@stoicdesignn on X). The code here is written from scratch.",
+      "It works out the sentences from your numbers. Send new ones whenever you have them.",
+      "Extra usage is yours to keep: change extra.on in your data once onExtra is done.",
+      "The marks of agents and apps in the demo belong to their owners and are not part of the component. Bring your own icons.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "agents", type: "RunwayAgent[]", default: "-", description: "id, name, plan, icon, limits and extra." },
+      { name: "limits", type: "RunwayLimit[]", default: "-", description: "Of an agent: id, label, left in percent, resets in minutes, and pace in percent per minute." },
+      { name: "extra", type: "{ on, spent, cap }", default: "-", description: "Of an agent: paid usage after a limit, if the plan has it." },
+      { name: "current, defaultCurrent", type: "string", default: "the first", description: "The agent in use." },
+      { name: "onSwitch", type: "(id: string) => void", default: "-", description: "Another agent was chosen." },
+      { name: "onExtra", type: "(id: string, on: boolean) => void | Promise", default: "-", description: "Extra usage was turned on or off. Return a promise to show that it is being saved." },
+      { name: "defaultOpen", type: "string[]", default: "[]", description: "Agents that start open." },
+      { name: "title", type: "string", default: "\"Usage\"", description: "Words at the top." },
+      { name: "updated", type: "string", default: "\"Updated just now\"", description: "Words at the bottom." },
+      { name: "money", type: "(amount: number) => string", default: "dollars", description: "How amounts are written." },
+      { name: "width", type: "number", default: "430", description: "Largest width, in px." },
+      { name: "dark", type: "boolean", default: "false", description: "For a dark page." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "Running out", description: "Five minutes go by every two seconds here. Wait and see, or switch.", code: "<Runway agents={agents} current={use} onSwitch={setUse} onExtra={saveExtra} />" },
+      { id: "open", title: "Opened", description: "Turn on extra usage before it runs out.", code: "<Runway agents={agents} defaultOpen={[\"claude\"]} onExtra={saveExtra} />" },
+      { id: "dark", title: "Dark", description: "For a dark page.", code: "<Runway dark agents={agents} defaultOpen={[\"claude\"]} />" },
+      { id: "calm", title: "Plenty left", description: "When nothing runs out, it says so.", code: "<Runway agents={agents} title=\"Limits\" updated=\"Updated 2 minutes ago\" />" },
+    ],
+    howItWorks: [
+      { title: "One sentence first", body: "The line at the top is made from all limits at once: what runs out, when it is back, and who has the most room." },
+      { title: "Time, not only percent", body: "It divides what is left by the pace. If that comes before the reset, it shows the time in yellow or red." },
+      { title: "It asks before money", body: "Extra usage shows what it may cost and waits for a second press. Turning it off takes one." },
+    ],
+    internals:
+      "Plain React and CSS. The bars are small boxes, the last one pale for a part.",
+    accessibility: [
+      "Each agent is a button that says its name, plan and what is left, and opens its limits.",
+      "Extra usage is a real switch with a name, and the question comes right after it.",
+      "Colour is never alone: every state is also in words.",
+    ],
+    faq: [
+      { q: "Where do the numbers come from?", a: "From you. Most agents show their limits in their settings or their command line, and your server passes them on." },
+      { q: "What if an agent has one limit?", a: "Then there is one bar. Any number works." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

@@ -3390,6 +3390,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "runway",
+      "type": "registry:component",
+      "title": "Runway",
+      "description": "How long your agents still last. It says in one sentence which one runs out first and where there is room. Open one to see its limits, let it go on with extra usage, or switch to another.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/runway/runway.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
