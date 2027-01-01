@@ -15905,6 +15905,71 @@ export function Example() {
       { q: "What if the name is empty?", a: "The field shakes and waits. Nothing is created." },
     ],
   },
+  {
+    slug: "treeline",
+    title: "Treeline",
+    category: "Scroll & navigation",
+    summary: "A first screen that goes down behind the trees.",
+    description:
+      "The first screen of a page as a landscape in layers. A word as wide as the sky stands behind the trees with a piece of your product under it. Scroll, and both go down behind the treeline while the view comes up. At the end of the page it goes the other way round.",
+    file: "registry/treeline/treeline.tsx",
+    importFrom: "@/components/treeline",
+    demo: "/demos/treeline/",
+    added: "2027-01-01",
+    tags: ["hero", "parallax", "landscape", "scroll", "layers", "footer"],
+    usage: `import { Treeline } from "@/components/treeline";
+
+const layers = { sky: "/sky.webp", hills: "/hills.webp", trees: "/trees.webp", front: "/ferns.webp" };
+
+export function Example() {
+  return (
+    <Treeline title="hollow" layers={layers} bar={<Menu />}>
+      <Dashboard />
+    </Treeline>
+  );
+}`,
+    notes: [
+      "The layers are pictures of the same shape, 16 by 9, which fit exactly over each other. All but the sky are clear where you should see through, as webp or png.",
+      "The pictures are not part of the component. Those in the demo are cut from photographs by Maksim Shutov, Marian Florinel Condruz and Kevin Grieve on Unsplash.",
+      "It pins itself while you scroll. No parent may have overflow hidden, or it will not stay in place.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "title", type: "string", default: "-", description: "The word. Short ones work best." },
+      { name: "layers", type: "{ sky, hills?, trees, front? }", default: "-", description: "Addresses of the pictures, from the farthest to the nearest." },
+      { name: "children", type: "ReactNode", default: "-", description: "Stands under the word: a part of your product." },
+      { name: "bar", type: "ReactNode", default: "-", description: "Lies over everything at the top, such as your menu." },
+      { name: "way", type: "\"down\" | \"up\"", default: "\"down\"", description: "Down for the start of a page, up for the end of it." },
+      { name: "length", type: "number", default: "1.25", description: "How far to scroll until it is over, in screens." },
+      { name: "from, to", type: "string", default: "\"#ffffff\", \"#fbe7ca\"", description: "Colours of the word, from top to bottom." },
+      { name: "wide", type: "number", default: "0.7", description: "Width of the word, as a share of the screen. 0.54 on its way up." },
+      { name: "treetops", type: "number", default: "0.62", description: "How high the trees reach in their picture, from 0 to 1. On its way up the word stops above them." },
+      { name: "className, style", type: "string, CSSProperties", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "A whole page", description: "A first screen, a section, and the end.", code: "<Treeline title=\"hollow\" layers={layers} bar={<Menu />}><Dashboard /></Treeline>" },
+      { id: "end", title: "The end of a page", description: "Scroll down, and the word comes up from behind the trees.", code: "<Treeline way=\"up\" title=\"hollow\" layers={layers} length={0.8} />" },
+      { id: "word", title: "Only a word", description: "Nothing under it.", code: "<Treeline title=\"autumn\" layers={layers} />" },
+      { id: "colour", title: "Evening word", description: "From cream to orange.", code: "<Treeline title=\"october\" layers={layers} from=\"#fff3d0\" to=\"#ff9a3d\"><Dashboard /></Treeline>" },
+    ],
+    howItWorks: [
+      { title: "Near things travel far", body: "The ferns move most, the trees less, the hills hardly, and the sky stays. That is what makes it deep." },
+      { title: "The word is between them", body: "It stands in front of the hills and behind the trees, so the trees really cover it." },
+      { title: "It always fits", body: "The word is measured and set as wide as you ask. On its way up it stops where the treetops end, on every screen." },
+    ],
+    internals:
+      "One sticky box, pictures moved with transforms, and a few lines that follow the scrolling.",
+    accessibility: [
+      "The word is the heading of the page, and plain text at the end of it.",
+      "The pictures are decoration and are skipped by screen readers.",
+      "What has gone down behind the trees cannot be reached with the keyboard.",
+      "With reduced motion it is one still screen.",
+    ],
+    faq: [
+      { q: "How do I make the layers?", a: "Take one photograph or several, cut each along its edge, and save them in the same size. Move the trees a little lower than they were, so that there is room above them." },
+      { q: "Can I leave layers out?", a: "Yes. Only sky and trees are needed." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [

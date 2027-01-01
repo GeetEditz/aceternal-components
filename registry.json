@@ -3208,6 +3208,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "treeline",
+      "type": "registry:component",
+      "title": "Treeline",
+      "description": "The first screen of a page as a landscape in layers. A word as wide as the sky stands behind the trees with a piece of your product under it. Scroll, and both go down behind the treeline while the view comes up. At the end of the page it goes the other way round.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/treeline/treeline.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
