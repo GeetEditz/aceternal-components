@@ -3446,6 +3446,20 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "touchdown",
+      "type": "registry:component",
+      "title": "Touchdown",
+      "description": "A flight on one card. The plane takes off, turns to be seen from above as it flies the way, touches down in a cloud of tyre smoke, and the card becomes the belt your bags come out on.",
+      "author": "GeetEditz <https://components.aceternal.in>",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/touchdown/touchdown.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

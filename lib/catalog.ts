@@ -17024,6 +17024,78 @@ export function Example() {
       { q: "Can I search for something not in the list?", a: "Yes. If nothing fits, your own words are passed on." },
     ],
   },
+  {
+    slug: "touchdown",
+    title: "Touchdown",
+    category: "Interface",
+    summary: "A flight on one card, gate to baggage.",
+    description:
+      "A flight on one card. The plane takes off, turns to be seen from above as it flies the way, touches down in a cloud of tyre smoke, and the card becomes the belt your bags come out on.",
+    file: "registry/touchdown/touchdown.tsx",
+    importFrom: "@/components/touchdown",
+    demo: "/demos/touchdown/",
+    added: "2027-01-02",
+    tags: ["flight", "tracker", "travel", "plane", "webgl", "status", "card"],
+    usage: `import { Touchdown } from "@/components/touchdown";
+
+export function Example() {
+  return (
+    <Touchdown
+      phase="air"
+      progress={0.4}
+      flight={{
+        code: "KS 1", airline: "Kestrel Air", minutes: 665,
+        from: { code: "IST", city: "Istanbul", time: "8:20 AM" },
+        to: { code: "JFK", city: "New York", time: "11:25 AM" },
+        terminal: "1", gate: "7", belt: "34",
+      }}
+    />
+  );
+}`,
+    notes: [
+      "After a flight tracker by Mertcan (@sitenley on X). The code and the plane here are made from scratch.",
+      "The airlines in the demo are invented. Give it your own colour and mark for the tail.",
+      "Set phase and progress from your flight data, or use play to show the whole trip.",
+      "React only, no Tailwind or animation library. Works in Next.js and Vite.",
+    ],
+    props: [
+      { name: "flight", type: "TouchdownFlight", default: "-", description: "code, airline, from, to, minutes, terminal, gate, belt and status." },
+      { name: "phase", type: "\"departs\" | \"air\" | \"landed\" | \"bags\" | \"arrived\"", default: "\"departs\"", description: "Where the flight is. Change it and the card flies there." },
+      { name: "progress", type: "number", default: "0.5", description: "How far along the way, 0 to 1, while in the air." },
+      { name: "play", type: "boolean", default: "false", description: "Plays the whole trip by itself." },
+      { name: "loop", type: "boolean", default: "false", description: "Starts again after the bags have arrived." },
+      { name: "color", type: "string", default: "\"#d3121a\"", description: "The tail and the logo." },
+      { name: "mark", type: "string", default: "a wing", description: "The sign on the tail, an SVG path in a 24 by 24 box." },
+      { name: "trail", type: "string", default: "\"#2f7bff\"", description: "The way already flown." },
+      { name: "light", type: "boolean", default: "false", description: "A white card." },
+      { name: "sound", type: "boolean", default: "false", description: "Tyres, a chime and a tick, after the first press on the page." },
+      { name: "onPhase", type: "(phase: TouchdownPhase) => void", default: "-", description: "The card reached another part of the trip." },
+      { name: "className", type: "string", default: "-", description: "Applied to the outer element." },
+    ],
+    examples: [
+      { id: "default", title: "The whole trip", description: "Gate to baggage, again and again.", code: "<Touchdown flight={flight} play loop />" },
+      { id: "steps", title: "Step by step", description: "Choose where the flight is. In the air, drag it along the way.", code: "<Touchdown flight={flight} phase={phase} progress={way} />" },
+      { id: "light", title: "Light", description: "A white card, with another airline.", code: "<Touchdown flight={flight} play loop light color=\"#0b5bd3\" trail=\"#0b5bd3\" mark={star} />" },
+      { id: "colour", title: "Your airline", description: "Your colour and your sign on the tail.", code: "<Touchdown flight={flight} phase=\"air\" progress={0.62} light color=\"#e2571c\" trail=\"#e2571c\" mark={sun} />" },
+    ],
+    howItWorks: [
+      { title: "A real plane", body: "The plane is a small 3D model built in the code, with flaps, fans and wheels. That is how it can turn from its side to its top." },
+      { title: "One clock", body: "Everything on the card is drawn from one moment in time. So it can wait in the air, skip ahead or fly backwards." },
+      { title: "The line is the runway", body: "Its dashes shrink into the dots of the way after takeoff, and grow back before landing." },
+    ],
+    internals:
+      "A small WebGL canvas for the plane, a 2D canvas for the way and the smoke, and plain HTML for every word.",
+    accessibility: [
+      "The card says each part of the trip in a sentence, such as where it landed and which belt.",
+      "With reduced motion it shows still pictures instead of flying.",
+      "It stops drawing while it is out of sight.",
+    ],
+    faq: [
+      { q: "Where does the flight data come from?", a: "From you. Turn what your flight service says into a phase and a progress." },
+      { q: "Do I need a 3D library?", a: "No. The model and its light are in the one file." },
+      { q: "What if the browser has no WebGL?", a: "A simple shape stands in for the plane, and the rest works the same." },
+    ],
+  },
 ];
 
 export const CATEGORIES = [
